@@ -51,6 +51,11 @@ figcaption{font-size:12px;color:var(--mute);padding-top:6px}
 .lbl{display:block;color:var(--mute);font-size:13px;font-weight:700}
 .saf{background:var(--juniper);color:#fff}.saf .cols p{margin:0;border-top:3px solid var(--sun);padding-top:14px}
 blockquote{margin:0}blockquote p{font:700 clamp(28px,3vw,38px)/1.08 var(--disp);margin:0 0 12px;color:var(--juniper)}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:14px 16px;border-bottom:2px solid var(--line);vertical-align:top}th{background:var(--juniper);color:#fff}td:last-child{font:800 clamp(20px,2.6vw,32px)/1.15 var(--disp);width:38%}td small,.facts small{color:var(--mute);font-size:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}.facts b{display:block;font:800 clamp(36px,4.5vw,60px)/1.05 var(--disp);color:var(--lapis)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}input,textarea{font:inherit;padding:10px;border:2px solid var(--line);border-radius:3px;width:100%}.full{grid-column:1/-1}
+.cta2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cta2 button{padding:12px 20px;font-weight:700;border:2px solid var(--juniper);border-radius:3px}.cta2 button[type=submit]{background:var(--juniper);color:#fff}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}th,td{padding:12px 10px}}
 .night{background:var(--deep);color:#fff}
 ol li{margin-bottom:10px}.big{font:800 clamp(32px,4vw,52px)/1.1 var(--disp);text-decoration:none;color:var(--sun)}
 details summary{cursor:pointer;font-weight:700}.src{font-size:14px;columns:320px}.src li{break-inside:avoid}
@@ -82,6 +87,14 @@ pwc:['https://taxsummaries.pwc.com/republic-of-uzbekistan/corporate/tax-credits-
 faq:['https://invest.gov.uz/en/guide/faq','invest.gov.uz FAQ'],
 fez:['https://fezjizzakh.uz/more/business','fezjizzakh.uz'],
 pres:['https://president.uz/en/lists/view/8897','president.uz: 2025 results'],
+wage:['https://stat.uz/img/news/ish_haqi_eng_mediana_bilan_p68500.pdf','stat.uz: wages, Jan–Sep 2026'],
+tar:['https://interfax.com/newsroom/top-stories/117593/','Interfax: tariffs from 1.06.2026'],
+tou:['https://www.spot.uz/en/2026/09/27/energy-tariff-shift','Spot: time-of-use changes, 09.2026'],
+tax:['https://www.gazeta.uz/en/2025/11/26/taxes-2026/','Gazeta.uz: 2026 tax rates'],
+minw:['https://sodst.ca/tpost/esvt9pu911-uzbekistan-payroll-taxes-in-2026-employe','SODST: payroll 2026'],
+fx:['https://uzweekly.uz/en/electricity-and-gas-prices-uzbekistan/','UZ Weekly: CBU rate 7.12.2026'],
+loc:['https://invest.gov.uz/?p=1366','invest.gov.uz: Jizzakh location'],
+infra:['https://www.uzdaily.uz/en/president-mirziyoyev-outlines-strategic-priorities-for-the-development-of-jizzakh-region/','UzDaily: regional priorities, 12.2025'],
 vid:['https://uza.uz/en/posts/uzbekistan-china-cooperation-in-the-automotive-sector-is-expanding-video_751627','UzA'],
 vid2:['https://www.uzdaily.uz/en/byd-plant-in-uzbekistan-plans-to-raise-output-to-500000-cars/','UzDaily'],
 kunv:['https://kun.uz/news/2026/09/01/ozbekistonda-yigilgan-bydlar-sifati-xitoydagidekmi-zavod-ichidan-reportaj','Kun.uz']};
@@ -117,7 +130,7 @@ const sec=[
 ['Mavsumiylik, yöl va suv, tabiatni muhofaza qiliş.','Сезонность, дороги и вода, охрана природы.','Seasonality, roads and water, nature protection.','季节性、道路与供水、生态保护。']]];
 const sv=[[['Energetika','Энергетика','Energy and utilities','能源与公用事业'],49],[['Agrooziq-ovqat','Агропродовольствие','Agri-food','农业食品'],36],[['IT va dasturlaş','ИТ и программы','Software and IT','软件与信息技术'],35],[['Logistika','Логистика','Logistics','物流'],23],[['Qurilış, kimyo (har biri)','Стройка, химия (каждая)','Construction, chemicals (each)','建筑、化工（各）'],19],[['Farmatsevtika, avto','Фармацевтика, авто','Pharma, automotive','医药、汽车'],10]];
 const H={brand:['Jizzaxga sarmoya','Инвестируйте в Джизак','Invest in Jizzakh','投资吉扎克'],
-nav:[['Investorlar','Инвесторы','Investors','在园企业'],['Sohalar','Отрасли','Sectors','重点行业'],['Imtiyozlar','Льготы','Incentives','优惠政策'],['Fikrlar','Отзывы','Voices','企业声音'],['Media','Медиа','Media','图片视频'],['Boğlaniş','Контакты','Contact','联系方式']],
+nav:[['Investorlar','Инвесторы','Investors','在园企业'],['Xarajatlar','Затраты','Costs','成本'],['Joylaşuv','Локация','Location','区位'],['Sohalar','Отрасли','Sectors','重点行业'],['Imtiyozlar','Льготы','Incentives','优惠政策'],['Fikrlar','Отзывы','Voices','企业声音'],['Media','Медиа','Media','图片视频'],['Boğlaniş','Контакты','Contact','联系方式']],
 h1:['Jizzax: işlab çiqaruvçilar allaqaçon şu yerda','Джизак: производители уже здесь','Jizzakh: manufacturers are already here','吉扎克：制造企业已经落户'],
 lead:['Avtomobil, quyoş energiyasi, sement va şişa. Xorijiy investorlar işlayotgan loyihalarni köring va öz sohangizni tanlang.','Автомобили, солнечная энергия, цемент и стекло. Посмотрите на работающие проекты и выберите свою отрасль.','Cars, solar power, cement and glass. See the projects already running, then choose your sector.','汽车、光伏、水泥与玻璃。先看已运营项目，再选择您的行业。'],
 k:[['$1,4 mlrd','$1,4 млрд','$1.4bn','14亿美元',['2025-yilda özlaştirilgan xorijiy investitsiya','освоено иностранных инвестиций в 2025 г.','foreign investment used in 2025','2025年实际使用外资']],['$6,3 mlrd','$6,3 млрд','$6.3bn','63亿美元',['2027-yil uçun MAQSAD','ЦЕЛЬ на 2027 г.','TARGET for 2027','2027年目标']],['80','80','80','80',['2027-yil uçun rejalangan yirik loyiha','крупных проектов в плане на 2027 г.','major projects planned for 2027','2027年计划重大项目']]],
@@ -152,6 +165,27 @@ note:['Mustaqil axborot sayti; davlat organining rasmiy sayti emas. Ma’lumotla
 show:['Xaritada körsatiş','Показать на карте','Show on map','在地图上查看'],
 c1:['Loyihalarni köriş','Смотреть проекты','See the projects','查看项目'],
 c2:['Boğlaniş','Связаться','Contact the zone','联系园区'],
+cost:['Xarajatlar va kadrlar','Затраты и кадры','Costs and workforce','成本与用工'],
+ch:[['Körsatkiç','Показатель','Item','项目'],['Qiymat','Значение','Value','数值']],
+ct:[[['Örtaça oylik iş haqi, Jizzax (2026, yanvar–sentabr)','Средняя зарплата, Джизак (январь–сентябрь 2026)','Average monthly wage, Jizzakh (Jan–Sep 2026)','吉扎克平均月工资（2026年1–9月）'],['5,5 mln söm (≈$456)','5,5 млн сумов (≈$456)','5.5m soum (≈$456)','550万苏姆（约456美元）'],'wage'],
+[['Eng kam iş haqi (2026-yil 1-sentabrdan)','Минимальная зарплата (с 1 сентября 2026)','Minimum monthly wage (from 1 September 2026)','月最低工资（2026年9月1日起）'],['1,36 mln söm','1,36 млн сумов','1.36m soum','136万苏姆'],'minw'],
+[['Elektr, biznes uçun asosiy tarif','Электроэнергия, базовый тариф для бизнеса','Electricity, base business tariff','企业用电基准价'],['1 100 söm / kVt·s (≈$0,09)','1 100 сумов за кВт·ч (≈$0,09)','1,100 soum per kWh (≈$0.09)','每千瓦时1100苏姆（约0.09美元）'],'tar'],
+[['Tabiiy gaz, biznes uçun','Природный газ для бизнеса','Natural gas, business','企业天然气价格'],['2 000 söm / m³ (≈$0,17)','2 000 сумов за м³ (≈$0,17)','2,000 soum per m³ (≈$0.17)','每立方米2000苏姆（约0.17美元）'],'tar'],
+[['Foyda soliği · QQS','Налог на прибыль · НДС','Corporate income tax · VAT','企业所得税 · 增值税'],['15% · 12%','15% · 12%','15% · 12%','15% · 12%'],'tax'],
+[['Ijtimoiy soliq · daromad soliği','Социальный налог · НДФЛ','Social tax · personal income tax','社会税 · 个人所得税'],['12% · 12%','12% · 12%','12% · 12%','12% · 12%'],'tax']],
+ctn:['Dollar qiymatlari 2026-yil 7-dekabr kursi böyiça (1$ = 12 084 söm). Sutka vaqtiga qarab tarif özgarişlari bor; loyiha uçun tasdiqlating.','Доллары по курсу на 7 декабря 2026 г. (1$ = 12 084 сума). Есть тарифы по времени суток; уточните для своего проекта.','Dollar values use the 7 December 2026 rate (US$1 = 12,084 soum). Time-of-day tariffs apply to some users; confirm for your project.','美元换算按2026年12月7日汇率（1美元=12084苏姆）。部分用户实行分时电价，请按项目确认。'],
+loch:['Joylaşuv va infratuzilma','Расположение и инфраструктура','Location and infrastructure','区位与基础设施'],
+lc:[[['Toşkentgaça','До Ташкента','To Tashkent','距塔什干'],['180 km','180 км','180 km','180公里'],'loc'],
+[['Samarqandgaça','До Самарканда','To Samarkand','距撒马尔罕'],['90 km','90 км','90 km','90公里'],'loc'],
+[['Jizzax texnoparkida taklif etilgan böş joy','Площади, объявленные в Джизакском технопарке','Space announced at Jizzakh Technopark','吉扎克科技园拟提供面积'],['10 000 m²','10 000 м²','10,000 m²','1万平方米'],'infra'],
+[['Şaraf Raşidov sanoat zonasi (tayyor binolar rejada)','Промзона Шараф-Рашидов (готовые здания в плане)','Sharaf Rashidov industrial zone (ready buildings planned)','沙拉夫·拉希多夫工业区（规划现成厂房）'],['118 ga','118 га','118 ha','118公顷'],'infra'],
+[['Politexnika institutida muhandislik ta’limi, yiliga','Инженерная подготовка в Политехе, в год','Engineering intake at the Polytechnic, per year','理工学院每年培养工科人才'],['300','300','300','300人'],'infra']],
+lcn:['2025-yil dekabrida e’lon qilingan rejalar; hozirgi holatini direksiyadan söraşingiz mumkin. Böş yer uçastkalari röyxati hali oçiq manbalarda topilmadi.','Планы объявлены в декабре 2025 г.; текущий статус уточняйте в дирекции. Открытого списка свободных участков найти не удалось.','Plans were announced in December 2025; ask the directorate for their current status. We found no public list of vacant plots.','上述为2025年12月公布的规划，现状请向管理局核实。未查到公开的空置地块清单。'],
+fh:['Sörov yuboriş','Отправить запрос','Send an enquiry','提交咨询'],
+ff:[['Kompaniya','Компания','Company','公司名称'],['Davlat','Страна','Country','国家'],['Soha','Отрасль','Sector','行业'],['Investitsiya hajmi (USD)','Объём инвестиций (USD)','Investment size (USD)','投资额（美元）'],['Nima kerak (yer, energiya, hamkor)','Что нужно (земля, энергия, партнёр)','What you need (land, power, partner)','需求（土地、能源、合作方）']],
+fm:['Emailda oçiş','Открыть в почте','Open in email','用邮件打开'],fc:['Matnni nusxalaş','Скопировать текст','Copy the text','复制内容'],
+fok:['Nusxalandi.','Скопировано.','Copied.','已复制。'],fno:['Nusxalab bölmadi; matnni belgilab oling.','Не удалось; выделите текст вручную.','Could not copy; select the text instead.','复制失败，请手动选择文本。'],
+fn:['Bu sayt hech narsani yubormaydi va saqlamaydi. Xat öz emailingizdan info@fezjizzakh.uz manziliga ketadi.','Сайт ничего не отправляет и не хранит. Письмо уходит из вашей почты на info@fezjizzakh.uz.','This site sends and stores nothing. The message goes from your own email to info@fezjizzakh.uz.','本网站不发送也不保存任何信息。邮件由您自己的邮箱发往 info@fezjizzakh.uz。'],
 srcs:['Manbalar','Источники','Sources','资料来源'],
 abc:['Özbekça matn yangi lotin alifbosida (Ş, Ç, Ö, Ğ); qonun 2027-yil 22-apreldan kuçga kiradi.','Узбекская версия использует новый латинский алфавит (Ş, Ç, Ö, Ğ), закон вступает в силу 22 апреля 2027 г.','The Uzbek version uses the new Latin alphabet (Ş, Ç, Ö, Ğ), in force by law from 22 April 2027.','乌兹别克语版本采用新拉丁字母（Ş、Ç、Ö、Ğ），相关法律2027年4月22日生效。']};
 const PH=[['Zaamin_National_Park,_Uzbekistan.jpg','Mirzozominiy',['Zomin tabiati','Природа Зомина','Zaamin landscape','扎敏自然风光']],
@@ -177,7 +211,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribu
 window.mk=M.map(m=>L.circleMarker([m[0],m[1]],{radius:10,color:'#1537b8',weight:3,fillColor:'#ffb000',fillOpacity:1}).bindPopup(`<b>${m[2]}</b><br>${t(m[3])}`).bindTooltip(m[2]).addTo(map));
 map.fitBounds(M.map(m=>[m[0],m[1]]),{padding:[30,30]});
 }
-const ids=['investors','sectors','incentives','voices','media','contact'];
+const ids=['investors','costs','location','sectors','incentives','voices','media','contact'];
 const T=x=>t(x);
 const PM={0:0,1:2,2:1,3:0,4:3,6:0};
 function rows(){return P.map((p,i)=>[p,i]).filter(([p])=>flt==0?true:flt==1?p[1]=='cn'||p[1]=='cu':flt==2?p[1]!='cn'&&p[1]!='cu':p[2]==1).map(([p,i])=>`<article class="row"><div class="top"><h3>${p[0]}</h3><span class="st${p[2]?' no':''}">${T(p[3])}</span></div><p>${T(p[4])}</p><div class="meta"><span>${T(C[p[1]])}</span>${i in PM?`<button class="go" data-m="${PM[i]}">${T(H.show)}</button>`:''}<span>${a(p[5])}</span></div></article>`).join('')}
@@ -187,18 +221,24 @@ brand.textContent=T(H.brand);
 nav.innerHTML=H.nav.map((n,i)=>`<a href="#" data-go="${ids[i]}">${T(n)}</a>`).join('');
 document.getElementById('lang').innerHTML=['UZ','RU','EN','中文'].map((n,i)=>`<button data-l="${LG[i]}" aria-pressed="${lang===LG[i]}">${n}</button>`).join('');
 main.innerHTML=`
-<section class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(PH[0][0])}?width=1920" alt="${t(PH[0][2])}"><h1>${T(H.h1)}</h1><p>${T(H.lead)}</p><div class="cta"><a href="#" data-go="investors">${T(H.c1)}</a><a href="#" data-go="contact">${T(H.c2)}</a></div><div class="credit">${t(PH[0][2])}. <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PH[0][0])}" target="_blank" rel="noopener">${PH[0][1]}, Wikimedia Commons</a></div></section>
+<section class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(PH[0][0])}?width=1920" alt="${t(PH[0][2])}"><h1>${T(H.h1)}</h1><p>${T(H.lead)}</p><div class="cta"><a href="#" data-go="investors">${T(H.c1)}</a><a href="#" data-go="enquiry">${T(H.c2)}</a></div><div class="credit">${t(PH[0][2])}. <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PH[0][0])}" target="_blank" rel="noopener">${PH[0][1]}, Wikimedia Commons</a></div></section>
 <div class="kpis">${H.k.map(k=>`<div><b>${t(k)}</b><span>${T(k[4])}</span></div>`).join('')}<small>${a('pres')} &nbsp; ${a('reg')}</small></div>
 <section id="investors"><h2>${T(H.inv)}</h2><div class="explore"><div><div class="chips">${H.f.map((f,i)=>`<button data-f="${i}" aria-pressed="${flt==i}">${T(f)}</button>`).join('')}</div><div id="rows">${rows()}</div><p class="note">${T(H.invn)}</p></div>
 <div class="side" id="map-sec"><div id="map" aria-label="${T(H.mapt)}"></div><div class="pts">${M.map((m,i)=>`<button data-m="${i}">${m[2]}</button>`).join('')}</div><p class="note">${T(H.mapn)}</p></div></div></section>
 <section id="sectors" class="white"><h2>${T(H.sect)}</h2><div class="cols"><div><h3>${T(H.gov)}</h3><p>${T(H.govt)}<br><small>${a('nat')}</small></p><p>${T(H.reg2)}<br><small>${a('reg')}</small></p></div><div><h3>${T(H.dem)}</h3>${sv.map(s=>`<div class="bar"><span>${T(s[0])}</span><i style="width:${s[1]*2}%"></i><span>≈${s[1]}%</span></div>`).join('')}<p class="note">${T(H.demn)}<br>${a('ey')}</p></div></div>
 <h3 style="margin-top:44px">${T(H.pick)}</h3>${sec.map(s=>`<div class="sector"><h3>${T(s[0])}</h3><div><span class="lbl">${T(H.why)}</span>${T(s[1])}</div><div><span class="lbl">${T(H.chk)}</span>${T(s[2])}</div></div>`).join('')}<p class="note">${a('reg')} · ${a('ey')}</p></section>
+<section id="costs"><h2>${T(H.cost)}</h2><table><thead><tr><th>${T(H.ch[0])}</th><th>${T(H.ch[1])}</th></tr></thead><tbody>${H.ct.map(r=>`<tr><td>${T(r[0])}<br><small>${a(r[2])}</small></td><td>${T(r[1])}</td></tr>`).join('')}</tbody></table><p class="note">${T(H.ctn)} ${a('fx')} &nbsp; ${a('tou')}</p></section>
+<section id="location" class="white"><h2>${T(H.loch)}</h2><div class="facts">${H.lc.map(r=>`<div><b>${T(r[1])}</b><span>${T(r[0])}</span><br><small>${a(r[2])}</small></div>`).join('')}</div><p class="note">${T(H.lcn)}</p></section>
 <section class="saf" id="incentives"><h2>${T(H.inc)}</h2><div class="cols">${H.il.map(x=>`<p>${T(x)}</p>`).join('')}</div><p><b>${T(H.law)}</b><br>${a('pwc')} · ${a('faq')}</p></section>
 <section id="voices"><h2>${T(H.voice)}</h2><div class="cols">${H.q.map(q=>`<blockquote><p>${T(q)}</p><div>${T(q[4])}</div><small>${a(q[5])}</small></blockquote>`).join('')}</div></section>
 <section id="media" style="padding-top:0"><h2>${T(H.med)}</h2><ul>${H.ml.map(m=>`<li><a href="${S[m[4]][0]}" target="_blank" rel="noopener">▶ ${T(m)} ↗</a></li>`).join('')}</ul><h3 style="margin-top:32px">${T(H.gal)}</h3><div class="gal">${PH.slice(1).map(p=>fig(p,800)).join('')}</div></section>
+<section id="enquiry" class="white"><h2>${T(H.fh)}</h2><form id="enq">${H.ff.map((f,i)=>`<label${i==4?' class="full"':''}>${T(f)}${i==4?'<textarea rows="4"></textarea>':'<input>'}</label>`).join('')}<div class="full cta2"><button type="submit">${T(H.fm)}</button><button type="button" id="cp">${T(H.fc)}</button><span id="fs" role="status"></span></div></form><p class="note">${T(H.fn)}</p></section>
 <section class="night" id="contact"><div class="cols"><div><h2>${T(H.con)}</h2><ol>${H.steps.map(s=>`<li>${T(s)}</li>`).join('')}</ol></div><div><h3>${T(H.dir)}</h3><p><a class="big" href="tel:+998722215303">+998 72 221 53 03</a><br>info@fezjizzakh.uz<br>${a('fez')}</p></div></div></section>
 <section><details><summary>${T(H.srcs)}</summary><ol class="src">${Object.keys(S).map(k=>`<li>${a(k)}</li>`).join('')}</ol></details><p class="note">${T(H.abc)}<br>${T(H.note)}</p></section>`;document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+'px');drawMap()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-f],[data-go],[data-m]');if(!b)return;if(b.dataset.m!==undefined){if(map){const m=M[b.dataset.m];map.setView([m[0],m[1]],11);mk[b.dataset.m].openPopup();document.getElementById('map').scrollIntoView({block:'center'})}}else if(b.dataset.l){lang=b.dataset.l;try{history.replaceState(null,'','#'+lang)}catch(_){}draw()}else if(b.dataset.f!==undefined){flt=+b.dataset.f;document.getElementById('rows').innerHTML=rows();document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b||+x.dataset.f===flt))}else{e.preventDefault();document.getElementById(b.dataset.go).scrollIntoView()}});
+const msg=()=>[...document.querySelectorAll('#enq input,#enq textarea')].map((e,i)=>T(H.ff[i])+': '+e.value).join('\n');
+document.addEventListener('submit',e=>{e.preventDefault();location.href='mailto:info@fezjizzakh.uz?subject='+encodeURIComponent('Investment enquiry: Jizzakh')+'&body='+encodeURIComponent(msg())});
+document.addEventListener('click',e=>{if(e.target.id!=='cp')return;const st=document.getElementById('fs');navigator.clipboard.writeText(msg()).then(()=>st.textContent=T(H.fok),()=>st.textContent=T(H.fno))});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LG.includes(h)){lang=h;draw()}});
 draw();
 </script></body></html>
