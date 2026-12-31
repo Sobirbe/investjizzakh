@@ -1,5 +1,5 @@
-"""Builds the English pages, sitemap and 404 from data/*.json. Run: python3 build/build.py"""
-import json, math, urllib.parse
+"""Builds the pages in four languages, sitemap and 404 from data/*.json. Run: python3 build/build.py"""
+import json, math, sys, urllib.parse
 from pathlib import Path
 from html import escape as e
 R = Path(__file__).resolve().parent.parent
@@ -91,11 +91,11 @@ f'''<section class="top" id="land">
  <div class="goal"><b>$6.3bn</b><p>Foreign investment the region aims to attract in 2027</p><p class="meta">{tag("Target")} {src("reg")}</p></div>
  <div class="goal"><b>80</b><p>Projects planned for 2027, worth about $455m, with 18,800 jobs. A separate list from the $6.3bn target.</p><p class="meta">{tag("Planned")} {src("reg")}</p></div>
 </section>
-<section class="here"><div><h2>Who is already here</h2>{firms([x for x in I if x["status"]=="Operating"], "h3")}<p><a href="investors/">All investors and planned projects</a></p></div>{mapblock([0,1,2,3])}</section>
+<section class="here"><div><h2>Who is already here</h2>{firms([x for x in I if x["status"]=="Operating"], "h3")}<p><a href="investors/">All investors and planned projects</a></p></div>{mapblock([0,1,2,3,4])}</section>
 <section class="white"><h2>Three sectors to look at first</h2><p class="meta">Our analytical suggestion, not an official list.</p>
  <div class="sec"><h3>Auto and EV parts</h3><p>BYD and ADM Jizzakh assemble vehicles in the region.</p><p><a href="sectors/#auto">What to check first</a></p></div>
  <div class="sec"><h3>Agro-processing</h3><p>7,000 ha of new orchards and vineyards are planned for 2027. {src("reg")}</p><p><a href="sectors/#agro">What to check first</a></p></div>
- <div class="sec"><h3>Electrical equipment and renewables</h3><p>Large solar plants by Huadian and Masdar operate in the region.</p><p><a href="sectors/#energy">What to check first</a></p></div></section>
+ <div class="sec"><h3>Electrical equipment and renewables</h3><p>Solar plants by Huadian and Masdar and a gas power plant by Cengiz operate in the region.</p><p><a href="sectors/#energy">What to check first</a></p></div></section>
 <section class="askbox"><div><h2>Ask a question</h2><p>Send your sector, land and power needs to the Jizzakh free economic zone directorate. This site stores nothing, and we cannot guarantee a reply.</p></div>
  <div><p class="actions"><a class="btn" href="invest/#enquiry">Write an enquiry</a></p><p><a href="tel:+998722215303">{PHONE}</a><br>{CONTACT}</p></div></section>''', maps=True)
 
@@ -116,9 +116,9 @@ f'''<section class="split"><div class="plan">{parcels()}{ztable()}{ZNOTE}</div><
 ["Sharaf Rashidov zone","Ready-to-use buildings for projects",tag("Planned"),src("infra")]])}</section>''')
 
 # ---------- investors
-opts = lambda k: "".join(f"<option>{e(v)}</option>" for v in sorted({x[k] for x in I}))
-page("investors", "Foreign investors in Jizzakh: operating, under construction and planned", "Who invests in Jizzakh region, by country, sector and status, with sources and approximate locations.",
-head("Investors", "Operating plants, one power station under construction and two proposals. The list is not complete, and company figures need company confirmation.") +
+opts = lambda k: "".join(f'<option value="{e(v)}">{e(v)}</option>' for v in sorted({x[k] for x in I}))
+page("investors", "Foreign investors in Jizzakh: operating and planned", "Who invests in Jizzakh region, by country, sector and status, with sources and approximate locations.",
+head("Investors", "Operating plants and two proposals. The list is not complete, and company figures need company confirmation.") +
 f'''<section class="here"><div>
 <form class="filters" id="filters" hidden><label>Country<select name="country"><option value="">All</option>{opts("from")}</select></label><label>Sector<select name="sector"><option value="">All</option>{opts("sector")}</select></label><label>Status<select name="status"><option value="">All</option>{opts("status")}</select></label></form>
 <p class="meta" id="count" role="status"></p>{firms(I)}</div>{mapblock(range(len(P)))}</section>''', maps=True)
@@ -132,7 +132,7 @@ page("sectors", "Priority sectors for investment in Jizzakh", "Auto and EV parts
 head("Sectors", "Three sectors we suggest looking at first, and two more in brief. This is our analytical view, not an official list.") +
 sector("auto","Auto and EV parts", f"Two vehicle assemblers operate in the region. Filters, seats and shock absorbers have been listed as planned local production. {src('reg')}", f"BYD (over 41,000 cars in 2026 to 20 December, {src('byd')}) and ADM Jizzakh (new hybrid and EV line, {src('adm')}).", "Actual purchase volumes, the assemblers' quality and approval requirements, and availability of trained staff. Jizzakh Polytechnic's engineering faculty trains about 300 specialists a year. " + src("infra"), 'Ask the assemblers which parts they will buy locally, then <a href="../invest/#enquiry">ask about floor space or a plot</a>.') +
 sector("agro","Agro-processing", f"7,000 ha of new orchards and vineyards are planned for 2027, along with poultry and sheep projects. {src('reg')}", f"A $140 million agro-industrial complex has been discussed with Shaanxi Orange Industrial; it is a proposal. {src('orange')}", "Water supply, raw material volumes by season, cold storage, and the limits on foreigners leasing farmland. " + src("faq"), 'Name your crop and annual volume in <a href="../invest/#enquiry">an enquiry</a>.') +
-sector("energy","Electrical equipment and renewables", f"Large power projects create a local energy base and possible demand for equipment and services. {src('reg')}", f"Huadian 500 MW solar ({src('hua')}), Masdar 220 MW solar ({src('infra')}), Cengiz 550 MW gas plant under construction ({src('cenco')}).", "Grid connection, power purchase terms, gas infrastructure and whether operators buy equipment locally.", 'State your power demand in MW in <a href="../invest/#enquiry">an enquiry</a>.') +
+sector("energy","Electrical equipment and renewables", f"Large power projects create a local energy base and possible demand for equipment and services. {src('reg')}", f"Huadian 500 MW solar ({src('hua')}), Masdar 220 MW solar ({src('infra')}), Cengiz 550 MW gas plant ({src('cenlive')}).", "Grid connection, power purchase terms, gas infrastructure and whether operators buy equipment locally.", 'State your power demand in MW in <a href="../invest/#enquiry">an enquiry</a>.') +
 f'''<section class="white"><h2>Also here, in brief</h2><div class="sec"><h3>Building materials and glass</h3><p>Huaxin Cement and Mingyuan Silk Road already produce here.</p><p>Check market overcapacity, energy cost and environmental rules.</p></div>
 <div class="sec"><h3 id="tourism">Zomin tourism</h3><p>Resorts in Zomin, Bakhmal and Forish are to be linked into one route. {src("reg")}</p><p>Check seasonality, roads, water and nature protection rules.</p></div><div class="gal">{gal}</div></section>''')
 
@@ -180,7 +180,7 @@ f'''<section class="split"><div><h2>Steps</h2><ol class="steps">
 # ---------- sources
 srows = [[f'<a href="{e(v[0])}" target="_blank" rel="noopener">{e(v[1])}</a>', e(v[2]), e(v[3])] for v in S.values()]
 page("sources", "Sources and method: Invest in Jizzakh", "All sources used on this site, when they were checked, and where they disagree.",
-head("Sources and method", "Each figure is marked as actual, target, planned, under construction or unconfirmed, and linked to where it comes from.") +
+head("Sources and method", "Each figure is marked as actual, target, planned or unconfirmed, and linked to where it comes from.") +
 f'''<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
 ["Land by zone","The brochure with zone totals is undated. It says there are four zones but lists five."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
@@ -188,13 +188,15 @@ f'''<section class="white"><h2>Where sources disagree or fall short</h2>{table([
 ["Zone tax bands","Land and property relief and profit tax relief use different bands. A ministry web page showed bands that differ again."],
 ["ADM Jizzakh brands","Earlier text named Kia, Chery and Haval; the cited article names Chery, Haval and Changan. Brands are left out."],
 ["JAH (automotive wiring)","Removed: the article previously cited does not mention the company."],
-["Cengiz power plant","Scheduled for 1 January 2027 or the end of 2026; start of operation not confirmed."],
 ["Waste-to-energy","The source page did not load on 1 January 2027."]])}</section>
 <section><h2>All sources</h2>{table(["Source","Published","Last checked"],srows)}<p class="meta">Last update: 1 January 2027.</p></section>''')
 
-# ---------- sitemap and 404
-urls = ["en/"] + [f"en/{s}/" for s,_ in PAGES]
-(R/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+# ---------- 404, other languages, sitemap
 links = "".join(f'<li><a href="/investjizzakh/en/{s}/">{n}</a></li>' for s,n in PAGES)
 (R/"404.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Page not found: Invest in Jizzakh</title><link rel="stylesheet" href="/investjizzakh/assets/site.css"></head><body><main><div class="pagehead"><h1>Page not found</h1><p class="lead">The address may be old or mistyped. Start from one of these pages.</p><ul><li><a href="/investjizzakh/en/">Home</a></li>{links}</ul></div></main></body></html>')
-print("built", len(urls), "pages")
+sys.path.insert(0, str(R/"build"))
+import languages
+missing = set()
+languages.build(BASE, CONTACT, missing)
+for m in sorted(missing): print("untranslated", m)
+print("built", len(languages.SLUGS) * len(languages.CODES), "pages")

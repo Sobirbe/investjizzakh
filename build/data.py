@@ -17,8 +17,7 @@ s("minw","https://sodst.ca/tpost/esvt9pu911-uzbekistan-payroll-taxes-in-2026-emp
 s("tou","https://www.spot.uz/en/2026/09/27/energy-tariff-shift","Spot.uz","27 Sep 2026")
 s("orange","https://uza.uz/ar/posts/140-million-agro-industrial-complex-to-be-built-in-jizzakh_931612","UzA","3 Nov 2026")
 s("wte","https://daryo.uz/en/2026/09/18/uzbekistan-to-attract-130mn-investment-for-jizzakh-waste-to-energy-project/","Daryo","18 Sep 2026","not opened: page failed to load")
-s("cen","https://www.uzdaily.uz/en/foreign-investors-unveil-new-energy-projects-in-uzbekistan/","UzDaily","18 Oct 2026")
-s("cenco","https://www.cengizenerji.com.tr/en/basinbultenleri/cengiz-enerji-ozbekistandaki-yeni-santralinin-finansman-kapanisini-tamamladi","Cengiz Enerji","undated")
+s("cenlive","https://www.uzdaily.uz/en/uzbekistan-launches-550-mw-power-plant-in-jizzakh-region/","UzDaily","20 Nov 2026")
 s("gem","https://www.gem.wiki/Cengiz_Enerji_Jizzakh_CHP_power_station","Global Energy Monitor wiki","2026")
 s("sezreg","https://invest.gov.uz/?p=541","invest.gov.uz, zone procedure","undated","search extract only")
 s("agency","https://invest.gov.uz/wp-content/uploads/Prezentatsiya-ANG-ZHizzah_compressed-1.pdf","Jizzakh project presentation, invest.gov.uz","undated","search extract only")
@@ -32,8 +31,8 @@ I = [
  ["Huaxin Cement Jizzakh","China","Building materials and glass","Operating","Cement, 1.2 million tonnes a year; about $150 million invested.","cem",1],
  ["China Huadian","China","Energy and utilities","Operating","500 MW solar. Full commercial operation reported from May 2026.","hua",2],
  ["Masdar","United Arab Emirates","Energy and utilities","Operating","220 MW solar power.","infra",3],
- ["Cengiz Holding (Cenergo)","Türkiye","Energy and utilities","Under construction","550 MW gas power plant. The company scheduled commissioning for 1 January 2027; we found no confirmation that it has started.","cenco",4],
+ ["Cengiz Holding (Cenergo)","Türkiye","Energy and utilities","Operating","550 MW gas power plant. Supplying electricity to the national grid since 20 November 2026.","cenlive",4],
  ["CCECC and Cevia Enviro","China","Energy and utilities","Planned","Waste-to-energy, about $130 million, 1,000 tonnes a day, 2026 to 2028. Source could not be re-opened.","wte",None],
  ["Shaanxi Orange Industrial","China","Agri-food","Planned","Agro-industrial complex, $140 million, about 1,000 jobs, 2026 to 2030.","orange",None]]
 dump("investors.json", [dict(zip(["name","from","sector","status","what","src","point"], x)) for x in I])
-dump("points.json", [[40.116,67.842,"Jizzakh city: BYD, ADM, Mingyuan"],[40.386,67.818,"Zafarobod district: Huaxin Cement"],[40.419,67.179,"Forish district: China Huadian"],[40.13,67.55,"Gallaorol district: Masdar"],[40.092,67.943,"Sharaf Rashidov district: Cengiz power plant site"]])
+dump("points.json", [[40.116,67.842,"Jizzakh city: BYD, ADM, Mingyuan"],[40.386,67.818,"Zafarobod district: Huaxin Cement"],[40.419,67.179,"Forish district: China Huadian"],[40.13,67.55,"Gallaorol district: Masdar"],[40.092,67.943,"Sharaf Rashidov district: Cengiz power plant"]])

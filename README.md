@@ -2,10 +2,9 @@
 
 Independent guide to investing in Jizzakh region. Not an official government website.
 
-- `en/`: generated English pages. Do not edit by hand.
-- `data/`: shared facts (zones, investors, map points, sources).
-- `build/build.py`: run `python3 build/build.py` after changing data or page text.
-  (`build/data.py` recreated the data files on 1 January 2027; running it again overwrites manual edits to them.)
-- `index.html`: the earlier four-language page, still the front page until the other languages are rebuilt.
+- `build/build.py`: run `python3 build/build.py` (needs `beautifulsoup4`) after changing data, page text or translations. It writes `index.html`, `en/`, `ru/`, `uz/`, `zh/`, `404.html` and `sitemap.xml`. Do not edit those by hand.
+- `data/`: shared facts (zones, investors, map points, sources) and translations (`data/i18n/`).
+- If you change an English sentence, update its key in each file in `data/i18n/`. The build lists anything untranslated.
+- `build/data.py` recreated the data files on 1 January 2027; running it again overwrites manual edits to them.
 
 The enquiry address is `CONTACT` in `build/build.py`. Photos load from Wikimedia Commons; map tiles from OpenStreetMap.

@@ -57,9 +57,9 @@
   "name": "Cengiz Holding (Cenergo)",
   "from": "Türkiye",
   "sector": "Energy and utilities",
-  "status": "Under construction",
-  "what": "550 MW gas power plant. The company scheduled commissioning for 1 January 2027; we found no confirmation that it has started.",
-  "src": "cenco",
+  "status": "Operating",
+  "what": "550 MW gas power plant. Supplying electricity to the national grid since 20 November 2026.",
+  "src": "cenlive",
   "point": 4
  },
  {

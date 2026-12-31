@@ -149,18 +149,6 @@
   "18 Sep 2026",
   "not opened: page failed to load"
  ],
- "cen": [
-  "https://www.uzdaily.uz/en/foreign-investors-unveil-new-energy-projects-in-uzbekistan/",
-  "UzDaily",
-  "18 Oct 2026",
-  "1 January 2027"
- ],
- "cenco": [
-  "https://www.cengizenerji.com.tr/en/basinbultenleri/cengiz-enerji-ozbekistandaki-yeni-santralinin-finansman-kapanisini-tamamladi",
-  "Cengiz Enerji",
-  "undated",
-  "1 January 2027"
- ],
  "gem": [
   "https://www.gem.wiki/Cengiz_Enerji_Jizzakh_CHP_power_station",
   "Global Energy Monitor wiki",
@@ -178,5 +166,11 @@
   "Jizzakh project presentation, invest.gov.uz",
   "undated",
   "search extract only"
+ ],
+ "cenlive": [
+  "https://www.uzdaily.uz/en/uzbekistan-launches-550-mw-power-plant-in-jizzakh-region/",
+  "UzDaily",
+  "20 Nov 2026",
+  "1 January 2027"
  ]
 }
