@@ -121,7 +121,14 @@ page("investors", "Foreign investors in Jizzakh: operating and planned", "Who in
 head("Investors", "Operating plants and planned projects. The list is not complete, and company figures need company confirmation.") +
 f'''<section class="here"><div>
 <form class="filters" id="filters" hidden><label>Country<select name="country"><option value="">All</option>{opts("from")}</select></label><label>Sector<select name="sector"><option value="">All</option>{opts("sector")}</select></label><label>Status<select name="status"><option value="">All</option>{opts("status")}</select></label></form>
-<p class="meta" id="count" role="status"></p>{firms(I)}</div>{mapblock(range(len(P)))}</section>''', maps=True)
+<p class="meta" id="count" role="status"></p>{firms(I)}</div>{mapblock(range(len(P)))}</section>
+<section class="white" id="voices"><h2>What companies say</h2><div class="quotes">
+<figure><blockquote><p>BYD “will increase its investment in Uzbekistan and introduce the latest technologies and new models”.</p></blockquote><figcaption><p class="meta">He Zhiqi, Executive Vice President, BYD, December 2026. {src("bydq")}</p></figcaption></figure>
+<figure><blockquote><p>“For miles around there was only open desert.”</p></blockquote><figcaption><p class="meta">Li Wenming, general manager of Mingyuan, on the early days of construction (translated from Chinese). {src("myq")}</p></figcaption></figure></div></section>
+<section id="media"><h2>Video and photo reports</h2><ul>
+<li><a href="https://uza.uz/en/posts/uzbekistan-china-cooperation-in-the-automotive-sector-is-expanding-video_751627" target="_blank" rel="noopener">UzA: cooperation with China in the automotive sector, with video (August 2025)</a></li>
+<li><a href="https://www.uzdaily.uz/en/byd-plant-in-uzbekistan-plans-to-raise-output-to-500000-cars/" target="_blank" rel="noopener">UzDaily: the BYD plant and its expansion plans, with video (October 2026)</a></li>
+<li><a href="https://kun.uz/news/2026/09/01/ozbekistonda-yigilgan-bydlar-sifati-xitoydagidekmi-zavod-ichidan-reportaj" target="_blank" rel="noopener">Kun.uz: inside the BYD plant, in Uzbek, labelled as paid content (September 2026)</a></li></ul></section>''', maps=True)
 
 # ---------- sectors
 def sector(i, name, why, buyers, check, nxt):

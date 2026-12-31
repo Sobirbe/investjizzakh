@@ -24,6 +24,8 @@ s("gem","https://www.gem.wiki/Cengiz_Enerji_Jizzakh_CHP_power_station","Global E
 s("sezreg","https://invest.gov.uz/?p=541","invest.gov.uz, zone procedure","undated","search extract only")
 s("agency","https://invest.gov.uz/wp-content/uploads/Prezentatsiya-ANG-ZHizzah_compressed-1.pdf","Jizzakh project presentation, invest.gov.uz","undated","search extract only")
 for k in ["pq35","loc","gem","bux","soc27"]: S[k][3] = "search extract only"
+s("bydq","https://www.uzdaily.uz/en/byd-begins-ckd-production-of-the-yuan-up-in-uzbekistan-plans-to-double-plant-capacity-to-100000-vehicles/","UzDaily","22 Dec 2026")
+s("myq","https://www.yidaiyilu.gov.cn/p/0MKS58UL.html","People's Daily via yidaiyilu.gov.cn (in Chinese)","24 Jan 2024")
 dump("sources.json", S)
 
 I = [
