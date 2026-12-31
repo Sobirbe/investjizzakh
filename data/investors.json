@@ -1,0 +1,8 @@
+[
+{"name":"BYD Uzbekistan Factory","from":"China and Uzbekistan","what":"Electric and hybrid cars. Over 41,000 built, 1 January to 20 December 2026.","src":"byd","point":0},
+{"name":"ADM Jizzakh","from":"Uzbekistan, foreign brands","what":"Vehicle assembly. A hybrid and EV line of about $100 million is under construction.","src":"adm","point":0},
+{"name":"Mingyuan Silk Road","from":"China","what":"Glass lines of 120 and 185 tonnes a day (2024).","src":"glass","point":0},
+{"name":"Huaxin Cement Jizzakh","from":"China","what":"Cement, 1.2 million tonnes a year; about $150 million invested.","src":"cem","point":1},
+{"name":"China Huadian","from":"China","what":"500 MW solar. Full commercial operation reported from May 2026.","src":"hua","point":2},
+{"name":"Masdar","from":"United Arab Emirates","what":"220 MW solar power.","src":"infra","point":3}
+]
