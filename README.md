@@ -8,3 +8,5 @@ Independent guide to investing in Jizzakh region. Not an official government web
 - `build/data.py` recreated the data files on 1 January 2027; running it again overwrites manual edits to them.
 
 The enquiry address is `CONTACT` in `build/build.py`. Photos load from Wikimedia Commons; map tiles from OpenStreetMap.
+
+`data/districts.json` holds simplified district outlines from the Ochiq Tuman boundary file: © OpenStreetMap contributors, ODbL 1.0, with HDX COD-AB (CC BY-IGO) and pdlpad/SOATO (CC BY 4.0) components. Not official boundaries.

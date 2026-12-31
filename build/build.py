@@ -16,11 +16,22 @@ def tag(s): return f'<span class="tag {s.split()[0].lower()}">{s}</span>'
 ha = lambda x: f"{x:,.1f}"
 total, free = sum(z["total"] for z in Z), sum(z["free"] for z in Z)
 
-def parcels(link=""):
-    span = sum(math.sqrt(z["total"]) for z in Z)
-    return '<div class="parcels">' + "".join(
-      f'<a class="parcel" href="{link}#zone-{z["id"]}" style="--w:{math.sqrt(z["total"])/span*100:.2f}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares listed as free">'
-      f'<i style="height:{z["free"]/z["total"]*100:.1f}%"></i><b>{z["id"]}</b></a>' for z in Z) + '</div><p class="legend"><span class="key freek"></span> Free land <span class="key"></span> Not listed as free. Squares are to scale by area, not by shape or position.</p>'
+def choropleth(link=""):
+    G = load("districts.json")
+    zone = {z["id"]: z for z in Z}
+    shade = {"1708209": ("d3", "A", "A", "Gallaorol"), "1708218": ("d2", "B", "B, E", "Zomin"), "1708212": ("d1", "D", "D", "Sharaf Rashidov")}
+    base = "".join(f'<path d="{v["d"]}"/>' for k, v in G["districts"].items() if k not in shade)
+    marks = labels = ""
+    for k, (cls, zid, letters, name) in shade.items():
+        v, z = G["districts"][k], zone[zid]
+        x, y = v["at"]
+        marks += f'<a class="{cls}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares listed as free"><path d="{v["d"]}"/></a>'
+        labels += f'<text class="nm" x="{x}" y="{y-34}">{name}</text><text class="big" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
+    return (f'<p class="maptitle">Zone land listed as free, hectares by district</p><svg class="choro" viewBox="0 0 {G["w"]} {G["h"]}" role="group" aria-label="Map of Jizzakh region districts">'
+            f'<g class="none">{base}</g>{marks}<g class="lbl" aria-hidden="true">{labels}</g></svg>'
+            '<ul class="scale"><li><span class="key k3"></span> 600 and more</li><li><span class="key k2"></span> 200 to 599</li><li><span class="key k1"></span> Under 200</li><li><span class="key k0"></span> No zone placed here</li></ul>'
+            '<p class="legend">C, the Jizzakh free economic zone, is not on the map: the locations of its 5 sites are not verified.</p>'
+            '<p class="legend">Each other zone is placed by the district in its name; plot boundaries are not shown. District lines are not official: © OpenStreetMap contributors (ODbL), with HDX and pdlpad data.</p>')
 def ztable():
     rows = "".join(f'<tr id="zone-{z["id"]}"><th scope="row"><b>{z["id"]}</b><span>{e(z["name"])}<small>{e(z["type"])}</small></span></th><td>{ha(z["total"])}</td><td class="free">{ha(z["free"])}</td></tr>' for z in Z)
     return f'<table class="zones"><thead><tr><th scope="col">Zone</th><th scope="col">Total, ha</th><th scope="col">Free, ha</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><th scope="row">All five</th><td>{ha(total)}</td><td>{ha(free)}</td></tr></tfoot></table>'
@@ -84,7 +95,7 @@ f'''<section class="top" id="land">
  <div class="intro"><h1>Where can you build in Jizzakh?</h1>
   <p class="lead">Five economic and industrial zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as free. Most of it is outside the main free economic zone.</p>
   <ul class="routes"><li><a href="land/">Find land</a></li><li><a href="investors/">See who is here</a></li><li><a href="invest/#enquiry">Ask about a plot</a></li></ul>{WARN}</div>
- <div class="plan">{parcels("land/")}{ztable()}{ZNOTE}</div>
+ <div class="plan">{choropleth("land/")}{ztable()}{ZNOTE}</div>
 </section>
 <section class="figures" aria-label="Investment results and targets">
  <div><b>$1.4bn</b><p>Foreign investment used in the region over the year reported in January 2026</p><p class="meta">{tag("Actual")} {src("pres")}</p></div>
@@ -102,7 +113,7 @@ f'''<section class="top" id="land">
 # ---------- land
 page("land", "Land and industrial zones in Jizzakh: free hectares by zone", "Total and free land in five economic and industrial zones of Jizzakh region, how plots are allocated, and what is planned.",
 head("Land and zones", f"The five zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as free. Only {ha(Z[2]['free'])} ha of that is in the Jizzakh free economic zone.") +
-f'''<section class="split"><div class="plan">{parcels()}{ztable()}{ZNOTE}</div><div>{WARN}
+f'''<section class="split"><div class="plan">{choropleth()}{ztable()}{ZNOTE}</div><div>{WARN}
 <h2>Zone or industrial zone?</h2><p>A free economic zone participant can get tax and customs relief that depends on the amount invested. Do not assume the small industrial zones carry the same relief: ask which regime applies to the plot. <a href="../costs/#incentives">See incentives</a>.</p>
 <h2>Where exactly?</h2><p>We have no verified coordinates or plot boundaries for these zones, so we do not show them on a map.</p>
 <h2>Utilities at the plot</h2><p>Power, gas and water capacity by plot: <strong>not published, ask the directorate</strong>.</p></div></section>
