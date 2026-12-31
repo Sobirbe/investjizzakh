@@ -143,12 +143,6 @@
   "3 Nov 2026",
   "1 January 2027"
  ],
- "wte": [
-  "https://daryo.uz/en/2026/09/18/uzbekistan-to-attract-130mn-investment-for-jizzakh-waste-to-energy-project/",
-  "Daryo",
-  "18 Sep 2026",
-  "not opened: page failed to load"
- ],
  "gem": [
   "https://www.gem.wiki/Cengiz_Enerji_Jizzakh_CHP_power_station",
   "Global Energy Monitor wiki",
@@ -172,5 +166,23 @@
   "UzDaily",
   "20 Nov 2026",
   "1 January 2027"
+ ],
+ "wte": [
+  "https://www.gazeta.uz/oz/2026/09/18/waste-to-energy/",
+  "Gazeta.uz (in Uzbek)",
+  "18 Sep 2026",
+  "1 January 2027"
+ ],
+ "keco": [
+  "https://kun.uz/en/news/2024/10/16/south-korea-to-build-62-million-waste-recycling-plant-in-jizzakh-region",
+  "Kun.uz",
+  "16 Oct 2024",
+  "1 January 2027"
+ ],
+ "pq35": [
+  "https://lex.uz/uz/docs/-8028084",
+  "lex.uz, PQ-35",
+  "30 Jan 2026",
+  "search extract only"
  ]
 }

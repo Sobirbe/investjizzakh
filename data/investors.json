@@ -67,8 +67,17 @@
   "from": "China",
   "sector": "Energy and utilities",
   "status": "Planned",
-  "what": "Waste-to-energy, about $130 million, 1,000 tonnes a day, 2026 to 2028. Source could not be re-opened.",
+  "what": "Municipal waste incineration with power generation: $130 million, 1,000 tonnes of waste a day, 2026 to 2028, on 10.8 ha in Gozgontepa mahalla, Sharaf Rashidov district.",
   "src": "wte",
+  "point": null
+ },
+ {
+  "name": "Korea Environment Corporation (K-eco)",
+  "from": "South Korea",
+  "sector": "Energy and utilities",
+  "status": "Planned",
+  "what": "Landfill gas recovery: a $6.2 million grant agreement signed in October 2024 for four years. Progress and commissioning not confirmed.",
+  "src": "keco",
   "point": null
  },
  {
