@@ -30,7 +30,7 @@ CONTACT = "info@fezjizzakh.uz"
 mail = f"mailto:{CONTACT}?subject={urllib.parse.quote('Investment enquiry: Jizzakh')}&body={urllib.parse.quote(body)}"
 
 page = f'''<!DOCTYPE html>
-<html lang="en" data-palette="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-palette="b"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invest in Jizzakh: zone land, investors and costs (independent guide)</title>
 <meta name="description" content="Independent guide to investing in Jizzakh, Uzbekistan: free land by zone, foreign investors already there, wages, energy tariffs and contacts, with sources.">
 <meta property="og:title" content="Invest in Jizzakh: an independent guide"><meta property="og:description" content="Zone land, investors and costs, with sources.">
@@ -97,7 +97,6 @@ page = f'''<!DOCTYPE html>
 </section>
 </main>
 <footer><p>Invest in Jizzakh is an independent information site, not an official government website. It is not legal or investment advice. Sources checked 31 December 2026.</p></footer>
-<div class="picker" role="group" aria-label="Preview palette"><span>Palette</span><button type="button" data-pal="a" aria-pressed="true">A: Glass</button><button type="button" data-pal="b" aria-pressed="false">B: Steppe</button></div>
 <script id="pts" type="application/json">{json.dumps(P)}</script>
 <script id="tpl" type="application/json">{json.dumps(body)}</script>
 <script src="../assets/vendor/leaflet.js"></script><script src="../assets/site.js"></script>

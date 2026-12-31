@@ -6,7 +6,6 @@
 @font-face{font-family:PlexC;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF}
 
 :root{--g:clamp(16px,4vw,72px);--disp:PlexC,"Arial Narrow",sans-serif}
-[data-palette=a]{--bg:#eef2f4;--paper:#fff;--ink:#132430;--mute:#4d606c;--line:#b9c8d0;--accent:#155e9c;--free:#1f7fc4;--taken:#c6d1d7;--band:#132430;--on:#fff}
 [data-palette=b]{--bg:#eeefe8;--paper:#fbfbf7;--ink:#261d2c;--mute:#5d5662;--line:#c3c4b4;--accent:#93264a;--free:#a62e55;--taken:#cbccbb;--band:#3d2a42;--on:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Plex,system-ui,sans-serif}
@@ -55,9 +54,7 @@ td.free{font-weight:600;color:var(--accent)}tr:target{background:var(--bg)}
 .sectors .sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:8px 32px;border-top:1px solid var(--ink);padding:20px 0}
 .askbox{background:var(--band);color:var(--on);display:grid;grid-template-columns:1fr 1fr;gap:32px}.askbox a{color:var(--on)}.askbox .btn{background:var(--on);color:var(--band)}.askbox button{background:transparent;color:var(--on);border-color:var(--on)}.askbox :focus-visible{outline-color:var(--on)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-footer{padding:24px var(--g) 90px;font-size:13px;color:var(--mute)}
-.picker{position:fixed;right:10px;bottom:10px;z-index:1500;background:var(--paper);border:1px solid var(--ink);padding:6px;display:flex;gap:6px;align-items:center;font-size:13px}
-.picker button{min-height:36px;padding:4px 10px}.picker button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+footer{padding:24px var(--g);font-size:13px;color:var(--mute)}
 @media(max-width:900px){
  .top,.here,.askbox{grid-template-columns:minmax(0,1fr)}.mapwrap{position:static}
  header{grid-template-columns:1fr auto;gap:2px 12px}.brand{grid-area:1/1}.ask{grid-area:1/2}.indep{grid-area:2/1/auto/3}nav{grid-area:3/1/auto/3;justify-content:space-between}
