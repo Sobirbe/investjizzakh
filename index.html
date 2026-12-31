@@ -4,47 +4,59 @@
 <meta name="claude:search" content="Independent investment guide to Jizzakh, Uzbekistan in Uzbek, Russian, English and Chinese: foreign-backed projects, investor map, photos, priority sectors, incentives and sources. Not an official government website.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1537b8;--night:#0b1020;--saf:#ffb000;--paper:#fff;--ink:#10142a;--mute:#566079;--line:#cfd5e4;--g:clamp(16px,4vw,64px)}
+:root{--juniper:#10392f;--deep:#0a2620;--snow:#f3f7f6;--sun:#f4bb16;--lapis:#1b4f9c;--ink:#12221e;--mute:#566a64;--line:#cddbd6;--g:clamp(16px,4vw,64px);--disp:"Sofia Sans Extra Condensed","Arial Narrow","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:break-word}
-h1,h2,h3{font-family:Unbounded,"Golos Text","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.15;margin:0 0 .5em}
-h2{font-size:clamp(22px,3.4vw,40px)}h3{font-size:17px}a{color:inherit;text-underline-offset:3px}
-figure{margin:0}figure img{display:block;width:100%;height:100%;object-fit:cover;background:var(--line)}
-figcaption{font-size:13px;color:var(--mute);padding-top:6px}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.gal img{aspect-ratio:4/3;height:auto}
-.wide img{width:100%;height:clamp(220px,42vw,520px)}.wide figcaption{padding:6px var(--g)}
-#map{height:clamp(380px,62vh,640px);z-index:0;color:var(--ink)}
-.pts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pts button{font:inherit;background:none;border:1px solid var(--ink);color:var(--ink);padding:6px 12px;cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;padding:10px var(--g);display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px}nav a{text-decoration:none}
-.lang button{font:inherit;background:none;color:#fff;border:1px solid #4a5478;padding:4px 10px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--saf);color:#1b1300;border-color:var(--saf)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
-section{padding:clamp(36px,6vw,80px) var(--g);scroll-margin-top:60px}
-.hero{background:var(--blue);color:#fff}
-.hero h1{font-size:clamp(32px,7.6vw,112px);font-weight:800;margin-bottom:.3em}
-.hero p{font-size:clamp(17px,2vw,24px);max-width:60ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:2px solid #fff;margin-top:36px}
-.kpis div{padding:14px 16px 0 0}.kpis b{display:block;font:800 clamp(26px,4vw,52px) Unbounded,sans-serif;color:var(--saf)}
-.night{background:var(--night);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chips button{font:inherit;padding:6px 14px;border:1px solid #4a5478;background:none;color:#fff;cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:var(--night)}
-.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,2.4fr) minmax(0,.8fr);gap:8px 20px;padding:16px 0;border-top:1px solid #2b3354}
-.row b{font-size:18px}.row .st{color:var(--saf);font-weight:700}.row small{color:#aab3d4}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--disp);line-height:1;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px)}h3{font-size:26px}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer;color:inherit;background:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:sticky;top:0;z-index:1000;background:var(--deep);color:#fff;padding:8px var(--g);display:grid;grid-template-columns:auto 1fr auto;gap:4px 28px;align-items:center}
+#brand{font:800 26px/1 var(--disp)}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;font-size:14px;scrollbar-width:none}nav a{text-decoration:none;padding:6px 0}nav a:hover{color:var(--sun)}
+.lang{display:flex;white-space:nowrap}.lang button{border:0;padding:6px 9px;font-size:13px;min-width:34px}
+.lang button[aria-pressed=true]{background:var(--sun);color:var(--deep);border-radius:3px;font-weight:700}
+section{padding:clamp(40px,6vw,88px) var(--g);scroll-margin-top:var(--head,60px)}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(78vh,720px);padding-block:120px 36px;color:#fff;background:var(--juniper);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,30,25,.94) 15%,rgba(8,30,25,.55) 55%,rgba(8,30,25,.15))}
+.hero h1{font-size:clamp(52px,9vw,136px);line-height:.92;margin-bottom:.2em;max-width:14ch}
+.hero p{font-size:clamp(17px,1.8vw,22px);max-width:54ch;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta a{padding:12px 20px;text-decoration:none;font-weight:700;border:2px solid #fff;border-radius:3px}.cta a:first-child{background:var(--sun);border-color:var(--sun);color:var(--deep)}
+.credit{font-size:12px;margin-top:20px;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;background:var(--sun);color:var(--deep);padding:22px var(--g)}
+.kpis b{display:block;font:800 clamp(36px,6vw,84px)/1 var(--disp)}.kpis span{font-size:clamp(13px,1.4vw,16px)}.kpis small{grid-column:1/-1}
+.explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:calc(var(--head,60px) + 16px)}
+#map{height:min(68vh,620px);z-index:0;color:var(--ink);background:var(--line)}
+.chips,.pts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.pts{margin:12px 0}
+.chips button,.pts button,.go{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:99px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--juniper);border-color:var(--juniper);color:#fff}
+.row{border-top:2px solid var(--line);padding:16px 0}
+.row .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row h3{margin:0;font-size:28px}.row p{margin:6px 0 10px}
+.st{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--juniper);color:#fff;white-space:nowrap}.st.no{background:var(--sun);color:var(--deep)}
+.row .meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mute)}
+.go{color:var(--lapis);font-weight:700}
+figure{margin:0}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+figcaption{font-size:12px;color:var(--mute);padding-top:6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px 12px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px}
+.white{background:#fff}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:2px 10px;margin:10px 0}
-.bar i{display:block;height:14px;background:var(--blue);grid-column:1}.bar span:first-child{grid-column:1/-1}
-.sector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:10px 28px;border-top:3px solid var(--ink);padding:20px 0}
+.bar i{display:block;height:12px;background:var(--lapis);grid-column:1;align-self:center}.bar span:first-child{grid-column:1/-1}
+.sector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:10px 28px;border-top:2px solid var(--line);padding:20px 0}
 .lbl{display:block;color:var(--mute);font-size:13px;font-weight:700}
-.saf{background:var(--saf);color:#1b1300}
-blockquote{margin:0;border-left:6px solid var(--blue);padding-left:18px}blockquote p{font-size:21px;margin:0 0 10px}
-.frame{border:2px dashed var(--mute);min-height:170px;display:flex;align-items:flex-end;padding:14px;color:var(--mute)}
-ol li{margin-bottom:10px}.src{font-size:14px;columns:320px}.src li{break-inside:avoid}
-.note{color:var(--mute);font-size:14px}.night .note{color:#aab3d4}
-@media(max-width:760px){.row,.sector{grid-template-columns:minmax(0,1fr)}}
+.saf{background:var(--juniper);color:#fff}.saf .cols p{margin:0;border-top:3px solid var(--sun);padding-top:14px}
+blockquote{margin:0}blockquote p{font:700 clamp(28px,3vw,38px)/1.08 var(--disp);margin:0 0 12px;color:var(--juniper)}
+.night{background:var(--deep);color:#fff}
+ol li{margin-bottom:10px}.big{font:800 clamp(32px,4vw,52px)/1.1 var(--disp);text-decoration:none;color:var(--sun)}
+details summary{cursor:pointer;font-weight:700}.src{font-size:14px;columns:320px}.src li{break-inside:avoid}
+.note{color:var(--mute);font-size:14px}.night .note{color:#a9c0b9}
+@media(max-width:900px){.explore,.sector{grid-template-columns:minmax(0,1fr)}.side{position:static}#map{height:360px}}
+@media(max-width:760px){#brand{font-size:21px}.lang button{padding:6px 7px}header{grid-template-columns:minmax(0,1fr) auto;column-gap:8px}nav{grid-column:1/-1;grid-row:2;gap:18px}.hero{min-height:76vh}.kpis{gap:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><strong id="brand"></strong><nav id="nav"></nav><div class="lang" id="lang"></div></header>
@@ -105,7 +117,7 @@ const sec=[
 ['Mavsumiylik, yöl va suv, tabiatni muhofaza qiliş.','Сезонность, дороги и вода, охрана природы.','Seasonality, roads and water, nature protection.','季节性、道路与供水、生态保护。']]];
 const sv=[[['Energetika','Энергетика','Energy and utilities','能源与公用事业'],49],[['Agrooziq-ovqat','Агропродовольствие','Agri-food','农业食品'],36],[['IT va dasturlaş','ИТ и программы','Software and IT','软件与信息技术'],35],[['Logistika','Логистика','Logistics','物流'],23],[['Qurilış, kimyo (har biri)','Стройка, химия (каждая)','Construction, chemicals (each)','建筑、化工（各）'],19],[['Farmatsevtika, avto','Фармацевтика, авто','Pharma, automotive','医药、汽车'],10]];
 const H={brand:['Jizzaxga sarmoya','Инвестируйте в Джизак','Invest in Jizzakh','投资吉扎克'],
-nav:[['Xarita','Карта','Map','地图'],['Investorlar','Инвесторы','Investors','在园企业'],['Sohalar','Отрасли','Sectors','重点行业'],['Imtiyozlar','Льготы','Incentives','优惠政策'],['Fikrlar','Отзывы','Voices','企业声音'],['Media','Медиа','Media','图片视频'],['Boğlaniş','Контакты','Contact','联系方式']],
+nav:[['Investorlar','Инвесторы','Investors','在园企业'],['Sohalar','Отрасли','Sectors','重点行业'],['Imtiyozlar','Льготы','Incentives','优惠政策'],['Fikrlar','Отзывы','Voices','企业声音'],['Media','Медиа','Media','图片视频'],['Boğlaniş','Контакты','Contact','联系方式']],
 h1:['Jizzax: işlab çiqaruvçilar allaqaçon şu yerda','Джизак: производители уже здесь','Jizzakh: manufacturers are already here','吉扎克：制造企业已经落户'],
 lead:['Avtomobil, quyoş energiyasi, sement va şişa. Xorijiy investorlar işlayotgan loyihalarni köring va öz sohangizni tanlang.','Автомобили, солнечная энергия, цемент и стекло. Посмотрите на работающие проекты и выберите свою отрасль.','Cars, solar power, cement and glass. See the projects already running, then choose your sector.','汽车、光伏、水泥与玻璃。先看已运营项目，再选择您的行业。'],
 k:[['$1,4 mlrd','$1,4 млрд','$1.4bn','14亿美元',['2025-yilda özlaştirilgan xorijiy investitsiya','освоено иностранных инвестиций в 2025 г.','foreign investment used in 2025','2025年实际使用外资']],['$6,3 mlrd','$6,3 млрд','$6.3bn','63亿美元',['2027-yil uçun MAQSAD','ЦЕЛЬ на 2027 г.','TARGET for 2027','2027年目标']],['80','80','80','80',['2027-yil uçun rejalangan yirik loyiha','крупных проектов в плане на 2027 г.','major projects planned for 2027','2027年计划重大项目']]],
@@ -137,6 +149,9 @@ mapn:['Nuqtalar tuman yoki şahar aniqligida, taxminiy. Boş maydonlar röyxati 
 nomap:['Xarita yuklanmadi.','Карта не загрузилась.','The map did not load.','地图未能加载。'],
 gal:['Jizzax suratlarda','Джизак в фотографиях','Jizzakh in photos','图说吉扎克'],
 note:['Mustaqil axborot sayti; davlat organining rasmiy sayti emas. Ma’lumotlar 2026-yil 31-dekabr holatiga. Suratlar litsenziyasi har bir fayl sahifasida.','Независимый информационный сайт, не официальный сайт госоргана. Данные на 31 декабря 2026 г. Лицензии фото указаны на странице каждого файла.','Independent information site, not an official government website. Information as of 31 December 2026. Each photo’s licence is on its file page.','独立信息网站，非政府机构官方网站。信息截至2026年12月31日。图片许可见各文件页面。'],
+show:['Xaritada körsatiş','Показать на карте','Show on map','在地图上查看'],
+c1:['Loyihalarni köriş','Смотреть проекты','See the projects','查看项目'],
+c2:['Boğlaniş','Связаться','Contact the zone','联系园区'],
 srcs:['Manbalar','Источники','Sources','资料来源'],
 abc:['Özbekça matn yangi lotin alifbosida (Ş, Ç, Ö, Ğ); qonun 2027-yil 22-apreldan kuçga kiradi.','Узбекская версия использует новый латинский алфавит (Ş, Ç, Ö, Ğ), закон вступает в силу 22 апреля 2027 г.','The Uzbek version uses the new Latin alphabet (Ş, Ç, Ö, Ğ), in force by law from 22 April 2027.','乌兹别克语版本采用新拉丁字母（Ş、Ç、Ö、Ğ），相关法律2027年4月22日生效。']};
 const PH=[['Zaamin_National_Park,_Uzbekistan.jpg','Mirzozominiy',['Zomin tabiati','Природа Зомина','Zaamin landscape','扎敏自然风光']],
@@ -162,27 +177,28 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribu
 window.mk=M.map(m=>L.circleMarker([m[0],m[1]],{radius:10,color:'#1537b8',weight:3,fillColor:'#ffb000',fillOpacity:1}).bindPopup(`<b>${m[2]}</b><br>${t(m[3])}`).bindTooltip(m[2]).addTo(map));
 map.fitBounds(M.map(m=>[m[0],m[1]]),{padding:[30,30]});
 }
-const ids=['map-sec','investors','sectors','incentives','voices','media','contact'];
+const ids=['investors','sectors','incentives','voices','media','contact'];
 const T=x=>t(x);
-function rows(){return P.filter(p=>flt==0?true:flt==1?p[1]=='cn'||p[1]=='cu':flt==2?p[1]!='cn'&&p[1]!='cu':p[2]==1).map(p=>`<div class="row"><div><b>${p[0]}</b><br><small>${T(C[p[1]])}</small></div><div class="st">${T(p[3])}</div><div>${T(p[4])}</div><div><small>${a(p[5])}</small></div></div>`).join('')}
+const PM={0:0,1:2,2:1,3:0,4:3,6:0};
+function rows(){return P.map((p,i)=>[p,i]).filter(([p])=>flt==0?true:flt==1?p[1]=='cn'||p[1]=='cu':flt==2?p[1]!='cn'&&p[1]!='cu':p[2]==1).map(([p,i])=>`<article class="row"><div class="top"><h3>${p[0]}</h3><span class="st${p[2]?' no':''}">${T(p[3])}</span></div><p>${T(p[4])}</p><div class="meta"><span>${T(C[p[1]])}</span>${i in PM?`<button class="go" data-m="${PM[i]}">${T(H.show)}</button>`:''}<span>${a(p[5])}</span></div></article>`).join('')}
 function draw(){
 document.documentElement.lang=lang==='zh'?'zh-CN':lang;
 brand.textContent=T(H.brand);
 nav.innerHTML=H.nav.map((n,i)=>`<a href="#" data-go="${ids[i]}">${T(n)}</a>`).join('');
 document.getElementById('lang').innerHTML=['UZ','RU','EN','中文'].map((n,i)=>`<button data-l="${LG[i]}" aria-pressed="${lang===LG[i]}">${n}</button>`).join('');
 main.innerHTML=`
-<section class="hero"><h1>${T(H.h1)}</h1><p>${T(H.lead)}</p><div class="kpis">${H.k.map(k=>`<div><b>${t(k)}</b>${T(k[4])}</div>`).join('')}</div><p style="font-size:14px">${a('pres')} · ${a('reg')}</p></section>
-<figure class="wide">${fig(PH[0],1920).slice(8,-9)}</figure>
-<section id="map-sec"><h2>${T(H.mapt)}</h2><div id="map"></div><div class="pts">${M.map((m,i)=>`<button data-m="${i}">${m[2]}</button>`).join('')}</div><p class="note">${T(H.mapn)}</p></section>
-<section class="night" id="investors"><h2>${T(H.inv)}</h2><div class="chips">${H.f.map((f,i)=>`<button data-f="${i}" aria-pressed="${flt==i}">${T(f)}</button>`).join('')}</div><div id="rows">${rows()}</div><p class="note">${T(H.invn)}</p></section>
-<section id="sectors"><h2>${T(H.sect)}</h2><div class="cols"><div><h3>${T(H.gov)}</h3><p>${T(H.govt)}<br><small>${a('nat')}</small></p><p>${T(H.reg2)}<br><small>${a('reg')}</small></p></div><div><h3>${T(H.dem)}</h3>${sv.map(s=>`<div class="bar"><span>${T(s[0])}</span><i style="width:${s[1]*2}%"></i><span>≈${s[1]}%</span></div>`).join('')}<p class="note">${T(H.demn)}<br>${a('ey')}</p></div></div>
+<section class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(PH[0][0])}?width=1920" alt="${t(PH[0][2])}"><h1>${T(H.h1)}</h1><p>${T(H.lead)}</p><div class="cta"><a href="#" data-go="investors">${T(H.c1)}</a><a href="#" data-go="contact">${T(H.c2)}</a></div><div class="credit">${t(PH[0][2])}. <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(PH[0][0])}" target="_blank" rel="noopener">${PH[0][1]}, Wikimedia Commons</a></div></section>
+<div class="kpis">${H.k.map(k=>`<div><b>${t(k)}</b><span>${T(k[4])}</span></div>`).join('')}<small>${a('pres')} &nbsp; ${a('reg')}</small></div>
+<section id="investors"><h2>${T(H.inv)}</h2><div class="explore"><div><div class="chips">${H.f.map((f,i)=>`<button data-f="${i}" aria-pressed="${flt==i}">${T(f)}</button>`).join('')}</div><div id="rows">${rows()}</div><p class="note">${T(H.invn)}</p></div>
+<div class="side" id="map-sec"><div id="map" aria-label="${T(H.mapt)}"></div><div class="pts">${M.map((m,i)=>`<button data-m="${i}">${m[2]}</button>`).join('')}</div><p class="note">${T(H.mapn)}</p></div></div></section>
+<section id="sectors" class="white"><h2>${T(H.sect)}</h2><div class="cols"><div><h3>${T(H.gov)}</h3><p>${T(H.govt)}<br><small>${a('nat')}</small></p><p>${T(H.reg2)}<br><small>${a('reg')}</small></p></div><div><h3>${T(H.dem)}</h3>${sv.map(s=>`<div class="bar"><span>${T(s[0])}</span><i style="width:${s[1]*2}%"></i><span>≈${s[1]}%</span></div>`).join('')}<p class="note">${T(H.demn)}<br>${a('ey')}</p></div></div>
 <h3 style="margin-top:44px">${T(H.pick)}</h3>${sec.map(s=>`<div class="sector"><h3>${T(s[0])}</h3><div><span class="lbl">${T(H.why)}</span>${T(s[1])}</div><div><span class="lbl">${T(H.chk)}</span>${T(s[2])}</div></div>`).join('')}<p class="note">${a('reg')} · ${a('ey')}</p></section>
 <section class="saf" id="incentives"><h2>${T(H.inc)}</h2><div class="cols">${H.il.map(x=>`<p>${T(x)}</p>`).join('')}</div><p><b>${T(H.law)}</b><br>${a('pwc')} · ${a('faq')}</p></section>
 <section id="voices"><h2>${T(H.voice)}</h2><div class="cols">${H.q.map(q=>`<blockquote><p>${T(q)}</p><div>${T(q[4])}</div><small>${a(q[5])}</small></blockquote>`).join('')}</div></section>
 <section id="media" style="padding-top:0"><h2>${T(H.med)}</h2><ul>${H.ml.map(m=>`<li><a href="${S[m[4]][0]}" target="_blank" rel="noopener">▶ ${T(m)} ↗</a></li>`).join('')}</ul><h3 style="margin-top:32px">${T(H.gal)}</h3><div class="gal">${PH.slice(1).map(p=>fig(p,800)).join('')}</div></section>
-<section class="night" id="contact"><div class="cols"><div><h2>${T(H.con)}</h2><ol>${H.steps.map(s=>`<li>${T(s)}</li>`).join('')}</ol></div><div><h3>${T(H.dir)}</h3><p>+998 72 221 53 03<br>info@fezjizzakh.uz<br>${a('fez')}</p></div></div></section>
-<section><h2>${T(H.srcs)}</h2><ol class="src">${Object.keys(S).map(k=>`<li>${a(k)}</li>`).join('')}</ol><p class="note">${T(H.abc)}<br>${T(H.note)}</p></section>`;drawMap()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-f],[data-go],[data-m]');if(!b)return;if(b.dataset.m!==undefined){if(map){const m=M[b.dataset.m];map.setView([m[0],m[1]],11);mk[b.dataset.m].openPopup();document.getElementById('map').scrollIntoView({block:'center'})}}else if(b.dataset.l){lang=b.dataset.l;try{history.replaceState(null,'','#'+lang)}catch(_){}draw()}else if(b.dataset.f!==undefined){flt=+b.dataset.f;draw();document.getElementById('investors').scrollIntoView()}else{e.preventDefault();document.getElementById(b.dataset.go).scrollIntoView()}});
+<section class="night" id="contact"><div class="cols"><div><h2>${T(H.con)}</h2><ol>${H.steps.map(s=>`<li>${T(s)}</li>`).join('')}</ol></div><div><h3>${T(H.dir)}</h3><p><a class="big" href="tel:+998722215303">+998 72 221 53 03</a><br>info@fezjizzakh.uz<br>${a('fez')}</p></div></div></section>
+<section><details><summary>${T(H.srcs)}</summary><ol class="src">${Object.keys(S).map(k=>`<li>${a(k)}</li>`).join('')}</ol></details><p class="note">${T(H.abc)}<br>${T(H.note)}</p></section>`;document.documentElement.style.setProperty('--head',document.querySelector('header').offsetHeight+'px');drawMap()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-f],[data-go],[data-m]');if(!b)return;if(b.dataset.m!==undefined){if(map){const m=M[b.dataset.m];map.setView([m[0],m[1]],11);mk[b.dataset.m].openPopup();document.getElementById('map').scrollIntoView({block:'center'})}}else if(b.dataset.l){lang=b.dataset.l;try{history.replaceState(null,'','#'+lang)}catch(_){}draw()}else if(b.dataset.f!==undefined){flt=+b.dataset.f;document.getElementById('rows').innerHTML=rows();document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b||+x.dataset.f===flt))}else{e.preventDefault();document.getElementById(b.dataset.go).scrollIntoView()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LG.includes(h)){lang=h;draw()}});
 draw();
 </script></body></html>
