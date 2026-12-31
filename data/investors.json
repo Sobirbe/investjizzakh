@@ -1,8 +1,83 @@
 [
-{"name":"BYD Uzbekistan Factory","from":"China and Uzbekistan","what":"Electric and hybrid cars. Over 41,000 built, 1 January to 20 December 2026.","src":"byd","point":0},
-{"name":"ADM Jizzakh","from":"Uzbekistan, foreign brands","what":"Vehicle assembly. A hybrid and EV line of about $100 million is under construction.","src":"adm","point":0},
-{"name":"Mingyuan Silk Road","from":"China","what":"Glass lines of 120 and 185 tonnes a day (2024).","src":"glass","point":0},
-{"name":"Huaxin Cement Jizzakh","from":"China","what":"Cement, 1.2 million tonnes a year; about $150 million invested.","src":"cem","point":1},
-{"name":"China Huadian","from":"China","what":"500 MW solar. Full commercial operation reported from May 2026.","src":"hua","point":2},
-{"name":"Masdar","from":"United Arab Emirates","what":"220 MW solar power.","src":"infra","point":3}
+ {
+  "name": "BYD Uzbekistan Factory",
+  "from": "China and Uzbekistan",
+  "sector": "Automotive",
+  "status": "Operating",
+  "what": "Electric and hybrid cars. Over 41,000 built, 1 January to 20 December 2026. Plans to double capacity to 100,000 a year.",
+  "src": "byd",
+  "point": 0
+ },
+ {
+  "name": "ADM Jizzakh",
+  "from": "Uzbekistan, foreign brands",
+  "sector": "Automotive",
+  "status": "Operating",
+  "what": "Vehicle assembly. A hybrid and EV line of about $100 million is under construction.",
+  "src": "adm",
+  "point": 0
+ },
+ {
+  "name": "Mingyuan Silk Road",
+  "from": "China",
+  "sector": "Building materials and glass",
+  "status": "Operating",
+  "what": "Glass lines of 120 and 185 tonnes a day; a 500-tonne line was under construction (2024).",
+  "src": "glass",
+  "point": 0
+ },
+ {
+  "name": "Huaxin Cement Jizzakh",
+  "from": "China",
+  "sector": "Building materials and glass",
+  "status": "Operating",
+  "what": "Cement, 1.2 million tonnes a year; about $150 million invested.",
+  "src": "cem",
+  "point": 1
+ },
+ {
+  "name": "China Huadian",
+  "from": "China",
+  "sector": "Energy and utilities",
+  "status": "Operating",
+  "what": "500 MW solar. Full commercial operation reported from May 2026.",
+  "src": "hua",
+  "point": 2
+ },
+ {
+  "name": "Masdar",
+  "from": "United Arab Emirates",
+  "sector": "Energy and utilities",
+  "status": "Operating",
+  "what": "220 MW solar power.",
+  "src": "infra",
+  "point": 3
+ },
+ {
+  "name": "Cengiz Holding (Cenergo)",
+  "from": "Türkiye",
+  "sector": "Energy and utilities",
+  "status": "Under construction",
+  "what": "550 MW gas power plant. The company scheduled commissioning for 1 January 2027; we found no confirmation that it has started.",
+  "src": "cenco",
+  "point": 4
+ },
+ {
+  "name": "CCECC and Cevia Enviro",
+  "from": "China",
+  "sector": "Energy and utilities",
+  "status": "Planned",
+  "what": "Waste-to-energy, about $130 million, 1,000 tonnes a day, 2026 to 2028. Source could not be re-opened.",
+  "src": "wte",
+  "point": null
+ },
+ {
+  "name": "Shaanxi Orange Industrial",
+  "from": "China",
+  "sector": "Agri-food",
+  "status": "Planned",
+  "what": "Agro-industrial complex, $140 million, about 1,000 jobs, 2026 to 2030.",
+  "src": "orange",
+  "point": null
+ }
 ]
