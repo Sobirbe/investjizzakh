@@ -90,4 +90,4 @@ button.btn{border:0}
 .firms h2,.firms h3{font-size:24px;margin:0 0 4px}
 .split h2{font-size:clamp(28px,2.6vw,38px);margin-top:28px}.split>div>h2:first-child{margin-top:0}
 @media(max-width:600px){header{padding-block:8px}.indep{font-size:12px}nav{display:grid;grid-template-columns:repeat(3,auto);gap:0 8px;font-size:14px}nav a{padding:5px 0}.ask{font-size:14px;padding:8px 12px}}
-.data td:empty{display:none}
+@media(max-width:700px){.data td:empty{display:none}}
