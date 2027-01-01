@@ -6,7 +6,12 @@
   "status": "Operating",
   "what": "Electric and hybrid cars. Over 41,000 built, 1 January to 20 December 2026. Plans to double capacity to 100,000 a year.",
   "src": "byd",
-  "point": 0
+  "point": 0,
+  "countries": [
+   "China",
+   "Uzbekistan"
+  ],
+  "short": "BYD"
  },
  {
   "name": "ADM Jizzakh",
@@ -15,7 +20,11 @@
   "status": "Operating",
   "what": "Vehicle assembly. A hybrid and EV line of about $100 million is under construction.",
   "src": "adm",
-  "point": 0
+  "point": 0,
+  "countries": [
+   "Uzbekistan"
+  ],
+  "short": "ADM"
  },
  {
   "name": "Mingyuan Silk Road",
@@ -24,7 +33,11 @@
   "status": "Operating",
   "what": "Glass lines of 120 and 185 tonnes a day; a 500-tonne line was under construction (2024).",
   "src": "glass",
-  "point": 0
+  "point": 0,
+  "countries": [
+   "China"
+  ],
+  "short": "Mingyuan"
  },
  {
   "name": "Huaxin Cement Jizzakh",
@@ -33,7 +46,11 @@
   "status": "Operating",
   "what": "Cement, 1.2 million tonnes a year; about $150 million invested.",
   "src": "cem",
-  "point": 1
+  "point": 1,
+  "countries": [
+   "China"
+  ],
+  "short": "Huaxin Cement"
  },
  {
   "name": "China Huadian",
@@ -42,7 +59,11 @@
   "status": "Operating",
   "what": "500 MW solar. Full commercial operation reported from May 2026.",
   "src": "hua",
-  "point": 2
+  "point": 2,
+  "countries": [
+   "China"
+  ],
+  "short": "China Huadian"
  },
  {
   "name": "Masdar",
@@ -51,7 +72,11 @@
   "status": "Operating",
   "what": "220 MW solar power.",
   "src": "infra",
-  "point": 3
+  "point": 3,
+  "countries": [
+   "United Arab Emirates"
+  ],
+  "short": "Masdar"
  },
  {
   "name": "Cengiz Holding (Cenergo)",
@@ -60,7 +85,11 @@
   "status": "Operating",
   "what": "550 MW gas power plant. Supplying electricity to the national grid since 20 November 2026.",
   "src": "cenlive",
-  "point": 4
+  "point": 4,
+  "countries": [
+   "Türkiye"
+  ],
+  "short": "Cengiz"
  },
  {
   "name": "CCECC and Cevia Enviro",
@@ -69,7 +98,11 @@
   "status": "Planned",
   "what": "Municipal waste incineration with power generation: $130 million, 1,000 tonnes of waste a day, 2026 to 2028, on 10.8 ha in Gozgontepa mahalla, Sharaf Rashidov district.",
   "src": "wte",
-  "point": null
+  "point": null,
+  "countries": [
+   "China"
+  ],
+  "short": "CCECC and Cevia Enviro"
  },
  {
   "name": "Korea Environment Corporation (K-eco)",
@@ -78,7 +111,11 @@
   "status": "Planned",
   "what": "Landfill gas recovery: a $6.2 million grant agreement signed in October 2024 for four years. Progress and commissioning not confirmed.",
   "src": "keco",
-  "point": null
+  "point": null,
+  "countries": [
+   "South Korea"
+  ],
+  "short": "Korea Environment Corporation (K-eco)"
  },
  {
   "name": "Shaanxi Orange Industrial",
@@ -87,6 +124,10 @@
   "status": "Planned",
   "what": "Agro-industrial complex, $140 million, about 1,000 jobs, 2026 to 2030.",
   "src": "orange",
-  "point": null
+  "point": null,
+  "countries": [
+   "China"
+  ],
+  "short": "Shaanxi Orange Industrial"
  }
 ]

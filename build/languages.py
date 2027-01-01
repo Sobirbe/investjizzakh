@@ -1,5 +1,5 @@
 """Writes ru/, uz/ and zh/ from the English pages and data/i18n/*.json."""
-import json, re, sys, urllib.parse
+import hashlib, json, re, sys, urllib.parse
 from pathlib import Path
 from bs4 import BeautifulSoup
 sys.path.insert(0, str(Path(__file__).parent))
@@ -129,7 +129,7 @@ def build(base, contact, missing):
             strings = json.dumps({k: v[IDX[l]] for k, v in JS.items()}, ensure_ascii=False)
             html = html.replace('<a class="ask"', switcher(l, slug) + '<a class="ask"', 1)
             html = re.sub(r'<script id="i18n".*?</script>', "", html)
-            html = re.sub(r'(<script src="[^"]*assets/site\.js">)', lambda m: f'<script id="i18n" type="application/json">{strings}</script>' + m[1], html)
+            html = re.sub(r'(<script src="[^"]*assets/site\.js[^"]*">)', lambda m: f'<script id="i18n" type="application/json">{strings}</script>' + m[1], html)
             d = R / l / tail
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(html, encoding="utf-8")
@@ -145,6 +145,6 @@ def build(base, contact, missing):
 <title>Invest in Jizzakh: choose a language</title><meta name="description" content="Independent guide to investing in Jizzakh, Uzbekistan, in English, Russian, Uzbek and Chinese.">
 <link rel="canonical" href="{base}">{alts}<link rel="alternate" hreflang="x-default" href="{base}en/">
 <meta property="og:type" content="website"><meta property="og:url" content="{base}"><meta property="og:title" content="Invest in Jizzakh"><meta property="og:description" content="Independent guide to investing in Jizzakh, Uzbekistan.">
-<link rel="stylesheet" href="assets/site.css"></head>
+<link rel="stylesheet" href="assets/site.css?v={hashlib.sha1((R/"assets"/"site.css").read_bytes()).hexdigest()[:8]}"></head>
 <body><main><div class="pagehead"><h1>Invest in Jizzakh</h1><p class="lead">Choose a language. Independent guide, not a government website.</p></div>
 <section><ul class="choose">{links}</ul></section></main></body></html>''', encoding="utf-8")

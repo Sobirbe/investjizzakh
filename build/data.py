@@ -1,6 +1,8 @@
-import json
+import json, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
+if (R/"data/investors.json").exists() and "--force" not in sys.argv:
+    sys.exit("Data files are curated by hand. This script would overwrite them; pass --force only after backing them up.")
 def dump(n, o): (R/"data"/n).write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
 S = json.loads((R/"data/sources.json").read_text())
 D = "1 January 2027"; D0 = "31 December 2026"

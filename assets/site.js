@@ -1,18 +1,23 @@
 (function(){
 const T=JSON.parse(document.getElementById('i18n').textContent);
+let map=null,marks=[];
 const root=document.documentElement,$=s=>document.querySelectorAll(s),data=document.getElementById('pts');
 if(data&&window.L){
  const P=JSON.parse(data.textContent),c=getComputedStyle(root),el=document.getElementById('map');el.textContent='';
- const map=L.map(el,{scrollWheelZoom:false});
+ map=L.map(el,{scrollWheelZoom:false});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
- const marks=P.map(p=>L.circleMarker([p[0],p[1]],{radius:9,weight:2,fillOpacity:1,color:c.getPropertyValue('--ink').trim(),fillColor:c.getPropertyValue('--free').trim()}).bindPopup(p[2]).addTo(map));
+ marks=P.map(p=>L.circleMarker([p[0],p[1]],{radius:9,weight:2,fillOpacity:1,color:c.getPropertyValue('--ink').trim(),fillColor:c.getPropertyValue('--free').trim()}).bindPopup(p[2]).addTo(map));
  map.fitBounds(P.map(p=>[p[0],p[1]]),{padding:[40,40]});
  $('[data-p]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p,p=P[i];map.setView([p[0],p[1]],11);
   const d=document.createElement('div');d.textContent=b.dataset.n+', '+p[2].split(':')[0]+T.approx;marks[i].setPopupContent(d).openPopup();el.scrollIntoView({block:'center'})}));
 }else $('[data-p]').forEach(b=>b.hidden=true);
 const f=document.getElementById('filters');
 if(f){f.hidden=false;const items=[...$('.firms li')],count=document.getElementById('count');
- const run=()=>{let n=0;items.forEach(li=>{const ok=['country','sector','status'].every(k=>!f.elements[k].value||li.dataset[k]===f.elements[k].value);li.hidden=!ok;n+=ok});count.textContent=T.count.replace('{n}',n).replace('{t}',items.length)+(n?'':T.none)};
+ const rows=[...$('.coords li')].map(li=>({li,i:+li.dataset.i,span:li.firstElementChild,full:li.firstElementChild.textContent}));
+ const sync=shown=>rows.forEach(r=>{const names=shown.filter(x=>x.dataset.point===String(r.i)).map(x=>x.dataset.short),all=items.filter(x=>x.dataset.point===String(r.i)).length;
+  r.li.hidden=!names.length;const sep=r.full.includes('：')?'：':': ',text=names.length===all?r.full:r.full.split(sep)[0]+sep+names.join(', ');r.span.textContent=text;
+  if(!map)return;if(names.length){marks[r.i].setPopupContent(text).addTo(map)}else marks[r.i].remove()});
+ const run=()=>{let n=0;items.forEach(li=>{const ok=['country','sector','status'].every(k=>!f.elements[k].value||(k==='country'?li.dataset.country.split('|').includes(f.elements[k].value):li.dataset[k]===f.elements[k].value));li.hidden=!ok;n+=ok});sync(items.filter(li=>!li.hidden));count.textContent=T.count.replace('{n}',n).replace('{t}',items.length)+(n?'':T.none)};
  f.addEventListener('change',run);f.addEventListener('submit',e=>e.preventDefault());run()}
 const form=document.getElementById('enq');
 if(form){form.hidden=false;const st=document.getElementById('status');

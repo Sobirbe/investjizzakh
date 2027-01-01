@@ -38,7 +38,7 @@ section{padding:clamp(32px,4.5vw,72px) var(--g)}
 figcaption{font-size:13px;color:var(--mute);margin:10px 0 14px}.key{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);background:repeating-linear-gradient(45deg,var(--taken) 0 2px,var(--paper) 2px 5px);vertical-align:-1px;margin:0 4px 0 8px}.key.freek{background:var(--free);margin-left:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{font-size:13px;font-weight:600;border-bottom:1.5px solid var(--ink)}tfoot th,tfoot td{border-top:1.5px solid var(--ink);border-bottom:0;font-weight:600}
-.zones td,.zones thead th+th,.zones tfoot td{text-align:right;white-space:nowrap}
+.zones td,.zones thead th+th,.zones tfoot td{text-align:right;white-space:nowrap}.zones thead th{white-space:normal}
 .zones th[scope=row] b{display:inline-block;width:1.6em;float:left}.zones th[scope=row] span{display:block;margin-left:1.6em;font-weight:600}.zones small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 td.free{font-weight:600;color:var(--accent)}tr:target{background:var(--bg)}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--paper);border-block:1px solid var(--ink);padding-block:0}
@@ -112,3 +112,5 @@ header{flex-wrap:wrap}
 .key.k3{background:#b04a67}.key.k2{background:#d38a9c}.key.k1{background:#ecc5ce}.key.k0{background:#e2e3d8}
 .scale{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;padding:0;font-size:14px;color:var(--mute)}.scale li{white-space:nowrap}.scale .key{margin-left:0}
 @media(max-width:600px){.choro .nm{display:none}.choro text{font-size:40px}.choro text.big{font-size:56px}}
+@media(max-width:480px){table.zones{font-size:14px}.zones th,.zones td{padding-left:3px;padding-right:3px;overflow-wrap:anywhere;hyphens:auto}.zones td{overflow-wrap:normal}.zones thead th{font-size:12px}}
+.sector dd,.sector h2,h1,h2,h3{overflow-wrap:break-word}

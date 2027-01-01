@@ -1,3 +1,4 @@
+import hashlib
 """Builds the pages in four languages, sitemap and 404 from data/*.json. Run: python3 build/build.py"""
 import json, math, sys, urllib.parse
 from pathlib import Path
@@ -16,6 +17,9 @@ def tag(s): return f'<span class="tag {s.split()[0].lower()}">{s}</span>'
 ha = lambda x: f"{x:,.1f}"
 total, free = sum(z["total"] for z in Z), sum(z["free"] for z in Z)
 
+def ver(f):
+    return hashlib.sha1((R/"assets"/f).read_bytes()).hexdigest()[:8]
+
 def choropleth(link=""):
     G = load("districts.json")
     zone = {z["id"]: z for z in Z}
@@ -25,16 +29,16 @@ def choropleth(link=""):
     for k, (cls, zid, letters, name) in shade.items():
         v, z = G["districts"][k], zone[zid]
         x, y = v["at"]
-        marks += f'<a class="{cls}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares listed as free"><path d="{v["d"]}"/></a>'
+        marks += f'<a class="{cls}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares reported as available"><path d="{v["d"]}"/></a>'
         labels += f'<text class="nm" x="{x}" y="{y-34}">{name}</text><text class="big" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
-    return (f'<p class="maptitle">Zone land listed as free, hectares by district</p><svg class="choro" viewBox="0 0 {G["w"]} {G["h"]}" role="group" aria-label="Map of Jizzakh region districts">'
+    return (f'<p class="maptitle">Industrial land reported as available, hectares by district</p><svg class="choro" viewBox="0 0 {G["w"]} {G["h"]}" role="group" aria-label="Map of Jizzakh region districts">'
             f'<g class="none">{base}</g>{marks}<g class="lbl" aria-hidden="true">{labels}</g></svg>'
             '<ul class="scale"><li><span class="key k3"></span> 600 and more</li><li><span class="key k2"></span> 200 to 599</li><li><span class="key k1"></span> Under 200</li><li><span class="key k0"></span> No zone placed here</li></ul>'
             '<p class="legend">C, the Jizzakh free economic zone, is not on the map: the locations of its 5 sites are not verified.</p>'
             '<p class="legend">Each other zone is placed by the district in its name; plot boundaries are not shown. District lines are not official: © OpenStreetMap contributors (ODbL), with HDX and pdlpad data.</p>')
 def ztable():
     rows = "".join(f'<tr id="zone-{z["id"]}"><th scope="row"><b>{z["id"]}</b><span>{e(z["name"])}<small>{e(z["type"])}</small></span></th><td>{ha(z["total"])}</td><td class="free">{ha(z["free"])}</td></tr>' for z in Z)
-    return f'<table class="zones"><thead><tr><th scope="col">Zone</th><th scope="col">Total, ha</th><th scope="col">Free, ha</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><th scope="row">All five</th><td>{ha(total)}</td><td>{ha(free)}</td></tr></tfoot></table>'
+    return f'<table class="zones"><thead><tr><th scope="col">Zone</th><th scope="col">Total, ha</th><th scope="col">Reported available, ha</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><th scope="row">All five</th><td>{ha(total)}</td><td>{ha(free)}</td></tr></tfoot></table>'
 ZNOTE = f'<p class="meta">{src("brochure")}. A December 2025 report gives 118 ha for the Sharaf Rashidov zone, not 158. {src("infra")}</p>'
 
 def table(head, rows, cls="data"):
@@ -43,14 +47,14 @@ def table(head, rows, cls="data"):
     return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
 
 def mapblock(idx):
-    items = "".join(f"<li><span>{e(P[i][2])}</span><span>{P[i][0]:.2f}° N, {P[i][1]:.2f}° E</span></li>" for i in idx)
+    items = "".join(f"<li data-i=\"{i}\"><span>{e(P[i][2])}</span><span>{P[i][0]:.2f}° N, {P[i][1]:.2f}° E</span></li>" for i in idx)
     return f'<div class="mapwrap"><div id="map" role="region" aria-label="Map of investors, approximate locations"><p>The map needs a connection. Locations are listed below it.</p></div><ol class="coords">{items}</ol><p class="meta">Locations are approximate, mostly at town or district level. The Cengiz point is from {src("gem")}.</p></div>'
 
 def firms(lst, h="h2", filt=True):
     out = ""
     for x in lst:
         btn = f'<button type="button" data-p="{x["point"]}" data-n="{e(x["name"])}">Show on map</button>' if x["point"] is not None else '<span class="meta">No confirmed location</span>'
-        out += (f'<li data-country="{e(x["from"])}" data-sector="{e(x["sector"])}" data-status="{e(x["status"])}"><div><{h}>{e(x["name"])}</{h}><p>{e(x["what"])}</p>'
+        out += (f'<li data-country="{e("|".join(x["countries"]))}" data-short="{e(x["short"])}" data-sector="{e(x["sector"])}" data-point="{"" if x["point"] is None else x["point"]}" data-status="{e(x["status"])}"><div><{h}>{e(x["name"])}</{h}><p>{e(x["what"])}</p>'
                 f'<p class="meta">{tag(x["status"])} {e(x["from"])}. {e(x["sector"])}. {src(x["src"])}</p></div>{btn}</li>')
     return f'<ul class="firms">{out}</ul>'
 
@@ -70,7 +74,7 @@ def page(slug, title, desc, body, maps=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-{leaf_css}<link rel="stylesheet" href="{up}assets/site.css"></head>
+{leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
@@ -79,7 +83,7 @@ def page(slug, title, desc, body, maps=False):
 {body}
 </main>
 <footer><p>Invest in Jizzakh is an independent information site, not an official government website. It is not legal or investment advice. Information as of 1 January 2027.</p></footer>
-{leaf_js}<script src="{up}assets/site.js"></script>
+{leaf_js}<script src="{up}assets/site.js?v={ver("site.js")}"></script>
 </body></html>'''
     d = R/"en"/slug if slug else R/"en"
     d.mkdir(parents=True, exist_ok=True)
@@ -90,11 +94,11 @@ WARN = f'<p class="warn">{tag("Unconfirmed")} The ministry brochure carries no d
 
 # ---------- home
 page("", "Invest in Jizzakh: zone land, investors and costs (independent guide)",
- "Independent guide to investing in Jizzakh, Uzbekistan: free land by zone, foreign investors already there, wages, energy tariffs and contacts, with sources.",
+ "Independent guide to investing in Jizzakh, Uzbekistan: reported available land by zone, foreign investors already there, wages, energy tariffs and contacts, with sources.",
 f'''<section class="top" id="land">
  <div class="intro"><h1>Where can you build in Jizzakh?</h1>
-  <p class="lead">Five economic and industrial zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as free. Most of it is outside the main free economic zone.</p>
-  <ul class="routes"><li><a href="land/">Find land</a></li><li><a href="investors/">See who is here</a></li><li><a href="invest/#enquiry">Ask about a plot</a></li></ul>{WARN}</div>
+  <p class="lead">Five economic and industrial zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as reported available. Most of it is outside the main free economic zone.</p>
+  <ul class="routes"><li><a href="land/">Find a site</a></li><li><a href="investors/">See who is here</a></li><li><a href="invest/#enquiry">Ask about a plot</a></li></ul>{WARN}</div>
  <div class="plan">{choropleth("land/")}{ztable()}{ZNOTE}</div>
 </section>
 <section class="figures" aria-label="Investment results and targets">
@@ -111,11 +115,11 @@ f'''<section class="top" id="land">
  <div><p class="actions"><a class="btn" href="invest/#enquiry">Write an enquiry</a></p><p><a href="tel:+998722215303">{PHONE}</a><br>{CONTACT}</p></div></section>''', maps=True)
 
 # ---------- land
-page("land", "Land and industrial zones in Jizzakh: free hectares by zone", "Total and free land in five economic and industrial zones of Jizzakh region, how plots are allocated, and what is planned.",
-head("Land and zones", f"The five zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as free. Only {ha(Z[2]['free'])} ha of that is in the Jizzakh free economic zone.") +
+page("land", "Land and industrial zones in Jizzakh: reported available land by zone", "Total and reported available land in five economic and industrial zones of Jizzakh region, how plots are allocated, and what is planned.",
+head("Land and zones", f"The five zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as reported available. Current availability requires confirmation. Only {ha(Z[2]['free'])} ha of that is in the Jizzakh free economic zone.") +
 f'''<section class="split"><div class="plan">{choropleth()}{ztable()}{ZNOTE}</div><div>{WARN}
 <h2>Zone or industrial zone?</h2><p>A free economic zone participant can get tax and customs relief that depends on the amount invested. Do not assume the small industrial zones carry the same relief: ask which regime applies to the plot. <a href="../costs/#incentives">See incentives</a>.</p>
-<h2>Where exactly?</h2><p>We have no verified coordinates or plot boundaries for these zones, so we do not show them on a map.</p>
+<h2>Where exactly?</h2><p>We have no verified coordinates or plot boundaries for these zones. The map above places them by district name only.</p>
 <h2>Utilities at the plot</h2><p>Power, gas and water capacity by plot: <strong>not published, ask the directorate</strong>.</p></div></section>
 <section class="white"><h2>How a zone plot is allocated</h2><ol class="steps">
 <li>Submit an application and a feasibility study to the zone directorate.</li><li>The directorate reviews the project and puts the land plot up for auction.</li><li>Take part in the auction.</li><li>Sign the investment agreement and the lease with the directorate.</li><li>Receive the zone participant certificate.</li></ol>
@@ -127,11 +131,11 @@ f'''<section class="split"><div class="plan">{choropleth()}{ztable()}{ZNOTE}</di
 ["Sharaf Rashidov zone","Ready-to-use buildings for projects",tag("Planned"),src("infra")]])}</section>''')
 
 # ---------- investors
-opts = lambda k: "".join(f'<option value="{e(v)}">{e(v)}</option>' for v in sorted({x[k] for x in I}))
+opts = lambda k: "".join(f'<option value="{e(v)}">{e(v)}</option>' for v in sorted({v for x in I for v in (x[k] if isinstance(x[k], list) else [x[k]])}))
 page("investors", "Foreign investors in Jizzakh: operating and planned", "Who invests in Jizzakh region, by country, sector and status, with sources and approximate locations.",
 head("Investors", "Operating plants and planned projects. The list is not complete, and company figures need company confirmation.") +
 f'''<section class="here"><div>
-<form class="filters" id="filters" hidden><label>Country<select name="country"><option value="">All</option>{opts("from")}</select></label><label>Sector<select name="sector"><option value="">All</option>{opts("sector")}</select></label><label>Status<select name="status"><option value="">All</option>{opts("status")}</select></label></form>
+<form class="filters" id="filters" hidden><label>Country<select name="country"><option value="">All</option>{opts("countries")}</select></label><label>Sector<select name="sector"><option value="">All</option>{opts("sector")}</select></label><label>Status<select name="status"><option value="">All</option>{opts("status")}</select></label></form>
 <p class="meta" id="count" role="status"></p>{firms(I)}</div>{mapblock(range(len(P)))}</section>
 <section class="white" id="voices"><h2>What companies say</h2><div class="quotes">
 <figure><blockquote><p>BYD “will increase its investment in Uzbekistan and introduce the latest technologies and new models”.</p></blockquote><figcaption><p class="meta">He Zhiqi, Executive Vice President, BYD, December 2026. {src("bydq")}</p></figcaption></figure>
@@ -168,9 +172,9 @@ f'''<section class="white"><h2>Wages, energy and distance</h2>{table(["Item","Va
 <h3>Land and property tax exemption</h3>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 5 million","5"],["$5 to 10 million","7"],["Over $10 million","10"]])}<p class="meta">{src("faq","gide")}</p>
 <h3>Profit tax: depends on when you got participant status</h3>{table(["Investment","Status before 1 April 2026: profit tax exemption","Status from 1 April 2026: accelerated depreciation instead"],[["$3 to 5 million","3 years","for 3 years"],["$5 to 15 million","5 years","for 5 years"],["$15 million or more","10 years","for 10 years"]])}<p class="meta">{src("bux","pwc")}</p>
 <h3>Customs and VAT</h3><ul><li>No customs duty on approved equipment not produced in Uzbekistan; the clearance fee still applies.</li><li>Relief also covers certain construction materials, and inputs for export goods.</li><li>VAT on imports can be deferred for up to 120 days.</li></ul><p class="meta">{src("pwc","gide")}</p>
-<p class="warn">{tag("Unconfirmed")} Sources differ on whether water-use tax relief still applies to new participants. Ask the directorate and a tax adviser.</p></section>
-<section><h2>Direct private foreign investment outside the zones</h2><p>Tax Code article 471 gives exemption from land, property and water-use taxes in approved sectors.</p>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 10 million","5"],["Over $10 million","7"]])}
-<p>Main conditions: outside Tashkent city and region (Jizzakh qualifies); foreign share of at least 33%, or 15% in a joint-stock company; freely convertible currency or new modern equipment; at least half of the saved money reinvested.</p><p class="meta">{src("gide")}. Confirm water-use relief under the 2026 amendments.</p></section>
+<p class="warn">Water-use tax: no new relief from 1 January 2026. Participants already using it keep it until it expires. {src("orq1108")}</p></section>
+<section><h2>Direct private foreign investment outside the zones</h2><p>Tax Code article 471 gives exemption from land and property taxes in approved sectors. Water-use tax was removed from this relief on 1 January 2026; companies already using it keep it until it expires.</p>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 10 million","5"],["Over $10 million","7"]])}
+<p>Main conditions: outside Tashkent city and region (Jizzakh qualifies); foreign share of at least 33%, or 15% in a joint-stock company; freely convertible currency or new modern equipment; at least half of the saved money reinvested.</p><p class="meta">{src("gide","orq1108")}. Band edges are as the guide states them; confirm which band applies to an exact threshold amount.</p></section>
 <section class="white"><h2>Investor guarantees</h2>{table(["Guarantee","What the law says","Article"],[["Moving money","Free transfer after taxes; it can be suspended in listed cases such as insolvency or a court ruling","17"],["Stability","For 10 years, later changes that worsen listed conditions do not apply; national-security exceptions","19"],["Expropriation","No nationalisation; expropriation only in emergencies, with compensation","21"]])}<p class="meta">{src("zru")}</p></section>''')
 
 # ---------- invest
@@ -203,7 +207,7 @@ head("Sources and method", "Each figure is marked as actual, target, planned or 
 f'''<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
 ["Land by zone","The brochure with zone totals is undated. It says there are four zones but lists five."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
-["Water-use tax","One guide says 2026 amendments removed full water-use relief in some cases; other sources still list it."],
+["Water-use tax","Some guides still list water-use relief. The text of law ORQ-1108 removes it for new cases from 1 January 2026, and that text is followed here."],
 ["Zone tax bands","Land and property relief and profit tax relief use different bands. A ministry web page showed bands that differ again."],
 ["ADM Jizzakh brands","Earlier text named Kia, Chery and Haval; the cited article names Chery, Haval and Changan. Brands are left out."],
 ["JAH (automotive wiring)","Removed: the article previously cited does not mention the company."],
@@ -213,7 +217,7 @@ f'''<section class="white"><h2>Where sources disagree or fall short</h2>{table([
 
 # ---------- 404, other languages, sitemap
 links = "".join(f'<li><a href="/investjizzakh/en/{s}/">{n}</a></li>' for s,n in PAGES)
-(R/"404.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Page not found: Invest in Jizzakh</title><link rel="stylesheet" href="/investjizzakh/assets/site.css"></head><body><main><div class="pagehead"><h1>Page not found</h1><p class="lead">The address may be old or mistyped. Start from one of these pages.</p><ul><li><a href="/investjizzakh/en/">Home</a></li>{links}</ul></div></main></body></html>')
+(R/"404.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Page not found: Invest in Jizzakh</title><link rel="stylesheet" href="/investjizzakh/assets/site.css?v={ver("site.css")}"></head><body><main><div class="pagehead"><h1>Page not found</h1><p class="lead">The address may be old or mistyped. Start from one of these pages.</p><ul><li><a href="/investjizzakh/en/">Home</a></li>{links}</ul></div></main></body></html>')
 sys.path.insert(0, str(R/"build"))
 import languages
 missing = set()

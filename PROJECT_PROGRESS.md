@@ -1,0 +1,34 @@
+# Invest Jizzakh 2.0: progress
+
+Baseline: `0cc89e5` (live on 1 January 2027).
+
+## Functionality to preserve
+- Four languages (en, ru, uz, zh), language chooser, same-page switching, hreflang, sitemap, 404
+- Pages: home, land and zones, investors (filter), sectors, costs and incentives, how to invest (enquiry form, copy and email), sources
+- Source link, date and status on figures; district choropleth; zone table; company quotes and video reports
+- Independent-guide notice; readable without JavaScript; GitHub Pages, Python generator
+
+## Gaps and risks
+- No verified plot list, coordinates, utility capacity or property prices
+- Zone districts inferred from zone names; FEZ sites not placed
+- Sharaf Rashidov zone area conflicts between sources (158 vs 118 ha)
+- Translations not checked by native speakers
+- Home page leads with land, not with why invest, opportunities and how to set up
+
+## Checklist (full brief: INVEST_JIZZAKH_2_MASTER_PLAN.md)
+- [x] Record baseline; first-pass benchmarks (BENCHMARKS.md, one page per site)
+
+### Phase 1: critical corrections (branch invest-2.0, not yet merged)
+- [x] Water-use tax relief corrected against ORQ-1108 (lex.uz/ru/docs/7951016)
+- [x] "Free land" wording replaced with "reported available"
+- [x] Country filter uses arrays; BYD appears under China + Automotive
+- [x] Map markers and coordinate list follow the filters
+- [x] No horizontal scroll at 320 to 1920 px in four languages
+- [x] build/data.py refuses to overwrite curated data
+- [x] build/validate.py checks data, translations and internal links
+- [ ] Verify remaining legal statements against primary law: art. 471 conditions and bands, art. 473 bands, land and lease rights, VAT and customs relief
+- [ ] Re-open every source link
+- [ ] Native-speaker check of translations
+
+### Next
+Phase 2 redesign and seven-section navigation, then phases 3 to 7.
