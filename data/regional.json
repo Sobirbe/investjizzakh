@@ -92,7 +92,8 @@
     1430.3,
     1463.0,
     1493.5
-   ]
+   ],
+   "wage_2026_9m": 5506400
   },
   "syrdarya": {
    "name": "Syrdarya",
@@ -101,7 +102,8 @@
    "wage": 4240386.5,
    "investment": 18169.1,
    "exports": 286.4,
-   "population": 938.5
+   "population": 938.5,
+   "wage_2026_9m": 5736000
   },
   "samarkand": {
    "name": "Samarkand",
@@ -110,7 +112,8 @@
    "wage": 3823945.9,
    "investment": 39185.5,
    "exports": 1198.0,
-   "population": 4318.1
+   "population": 4318.1,
+   "wage_2026_9m": 5373400
   },
   "navoi": {
    "name": "Navoi",
@@ -119,7 +122,8 @@
    "wage": 6413477.4,
    "investment": 44817.9,
    "exports": 1404.2,
-   "population": 1167.2
+   "population": 1167.2,
+   "wage_2026_9m": 8820500
   },
   "uzbekistan": {
    "name": "Uzbekistan",
@@ -128,7 +132,8 @@
    "wage": 5179326.0,
    "investment": 656550.6,
    "exports": 34247.9,
-   "population": 38321.6
+   "population": 38321.6,
+   "wage_2026_9m": 7274100
   }
  }
 }

@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const npv=(r,f)=>f.reduce((a,v,t)=>a+v/Math.pow(1+r,t),0);
+const npv=(r,f)=>!(r>-1)?NaN:f.reduce((a,v,t)=>a+v/Math.pow(1+r,t),0);
 function irr(f){const roots=[];let a=-0.99,fa=npv(a,f);
  for(let b=-0.98;b<=10.001;b+=0.01){const fb=npv(b,f);
   if(fa===0)roots.push(a);else if(fa*fb<0){let lo=a,hi=b,flo=fa;for(let i=0;i<60;i++){const m=(lo+hi)/2,fm=npv(m,f);if(flo*fm<=0)hi=m;else{lo=m;flo=fm}}roots.push((lo+hi)/2)}a=b;fa=fb}
@@ -27,27 +27,32 @@ const read=f=>{const v={};[...f.elements].forEach(x=>{if(!x.name)return;v[x.name
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const table=(head,rows)=>{const t=el('table',undefined,'res'),h=el('tr');head.forEach(x=>h.appendChild(el(x?'th':'td',x)));t.appendChild(h);rows.forEach(r=>{const tr=el('tr',undefined,r.cls);r.c.forEach((x,i)=>tr.appendChild(el(i?'td':'th',x)));t.appendChild(tr)});return t};
 const note=x=>el('p',x,'meta');
-function runOp(){const v=read(form('opc')),c=opcost(v),o=out('opc');o.textContent='';const usd=x=>v.fx>0?fmt(x/v.fx):'–';
+// Lists every visible number field outside its allowed range; true means no result may be shown.
+function invalid(i,o){const bad=[...form(i).elements].filter(x=>{if(x.type!=='number')return false;const b=!x.parentElement.hidden&&!x.validity.valid;b?x.setAttribute('aria-invalid','true'):x.removeAttribute('aria-invalid');return b});
+ if(!bad.length)return false;if(!o)return true;o.appendChild(el('p',T.bad,'warn'));const u=el('ul');
+ bad.forEach(x=>{const k=x.validity.stepMismatch?'r_whole':x.max!==''?'r_range':'r_min';u.appendChild(el('li',T[k].replace('{f}',x.parentElement.firstChild.textContent).replace('{a}',fmt(+x.min)).replace('{b}',fmt(+x.max))))});o.appendChild(u);return true}
+function runOp(){const v=read(form('opc')),c=opcost(v),o=out('opc');o.textContent='';if(invalid('opc',o)){runLoc();return}const usd=x=>v.fx>0?fmt(x/v.fx):'–';
  const row=(k,x,cls)=>({cls,c:[T[k],fmt(x),usd(x),usd(x*12)]});
  o.appendChild(table(['',T.soum+', '+T.month,T.usd+', '+T.month,T.usd+', '+T.year],[row('total',c.total,'sum'),row('labour',c.labour,'sum'),row('l1',c.pay[0]),row('l2',c.pay[1]),row('l3',c.pay[2]),row('social',c.social),row('util',c.util,'sum'),row('elec',c.el),row('gasx',c.gas),row('water',c.wat),row('other',c.other,'sum')]));
  o.appendChild(note(T.total+', '+T.year+': '+fmt(c.total*12)+' '+T.soum));
  if(v.units>0)o.appendChild(note(T.unit+': '+fmt(c.total/v.units)+' '+T.soum+(v.fx>0?' / $'+fmt(c.total/v.units/v.fx,2):'')));
  if(v.wat>0&&!(v.watp>0))o.appendChild(el('p',T.nowater,'warn'));runLoc()}
-function runLoc(){const v=read(form('opc')),r=read(form('loc')),o=out('loc');o.textContent='';
+function runLoc(){const v=read(form('opc')),r=read(form('loc')),o=out('loc');o.textContent='';const own=invalid('loc',o);if(own)return;if(invalid('opc')){o.appendChild(el('p',T.bad,'warn'));return}
  const heads=v.n1+v.n2+v.n3,base=opcost(v);if(!(heads>0||base.util+base.other>0)||!(v.fx>0)){o.appendChild(note(T.needstaff));return}
  const cost=k=>(heads*r['r_'+k]*(1+v.soc/100)+base.util+base.other)/v.fx,j=cost('jizzakh');
- o.appendChild(table([T.region,T.cmp,T.diff],[...form('loc').elements].filter(x=>x.name).map(x=>{const k=x.name.slice(2),c=cost(k),d=j?(c/j-1)*100:0;return{c:[x.parentElement.firstChild.textContent,fmt(c),(d>0?'+':'')+fmt(d,1)+'%']}})))}
+ o.appendChild(table([T.region,T.cmp,T.diff],[...form('loc').elements].filter(x=>x.name.startsWith('r_')).map(x=>{const k=x.name.slice(2),c=cost(k),d=j?(c/j-1)*100:0;return{c:[x.parentElement.firstChild.textContent,fmt(c),(d>0?'+':'')+fmt(d,1)+'%']}})));if(Math.abs(base.total/v.fx-j)>j*.001)o.appendChild(note(T.mism))}
 function runTax(){const v=read(form('tax')),o=out('tax');o.textContent='';
- form('tax').querySelectorAll('[name=share],[name=jsc],[name=sector],[name=cur],[name=reinv]').forEach(x=>x.parentElement.hidden=v.route!=='fdi');
+ form('tax').querySelectorAll('[name=share],[name=jsc],[name=guar],[name=sector],[name=cur],[name=reinv]').forEach(x=>x.parentElement.hidden=v.route!=='fdi');
  form('tax').elements.date.parentElement.hidden=v.route!=='zone';
+ if(invalid('tax',o))return;
  if(!(v.amt>0)){o.appendChild(note(T.enter));return}
- const fails=[];if(v.route==='fdi'){if(v.share<(v.jsc==='yes'?15:33))fails.push(T.f_share);if(v.sector==='no')fails.push(T.f_sector);if(v.cur==='no')fails.push(T.f_cur);if(v.reinv==='no')fails.push(T.f_reinv)}
+ const fails=[];if(v.route==='fdi'){if(v.share<(v.jsc==='yes'?15:33))fails.push(T.f_share);if(v.sector==='no')fails.push(T.f_sector);if(v.guar==='no')fails.push(T.f_guar);if(v.cur==='no')fails.push(T.f_cur);if(v.reinv==='no')fails.push(T.f_reinv)}
  if(fails.length){o.appendChild(el('p',T.fail,'warn'));const u=el('ul');fails.forEach(x=>u.appendChild(el('li',x)));o.appendChild(u);return}
  const r=relief(v.route,v.amt),years=n=>n?T.yrs.replace('{n}',n):T.none,rows=[{c:[T.lp,years(r.lp)]}];
  if(v.route==='zone')rows.push({c:[v.date==='old'?T.pt:T.ad,years(r.pt)]});
- o.appendChild(table(['',''],rows));if(r.edge)o.appendChild(el('p',T.edge,'warn'));
- o.appendChild(note(T.if));if(v.route==='zone')o.appendChild(note(T.zone));else if(v.sector==='unknown')o.appendChild(note(T.u_sector))}
-function runFin(){const v=read(form('fin')),o=out('fin');o.textContent='';
+ o.appendChild(el('p',T.if,'warn'));o.appendChild(table(['',''],rows));if(r.edge)o.appendChild(el('p',T.edge,'warn'));
+ if(v.route==='zone')o.appendChild(note(T.zone));else{if(v.guar==='unknown')o.appendChild(note(T.u_guar));if(v.sector==='unknown')o.appendChild(note(T.u_sector))}}
+function runFin(){const v=read(form('fin')),o=out('fin');o.textContent='';if(invalid('fin',o))return;
  if(!(v.capex>0&&v.rev>0&&form('fin').elements.cost.value!=='')){o.appendChild(note(T.need));return}
  if(!(v.years>=1&&v.years<=40)){o.appendChild(el('p',T.yrlim,'warn'));return}
  if(v.res>v.capex){o.appendChild(el('p',T.reslim,'warn'));return}
@@ -58,7 +63,8 @@ function runFin(){const v=read(form('fin')),o=out('fin');o.textContent='';
  if(s.some(x=>x.irr.length>1))o.appendChild(el('p',T.multi,'warn'));
  const be=breakeven(p);if(be!==null)o.appendChild(note(T.be+': '+(be>0?'+':'')+fmt(be*100,1)+'%'));
  let c=0;const d=el('details'),sm=el('summary',T.flows);d.appendChild(sm);d.appendChild(table([T.yr,T.cf,T.cum],s[1].f.map((x,t)=>{c+=x;return{c:[String(t),fmt(x),fmt(c)]}})));o.appendChild(d);o.appendChild(note(T.ind))}
+form('loc').elements.period.addEventListener('change',e=>form('loc').querySelectorAll('[data-w26]').forEach(x=>x.value=x.dataset[e.target.value]));
 const runs={opc:runOp,loc:runLoc,tax:runTax,fin:runFin};
-Object.entries(runs).forEach(([i,f])=>{const x=form(i);x.addEventListener('input',f);x.addEventListener('submit',e=>e.preventDefault());x.addEventListener('reset',()=>setTimeout(f));f()});
+Object.entries(runs).forEach(([i,f])=>{const x=form(i);x.addEventListener('input',f);x.addEventListener('change',f);x.addEventListener('submit',e=>e.preventDefault());x.addEventListener('reset',()=>setTimeout(f));f()});
 addEventListener('beforeprint',()=>document.querySelectorAll('.calc details').forEach(d=>d.open=true));
 })();

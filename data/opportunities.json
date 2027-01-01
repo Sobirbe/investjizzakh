@@ -131,7 +131,7 @@
    "cost": 13.4,
    "jobs": 60,
    "date": "Oct 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -160,7 +160,7 @@
    "cost": 11.5,
    "jobs": 2500,
    "date": "Oct 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -189,7 +189,7 @@
    "cost": 40,
    "jobs": 875,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -218,7 +218,7 @@
    "cost": 30.248,
    "jobs": 450,
    "date": "Nov 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -247,7 +247,7 @@
    "cost": 19.835,
    "jobs": 1000,
    "date": "Nov 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -276,7 +276,7 @@
    "cost": 31,
    "jobs": 100,
    "date": "Nov 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -305,7 +305,7 @@
    "cost": 60,
    "jobs": 120,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -334,7 +334,7 @@
    "cost": 48,
    "jobs": 100,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -363,7 +363,7 @@
    "cost": 150,
    "jobs": 200,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -392,7 +392,7 @@
    "cost": 400,
    "jobs": 90,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -421,7 +421,7 @@
    "cost": 66,
    "jobs": 300,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -450,7 +450,7 @@
    "cost": 5.025,
    "jobs": 200,
    "date": "Oct 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -479,7 +479,7 @@
    "cost": 10,
    "jobs": 120,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -508,7 +508,7 @@
    "cost": 5.265,
    "jobs": 30,
    "date": "Sep 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -537,7 +537,7 @@
    "cost": 40,
    "jobs": 10000,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -566,7 +566,7 @@
    "cost": 22,
    "jobs": 100,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -595,7 +595,7 @@
    "cost": 70,
    "jobs": 150,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -624,7 +624,7 @@
    "cost": 63.43,
    "jobs": 200,
    "date": "Aug 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -653,7 +653,7 @@
    "cost": 20,
    "jobs": 100,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -682,7 +682,7 @@
    "cost": 40,
    "jobs": 192,
    "date": "Feb 2027",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -711,7 +711,7 @@
    "cost": 24,
    "jobs": 1100,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -740,7 +740,7 @@
    "cost": 50,
    "jobs": 80,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -769,7 +769,7 @@
    "cost": 30,
    "jobs": 100,
    "date": "Dec 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [
@@ -798,7 +798,7 @@
    "cost": 80,
    "jobs": 250,
    "date": "Oct 2026",
-   "date_label": "Scheduled start in the decree",
+   "date_label": "Scheduled commissioning in the decree",
    "class": "Announced",
    "src": "pq35",
    "title": [

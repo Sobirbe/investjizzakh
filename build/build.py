@@ -78,7 +78,7 @@ def firms(lst, h="h2", filt=True):
                 f'<p class="meta">{tag(x["status"])} {e(x["from"])}. {e(x["sector"])}. {src(x["src"])}</p></div>{btn}</li>')
     return f'<ul class="firms">{out}</ul>'
 
-TPL = "Name:\nCompany:\nCountry:\nEmail:\nSector:\nInvestment range (USD):\nLand needed (ha):\nPower needed (MW):\nTiming:\nMessage:\n"
+TPL = "Name:\nCompany:\nCountry:\nEmail:\nProject:\nSector:\nInvestment range (USD):\nLand needed (ha):\nPower needed (MW):\nTiming:\nMessage:\n"
 MAIL = f"mailto:{CONTACT}?subject={urllib.parse.quote('Investment enquiry: Jizzakh')}&body={urllib.parse.quote(TPL)}"
 
 def page(slug, title, desc, body, maps=False):
@@ -115,6 +115,10 @@ def head(h1, lead): return f'<div class="pagehead"><h1>{h1}</h1><p class="lead">
 WARN = f'<p class="warn">{tag("Unconfirmed")} The ministry brochure carries no date, and we have no verified list of individual plots. Confirm availability with the zone directorate.</p>'
 
 OPP = load("opportunities.json")
+ASOF = (2027, 0)   # year and month index of the last check; decree dates before it count as passed
+def overdue(o):
+    m, y = o["date"].split()
+    return (int(y), "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(m)) < ASOF
 def money(x): return f"{x:,.1f}".removesuffix(".0") if x is not None else "Not stated"
 def sec_of(o): return OPP["sectors"][o["sector"]][0]
 def dis_of(o): return OPP["districts"][o["district"]][0]
@@ -124,7 +128,7 @@ def otable(items, prefix, filterable=False):
         c = o["cost"]
         size = "" if c is None else ("small" if c < 10 else "mid" if c <= 50 else "large")
         attrs = f' data-sector="{o["sector"]}" data-district="{o["district"]}" data-size="{size or "none"}" data-class="{o["class"]}" data-cost="{c if c is not None else -1}" data-jobs="{o["jobs"] if o["jobs"] is not None else -1}"' if filterable else ""
-        rows += (f'<tr{attrs}><th scope="row"><a href="{prefix}{o["id"].lower()}/">{e(o["title"][0])}</a></th><td data-l="Sector">{sec_of(o)}</td><td data-l="District">{dis_of(o)}</td>'
+        rows += (f'<tr{attrs}><th scope="row"><a href="{prefix}{o["id"].lower()}/">{e(o["title"][0])}</a><div class="pid">{o["id"]}</div></th><td data-l="Sector">{sec_of(o)}</td><td data-l="District">{dis_of(o)}</td>'
                  f'<td data-l="Cost, USD million">{money(c)}</td><td data-l="Classification">{tag(o["class"])}</td></tr>')
     return f'<table class="data opps"><thead><tr><th scope="col">Project</th><th scope="col">Sector</th><th scope="col">District</th><th scope="col">Cost, USD million</th><th scope="col">Classification</th></tr></thead><tbody>{rows}</tbody></table>'
 FEATURED = [next(o for o in OPP["items"] if o["id"] == i) for i in ("JZ-S52","JZ-M22","JZ-M9","JZ-M27","JZ-S49","JZ-S11")]
@@ -141,7 +145,7 @@ page("", "Invest in Jizzakh: sectors, sites and operating costs (independent gui
  "Independent guide to investing in Jizzakh region, Uzbekistan: regional figures, sectors, industrial sites, operating costs and contacts, with sources.",
 f'''<section class="top hero"><div class="intro"><h1>Invest in Jizzakh</h1>
   <p class="lead">Compare sectors, industrial sites and operating costs in Jizzakh region, Uzbekistan.</p>
-  <ul class="routes"><li><a href="opportunities/">Explore opportunities</a></li><li><a href="map/">Open the investment map</a></li><li><a href="costs/">Compare operating costs</a></li></ul>
+  <ul class="routes"><li><a href="opportunities/">Explore opportunities</a></li><li><a href="map/">Open the investment map</a></li><li><a href="calculators/#loc">Compare operating costs</a></li></ul>
   <p><a href="invest/#contacts">Contact investment representatives</a></p></div>
  <div class="plan" id="numbers"><h2>Jizzakh in numbers</h2>{numbers()}<p><a href="economy/">Economy since 2015</a></p></div></section>
 <section class="white"><h2>Projects listed for the region</h2><p class="meta">Announced projects, not offers open to investors. Six of them, chosen by us.</p>{otable(FEATURED, "opportunities/")}<p><a href="opportunities/">All projects and filters</a> · <a href="map/">Investment map</a></p></section>
@@ -212,9 +216,16 @@ def select(name, label, pairs): return f'<label>{label}<select name="{name}">{op
 used = lambda key, table_: [(k, v[0]) for k,v in OPP[table_].items() if any(o[key] == k for o in OPP["items"])]
 CLASSES = [("Officially advertised investment project","An institution invites investors to this project."),("Confirmed investment opportunity seeking a partner","The owner has confirmed that a partner is wanted."),("Private-sector partnership opportunity","A company offers a partnership."),("Announced project","Named by a decree or public announcement. Openness to new partners is not stated."),("Under implementation","Work has been reported as under way."),("Independently identified market opportunity","Our own analysis, not a project."),("Preliminary research concept","An idea still to be tested.")]
 count = lambda name: sum(1 for o in OPP["items"] if name.startswith(o["class"]))
+DEC = [o for o in OPP["items"] if o["src"] == "pq35"]
+DECREE, LATE = len(DEC), sum(overdue(o) for o in DEC)
+STAGES = "".join(f'<div><b>{n}</b><h3>{h}</h3><p>{t}</p></div>' for h,n,t in [
+ ("Open to new investors", sum(1 for o in OPP["items"] if o["class"] in ("Officially advertised", "Confirmed")), "The owner or an institution has confirmed that a partner is wanted. None so far."),
+ ("Under development", sum(1 for o in OPP["items"] if o["class"] == "Under implementation"), "Work has been reported as under way."),
+ ("Announced projects", sum(1 for o in OPP["items"] if o["class"] == "Announced"), "Named in a decree or an announcement. Progress is not verified.")])
 page("opportunities", "Investment projects in Jizzakh: announced and under implementation", "Projects listed for Jizzakh region by decree PQ-35 and recent announcements, with sector, district, cost and source. Not offers to invest.",
 head("Opportunities", "Projects named for Jizzakh in a presidential decree or a recent announcement. None is confirmed as open to new investors: ask before you plan around one.") +
-f'''<section class="white"><p>Decree PQ-35 of 30 January 2026 lists 99 projects for 2026 and 2027, worth about $2.56 billion, with 25,142 planned jobs. We show a selection of the larger or more specific ones, plus newer announcements. {src("pq35")}</p>
+f'''<section id="stages"><h2>Where the projects stand</h2><div class="stages">{STAGES}</div><p class="warn">{LATE} of the {DECREE} decree projects were due to be commissioned by the end of 2026. We have not verified whether any of them is operating.</p></section>
+<section class="white"><h2>All listed projects</h2><p>Decree PQ-35 of 30 January 2026 lists 99 projects for 2026 and 2027, worth about $2.56 billion, with 25,142 planned jobs. We show a selection of the larger or more specific ones, plus newer announcements. {src("pq35")}</p>
 <form id="filters" class="filters" hidden><label>Search<input type="search" name="q"></label>
 {select("sector","Sector",used("sector","sectors"))}{select("district","District",used("district","districts"))}
 {select("size","Cost",[("small","Under USD 10 million"),("mid","USD 10 to 50 million"),("large","Over USD 50 million"),("none","Not stated")])}
@@ -235,11 +246,13 @@ for o in OPP["items"]:
     if o["date"]: rows.append([o["date_label"], o["date"]])
     rows.append(["Source", src(o["src"])]); rows.append(["Last checked", "1 January 2027"])
     note = f'<p>{e(o["note"][0])}</p>' if o["note"] else ""
-    warn = '<p class="warn">The decree gives a planned start date. We have not checked what has happened since.</p>' if o["src"] == "pq35" else ""
+    warn = ""
+    if o["src"] == "pq35":
+        warn = '<p class="warn">The date is when the decree expects the project to be commissioned, not when construction starts. ' + ("It has passed, and we have not verified whether the project is operating.</p>" if overdue(o) else "We have not verified progress.</p>")
     page("opportunities/" + o["id"].lower(), o["title"][0], "Project brief with classification, district, cost and source. Not an offer to invest.",
     head(e(o["title"][0]), "A project brief from public sources. It is not an offer to invest.") +
     f'''<section class="white"><p><a href="../">All projects</a> <button type="button" class="printbtn" hidden>Print or save as PDF</button></p>{note}{warn}{table(["Item","Detail"], rows)}</section>
-<section><h2>Not stated in the source</h2><ul>{"".join(f"<li>{x}</li>" for x in MISSING)}</ul><p><a href="../../invest/#contacts">Ask the investment contacts</a></p></section>''')
+<section><h2>Not stated in the source</h2><ul>{"".join(f"<li>{x}</li>" for x in MISSING)}</ul><p><a class="btn" href="../../invest/?project={o["id"]}#enquiry">Ask about this project</a></p></section>''')
 
 # ---------- economy
 REG = load("regional.json")
@@ -276,12 +289,12 @@ OKEY = {"city":"1708401","rash":"1708212","zomin":"1708218","forish":"1708235","
 PDIST = {0:"1708401",1:"1708225",2:"1708235",3:"1708209",4:"1708212"}
 ISEC = {"Automotive":"auto","Building materials and glass":"mat","Energy and utilities":"energy"}
 SNAME = {k:v[0] for k,v in OPP["sectors"].items()}
-def mapitem(layer, title, href, dist, sector, status, precision, latlng=None):
+def mapitem(layer, title, href, dist, sector, status, precision, latlng=None, pid=""):
     at = f' data-at="{latlng[0]},{latlng[1]}"' if latlng else ""
     link = f'<a href="{href}">{title}</a>' if href else title
     kind = {"zone":"Industrial or free zone","inv":"Investor","opp":"Listed project"}[layer]
     return (f'<li data-layer="{layer}" data-district="{dist or ""}" data-sector="{sector}" data-status="{status}"{at}><div class="t">{link}</div>'
-            f'<div>{kind}</div><div>{DIST.get(dist, "Not stated")}</div><div class="meta">{precision}</div></li>')
+            f'{chr(60)}div>{kind}</div>{pid and chr(60) + "div class=pid>" + pid + chr(60) + "/div>"}<div>{DIST.get(dist, "Not stated")}</div><div class="meta">{precision}</div></li>')
 def mapitems():
     out = ""
     for z in Z:
@@ -293,7 +306,7 @@ def mapitems():
         out += mapitem("inv", e(x["name"]), "../investors/", PDIST.get(p) if p is not None else None, ISEC.get(x["sector"], ""), x["status"], prec, None if p is None else P[p][:2])
     for o in OPP["items"]:
         d = OKEY.get(o["district"])
-        out += mapitem("opp", e(o["title"][0]), f'../opportunities/{o["id"].lower()}/', d, o["sector"], o["class"], "District-level approximation" if d else "Location unavailable")
+        out += mapitem("opp", e(o["title"][0]), f'../opportunities/{o["id"].lower()}/', d, o["sector"], o["class"], "District-level approximation" if d else "Location unavailable", pid=o["id"])
     return out
 def options(pairs, first): return f'<option value="">{first}</option>' + "".join(f'<option value="{k}">{v}</option>' for k,v in pairs)
 STATUSES = sorted({x["status"] for x in I} | {o["class"] for o in OPP["items"]})
@@ -339,47 +352,48 @@ f'''<section class="white"><h2>Wages, energy and distance</h2>{table(["Item","Va
 <h3>Customs and VAT</h3><ul><li>No customs duty on approved equipment not produced in Uzbekistan; the clearance fee still applies.</li><li>Relief also covers certain construction materials, and inputs for export goods.</li><li>VAT on imports can be deferred for up to 120 days.</li></ul><p class="meta">{src("pwc","gide")}</p>
 <p class="warn">Water-use tax: no new relief from 1 January 2026. Participants already using it keep it until it expires. {src("orq1108")}</p></section>
 <section><h2>Direct private foreign investment outside the zones</h2><p>Tax Code article 471 gives exemption from land and property taxes in approved sectors. Water-use tax was removed from this relief on 1 January 2026; companies already using it keep it until it expires.</p>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 10 million","5"],["Over $10 million","7"]])}
-<p>Main conditions: outside Tashkent city and region (Jizzakh qualifies); foreign share of at least 33%, or 15% in a joint-stock company; freely convertible currency or new modern equipment; at least half of the saved money reinvested.</p><p class="meta">{src("gide","orq1108")}. Band edges are as the guide states them; confirm which band applies to an exact threshold amount.</p></section>
+<p>Main conditions: outside Tashkent city and region (Jizzakh qualifies); no guarantee from the Republic of Uzbekistan for the investment; foreign share of at least 33%, or 15% in a joint-stock company; freely convertible currency or new modern equipment; at least half of the saved money reinvested.</p><p>If the company stops operating within a year after the relief ends, it must repay the relief before taking profit or capital out of the country (article 472).</p><p class="meta">{src("gide","orq1108")}. Band edges are as the guide states them; confirm which band applies to an exact threshold amount.</p></section>
 <section class="white" id="guarantees"><h2>Investor guarantees</h2>{table(["Guarantee","What the law says","Article"],[["Moving money","Free transfer after taxes; it can be suspended in listed cases such as insolvency or a court ruling","17"],["Stability","For 10 years, later changes that worsen listed conditions do not apply; national-security exceptions","19"],["Expropriation","No nationalisation; expropriation only in emergencies, with compensation","21"]])}<p class="meta">{src("zru")}</p></section>''')
 
 # ---------- calculators
-def num(n, label, value="", step="any"):
-    return f'<label>{label}<input name="{n}" type="number" min="0" step="{step}" value="{value}" inputmode="decimal"></label>'
-def neg(n, label, value): return f'<label>{label}<input name="{n}" type="number" step="any" value="{value}"></label>'
+def num(n, label, value="", step="any", lo=0, hi=None, req=False):
+    return f'<label>{label}<input name="{n}" type="number" min="{lo}"{"" if hi is None else f" max=\"{hi}\""} step="{step}" value="{value}" inputmode="decimal"{" required" if req else ""}></label>'
+def neg(n, label, value): return f'<label>{label}<input name="{n}" type="number" min="-100" max="1000" step="any" value="{value}" required></label>'
 def choose(n, label, opts): return f'<label>{label}<select name="{n}">' + "".join(f'<option value="{k}">{v}</option>' for k,v in opts) + '</select></label>'
 def tool(i, title, intro, fields, note):
     return (f'<section class="calc{" white" if i in ("opc","tax") else ""}" id="{i}"><h2>{title}</h2><p>{intro}</p><div class="calcols"><form id="f-{i}" autocomplete="off">{fields}'
             f'<div class="actions"><button type="reset">Reset</button></div></form><div><div class="out" id="o-{i}" aria-live="polite"></div></div></div>{note}</section>')
 grp = lambda t, *f: f'<fieldset><legend>{t}</legend>{"".join(f)}</fieldset>'
-W = 5511000
-opc = (grp("Staff and monthly gross wages, soum", num("n1","Production employees"), num("w1","Wage, production",W), num("n2","Engineers"), num("w2","Wage, engineer",W), num("n3","Administrative staff"), num("w3","Wage, administrative",W), num("soc","Employer social tax, %",12)) +
- grp("Utilities per month", num("el","Electricity, kWh"), num("elp","Electricity price, soum per kWh",1100), num("gas","Gas, cubic metres"), num("gasp","Gas price, soum per cubic metre",2000), num("wat","Water, cubic metres"), num("watp","Water price, soum per cubic metre")) +
+W = REG["regions"]["jizzakh"]["wage_2026_9m"]
+opc = (grp("Staff and monthly gross wages, soum", num("n1","Production employees",100), num("w1","Wage, production",W,req=True), num("n2","Engineers"), num("w2","Wage, engineer",W,req=True), num("n3","Administrative staff"), num("w3","Wage, administrative",W,req=True), num("soc","Employer social tax, %",12,hi=100,req=True)) +
+ grp("Utilities per month", num("el","Electricity, kWh"), num("elp","Electricity price, soum per kWh",1100,req=True), num("gas","Gas, cubic metres"), num("gasp","Gas price, soum per cubic metre",2000,req=True), num("wat","Water, cubic metres"), num("watp","Water price, soum per cubic metre")) +
  grp("Other costs per month, soum", num("rent","Property rent"), num("log","Logistics"), num("mnt","Maintenance"), num("oth","Other")) +
- grp("Conversion", num("fx","Soum per US dollar",12084), num("units","Units produced per month")))
+ grp("Conversion", num("fx","Soum per US dollar",12084,lo=1,req=True), num("units","Units produced per month")))
 reg = [("jizzakh","Jizzakh"),("syrdarya","Syrdarya"),("samarkand","Samarkand"),("navoi","Navoi"),("uzbekistan","Uzbekistan")]
 RW = {"jizzakh": REG["regions"]["jizzakh"]["wage"][-1]}
 for k,_ in reg[1:]: RW[k] = REG["regions"][k]["wage"]
-cmpf = grp("Average monthly wage in 2025, soum", *[num("r_"+k, v, round(RW[k])) for k,v in reg])
+W26 = {k: REG["regions"][k]["wage_2026_9m"] for k,_ in reg}
+cmpf = choose("period","Wage period",[("w26","January to September 2026"),("w25","Full year 2025")]) + grp("Average monthly wage, soum", *[num("r_"+k, v, W26[k], req=True).replace("<input ", f'<input data-w26="{W26[k]}" data-w25="{round(RW[k])}" ') for k,v in reg])
 taxf = (choose("route","Route",[("zone","Free economic zone participant"),("fdi","Direct foreign investment outside the zones")]) + num("amt","Investment, US dollars") +
- choose("date","Zone participant status obtained",[("new","From 1 April 2026"),("old","Before 1 April 2026")]) + num("share","Foreign share, %") +
+ choose("date","Zone participant status obtained",[("new","From 1 April 2026"),("old","Before 1 April 2026")]) + num("share","Foreign share, %",hi=100,req=True) +
  choose("jsc","Joint-stock company",[("no","No"),("yes","Yes")]) + choose("sector","Sector approved for this relief",[("unknown","Not checked"),("yes","Yes"),("no","No")]) +
- choose("cur","Invested in convertible currency or new equipment",[("yes","Yes"),("no","No")]) + choose("reinv","At least half of the saved tax reinvested",[("yes","Yes"),("no","No")]))
+ choose("guar","Investment made without a guarantee from the state",[("unknown","Not checked"),("yes","Yes"),("no","No")]) + choose("cur","Invested in convertible currency or new equipment",[("yes","Yes"),("no","No")]) + choose("reinv","At least half of the saved tax reinvested",[("yes","Yes"),("no","No")]))
 fin = (grp("Your assumptions, US dollars", num("capex","Initial capital spending"), num("wc","Working capital"), num("rev","Revenue in year 1"), num("cost","Operating costs in year 1"), num("res","Residual value at the end",0)) +
- grp("Rates and duration", num("years","Project duration, years",10,"1"), neg("gr","Revenue growth a year, %",0), neg("gc","Cost growth a year, %",0), num("disc","Discount rate, %",15), num("tax","Corporate income tax, %",15), num("hol","Years without profit tax",0,"1")) +
+ grp("Rates and duration", num("years","Project duration, years",10,"1",1,40,True), neg("gr","Revenue growth a year, %",0), neg("gc","Cost growth a year, %",0), num("disc","Discount rate, %",15,hi=100,req=True), num("tax","Corporate income tax, %",15,hi=100,req=True), num("hol","Years without profit tax",0,"1",0,40)) +
  grp("Scenario changes", neg("c_rev","Conservative: change in revenue, %",-15), neg("c_cost","Conservative: change in costs, %",10), neg("o_rev","Optimistic: change in revenue, %",10), neg("o_cost","Optimistic: change in costs, %",-5)))
 K = {"month":"Per month","year":"Per year","soum":"Soum","usd":"US dollars","total":"Total operating cost","labour":"Labour","l1":"Production staff","l2":"Engineers","l3":"Administrative staff","social":"Social tax","util":"Utilities","elec":"Electricity","gasx":"Gas","water":"Water","other":"Other costs","unit":"Cost per unit","nowater":"Water use is entered but its price is not, so water is not counted.",
 "region":"Region","cmp":"Monthly cost, US dollars","diff":"Against Jizzakh","needstaff":"Enter staff numbers or costs above to compare.",
-"lp":"Land and property tax exemption","pt":"Profit tax exemption","ad":"Accelerated depreciation, not a tax exemption","yrs":"{n} years","none":"No relief at this amount","enter":"Enter the investment amount.","edge":"The amount is exactly on a band edge. Confirm which band applies.","if":"This applies only if you meet every condition and the authorities confirm it.","zone":"You need participant status in a free economic zone.","fail":"With these answers the conditions are not met.","f_share":"The foreign share is below the minimum.","f_sector":"The sector is not approved for this relief.","f_cur":"The investment form does not qualify.","f_reinv":"The reinvestment condition is not met.","u_sector":"Check that your sector is on the approved list.",
+"lp":"Land and property tax exemption","pt":"Profit tax exemption","ad":"Accelerated depreciation, not a tax exemption","yrs":"{n} years","none":"No relief at this amount","enter":"Enter the investment amount.","edge":"The amount is exactly on a band edge. Confirm which band applies.","if":"Preliminary result, not a confirmed entitlement. Relief applies only if you meet every condition and the authorities confirm it.","zone":"You need participant status in a free economic zone.","fail":"With these answers the conditions are not met.","f_share":"The foreign share is below the minimum.","f_sector":"The sector is not approved for this relief.","f_cur":"The investment form does not qualify.","f_reinv":"The reinvestment condition is not met.","f_guar":"The investment has a state guarantee, so this relief does not apply.","u_guar":"Check that the investment carries no guarantee from the state.","bad":"Correct the marked fields to see a result.","r_range":"{f}: enter a number from {a} to {b}.","r_min":"{f}: enter a number of {a} or more.","r_whole":"{f}: enter a whole number from {a} to {b}.","mism":"The Jizzakh figure here differs from the total above because the two use different wages.","u_sector":"Check that your sector is on the approved list.",
 "base":"Base case","cons":"Conservative","opt":"Optimistic","measure":"Result","npv":"Net present value","irr":"Internal rate of return","pb":"Payback, years","dpb":"Discounted payback, years","be":"Revenue change for zero net present value","never":"Not within the project","noirr":"No solution","multi":"More than one solution; rely on net present value.","flows":"Annual cash flow, base case","yr":"Year","cf":"Cash flow","cum":"Cumulative","need":"Enter capital spending, revenue and costs to see results.","reslim":"Residual value cannot exceed capital spending.","yrlim":"Duration must be between 1 and 40 years.","ind":"Indicative only. Check every assumption before a decision.","print":"Print the results"}
 keys = '<ul id="ck" hidden>' + "".join(f'<li data-k="{k}">{v}</li>' for k,v in K.items()) + '</ul>'
 body = (head("Calculators", "Estimate costs, tax relief and returns with your own assumptions. What you type stays in your browser.") +
  '<noscript><p class="warn">The calculators need JavaScript.</p></noscript><section class="jump"><p><a href="#opc">Operating costs</a> · <a href="#loc">Compare regions</a> · <a href="#tax">Tax relief</a> · <a href="#fin">Project returns</a></p><p><button type="button" class="printbtn" hidden>Print the results</button></p></section>' +
- tool("opc","Operating costs","The wage and price boxes start with published figures. Replace them with your own quotes.", opc,
+ tool("opc","Operating costs","The wage and price boxes start with published figures and an example of 100 production employees. Replace them with your own.", opc,
   f'''<p class="meta">The starting wage is the regional average for January to September 2026, not a rate for a particular job. {src("wage")}. Social tax: {src("soc27")}. Electricity and gas are base business tariffs: {src("tar")}. Exchange rate: {src("fx")}. No water price is filled in because we have no verified one.</p>''') +
- tool("loc","Compare regions","Uses your staff, utility and other costs from above. Only the wage differs: every employee is paid the average wage of that region.", cmpf,
-  f'''<p class="meta">Wages: {src("swage")}. The same utility prices and other costs are used for every region. Check local rents and connection costs yourself.</p>''') +
+ tool("loc","Compare regions","Uses your staff, utility and other costs from above. Only the wage differs: every employee is paid the average wage of that region in the period you choose.", cmpf,
+  f'''<p class="meta">Wages for 2026: {src("wage")}; for 2025: {src("swage")}. The 2026 figures leave out small businesses and farms and may not cover the same employers as 2025, so do not read the difference as wage growth. The same utility prices and other costs are used for every region. Check local rents and connection costs yourself.</p>''') +
  tool("tax","Tax relief check","Shows the published relief band for your answers. It does not grant or calculate relief.", taxf,
-  f'''<p class="meta">Zone rules: {src("faq","gide")}, profit tax: {src("bux","pwc")}. Outside zones (Tax Code article 471): {src("gide","orq1108")}. Water-use tax gets no new relief from 1 January 2026. Foreign share, currency, sector and reinvestment answers apply only to the route outside zones.</p>''') +
+  f'''<p class="meta">Zone rules: {src("faq","gide")}, profit tax: {src("bux","pwc")}. Outside zones (Tax Code article 471): {src("gide","orq1108")}. Water-use tax gets no new relief from 1 January 2026. Foreign share, state guarantee, currency, sector and reinvestment answers apply only to the route outside zones.</p>''') +
  tool("fin","Project returns","Enter your own figures. Nothing about revenue or costs is filled in for you.", fin,
   '''<details class="method"><summary>How this is calculated</summary><ul><li>Year 0 cash flow is minus capital spending and working capital.</li><li>Yearly cash flow is revenue minus operating costs minus profit tax.</li><li>Capital spending less residual value is depreciated in equal parts over the project. Tax applies to profit after depreciation. Losses are not carried forward.</li><li>Working capital and residual value return in the last year.</li><li>Payback is the point after which the cumulative cash flow stays at zero or above.</li><li>Accelerated depreciation, loan finance, inflation adjustments, VAT and dividends are not modelled.</li></ul></details>''') + keys)
 page("calculators", "Investment calculators for Jizzakh: costs, tax relief and returns", "Operating cost, regional comparison, tax relief and project return calculators for investors in Jizzakh. Figures stay in your browser.", body)
@@ -389,7 +403,8 @@ out.write_text(out.read_text(encoding="utf-8").replace('</body>', f'<script src=
 # ---------- invest
 F = lambda n,l,t="text",req=False,full=False: f'<label class="{"full" if full else ""}">{l}{" (required)" if req else ""}' + (f'<textarea name="{n}" rows="4"{" required" if req else ""}></textarea>' if t=="area" else f'<input name="{n}" type="{t}"{" required" if req else ""}{" min=\"0\" step=\"any\"" if t=="number" else ""}>') + '<span class="err" aria-live="polite"></span></label>'
 sel = lambda n,l,o,req=False: f'<label>{l}{" (required)" if req else ""}<select name="{n}"{" required" if req else ""}><option value="">Choose</option>' + "".join(f"<option>{x}</option>" for x in o) + '</select><span class="err" aria-live="polite"></span></label>'
-form = (F("name","Name",req=True)+F("company","Company",req=True)+F("country","Country",req=True)+F("email","Email","email",True)+
+proj = '<label class="full">Project<select name="project"><option value="">No particular project</option>' + "".join(f'<option value="{o["id"]}">{o["id"]} · {e(o["title"][0])}</option>' for o in OPP["items"]) + '</select><span class="err" aria-live="polite"></span></label>'
+form = (proj+F("name","Name",req=True)+F("company","Company",req=True)+F("country","Country",req=True)+F("email","Email","email",True)+
  sel("sector","Sector",["Auto and EV parts","Agro-processing","Electrical equipment and renewables","Building materials and glass","Waste and recycling","Tourism","Other"],True)+
  sel("range","Investment range (USD)",["Under 300,000","300,000 to 3 million","3 to 10 million","10 to 15 million","15 million or more","Not decided"])+
  F("land","Land needed (ha)","number")+F("power","Power needed (MW)","number")+F("timing","Timing")+F("message","Message","area",True,True))
@@ -418,6 +433,7 @@ f'''<section id="about"><h2>About this guide</h2><p>An independent guide to inve
 ["Land by zone","The ministry presentation with zone totals is undated."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
 ["Regional product 2025","The preliminary release of January 2026 gave 53.0 trillion soum and 8.2% growth. The database updated on 13 November 2026 gives 64.5 trillion and 8.0%. We use the newer figures."],
+["Exports 2025","The presidential briefing of 30 January 2026 gave $285 million. The statistics database, updated on 15 July 2026, gives $279.3 million. We use the database figure on every page."],
 ["Water-use tax","Some guides still list water-use relief. The text of law ORQ-1108 removes it for new cases from 1 January 2026, and that text is followed here."],
 ["Zone tax bands","Land and property relief and profit tax relief use different bands. A ministry web page showed bands that differ again."],
 ["ADM Jizzakh brands","Earlier text named Kia, Chery and Haval; the cited article names Chery, Haval and Changan. Brands are left out."],

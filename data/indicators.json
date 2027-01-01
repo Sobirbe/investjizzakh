@@ -37,12 +37,12 @@
  },
  {
   "id": "exports",
-  "value": "$285m",
+  "value": "$279.3m",
   "label": "Exports",
   "period": "2025",
   "status": "Actual",
-  "src": "pres",
-  "def": "Export value as reported to the President."
+  "src": "sexp",
+  "def": "Yearly figure from the statistics database, the same series as on the Economy page. The presidential briefing of 30 January 2026 gave $285 million."
  },
  {
   "id": "exporters",
@@ -60,7 +60,7 @@
   "period": "January to September 2026",
   "status": "Actual",
   "src": "wage",
-  "def": "Average nominal wage, before tax."
+  "def": "Average nominal wage, before tax. Small businesses and farms are not counted."
  },
  {
   "id": "zones",

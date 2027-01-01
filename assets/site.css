@@ -177,3 +177,7 @@ body.hidesrc main a.src,body.hidesrc table .s,body.hidesrc .x{display:none!impor
 @media(max-width:360px){.res{font-size:10.5px}.res th,.res td{padding:4px 1px}}
 @media(max-width:900px){html.js header .menubtn{display:inline-block;order:2;font-size:14px}html.js header nav{display:none}html.js header.open nav{display:flex}}
 html:not(.js) .imap form{display:none}
+
+.pid{font-weight:400;font-size:12px;color:var(--mute)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}.stages>div{padding:16px clamp(8px,1.4vw,24px) 12px 0}.stages b{font:700 clamp(34px,4vw,62px)/1 var(--disp);display:block}.stages h3{margin:8px 0 2px;font-size:16px}.stages p{margin:0;font-size:14px}
+@media(max-width:700px){.stages{grid-template-columns:minmax(0,1fr)}.stages>div{border-bottom:1px solid var(--line)}}

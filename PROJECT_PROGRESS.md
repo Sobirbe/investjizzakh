@@ -84,3 +84,18 @@ Open:
 - president.uz refused the automated browser; that link was not re-checked.
 - Most other source links were checked only by the automated workflow, not re-read.
 - No native-speaker review of ru, uz, zh. No test on a real phone. Map markers can overlap on small screens.
+
+## Second independent review: corrections (branch review-2-fixes, not merged)
+Done:
+- Calculators refuse values outside their range (negative staff, discount rate of -100%) and name the field to correct.
+- Regional comparison uses January to September 2026 wages for every region by default; 2025 can be selected. Jizzakh default wage corrected from 5,511,000 to the published 5,506,400 soum.
+- Exports 2025: $279.3m (statistics database) on every page; the $285m briefing figure is explained in the definition and on the sources page.
+- Decree dates described as commissioning, checked against the column heading in PQ-35. 23 of 24 have passed.
+- Projects grouped as open (0), under development (1) and announced (30).
+- Project identifiers shown and searchable in the list and on the map.
+- "Ask about this project" carries the project into the enquiry form and the email subject.
+- Home "Compare operating costs" opens the regional comparison.
+- No-state-guarantee condition (Tax Code art. 472) added to the costs page and the tax check; results marked as preliminary.
+- Four sources known only from search extracts were opened and their figures confirmed.
+
+Open, needs research or institutions: status of the 31 projects, projects that seek partners, project-level market studies, plots with utilities, supplier directory, district profiles, licensed industrial photos.
