@@ -85,7 +85,7 @@ Open:
 - Most other source links were checked only by the automated workflow, not re-read.
 - No native-speaker review of ru, uz, zh. No test on a real phone. Map markers can overlap on small screens.
 
-## Second independent review: corrections (branch review-2-fixes, not merged)
+## Second independent review: corrections (merged and live)
 Done:
 - Calculators refuse values outside their range (negative staff, discount rate of -100%) and name the field to correct.
 - Regional comparison uses January to September 2026 wages for every region by default; 2025 can be selected. Jizzakh default wage corrected from 5,511,000 to the published 5,506,400 soum.
