@@ -75,7 +75,7 @@ Done:
 - axe: no violations on 13 page types, 4 languages, 390 and 1440 px.
 - Lighthouse (phone, local server, map tiles and photos blocked): accessibility, best practices and SEO 97 to 100; performance 90 to 99. Layout shift on load fixed.
 - Internal links and anchors: no broken ones. Enquiry form validation and email handoff checked in 4 languages.
-- Dead zone-land source replaced by the ministry's current presentation (same figures).
+- Three dead sources fixed: zone land (ministry's current presentation, same figures), road distances (new source, disagreement listed), zone application review period (removed, could not be confirmed).
 - Investor guarantees checked against the Law on Investments on lex.uz. Zone bands agree with invest.gov.uz and PwC.
 - Monthly source link check (GitHub Actions) and update guide in README.
 

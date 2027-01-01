@@ -184,7 +184,7 @@ f'''<section class="split"><div class="plan">{choropleth()}{ztable()}{ZNOTE}</di
 <h2>Utilities at the plot</h2><p>Power, gas and water capacity by plot: <strong>not published, ask the directorate</strong>.</p></div></section>
 <section class="white"><h2>How a zone plot is allocated</h2><ol class="steps">
 <li>Submit an application and a feasibility study to the zone directorate.</li><li>The directorate reviews the project and puts the land plot up for auction.</li><li>Take part in the auction.</li><li>Sign the investment agreement and the lease with the directorate.</li><li>Receive the zone participant certificate.</li></ol>
-<p class="meta">{src("brochure")}. invest.gov.uz indicates a review period of up to 30 calendar days for free economic zone applications; confirm the current rule. {src("sezreg")}</p>
+<p class="meta">{src("brochure")}.</p>
 <p>Foreign investors cannot own land but can get use rights, including by lease. Since 1 May 2026, foreigners cannot lease agricultural land directly. {src("faq")}</p></section>
 <section><h2>Announced, not yet available</h2>{table(["Site","What was announced","Status","Source"],[
 ["Zomin district","600 ha industrial zone with Vietnamese partners, about $1bn and 3,000 jobs",tag("Planned"),src("reg")],
@@ -414,6 +414,7 @@ srows = [[f'<a href="{e(v[0])}" target="_blank" rel="noopener">{e(v[1])}</a>', e
 page("sources", "About and sources: Invest in Jizzakh", "All sources used on this site, when they were checked, and where they disagree.",
 head("About and sources", "Each figure is marked as actual, preliminary, target, planned or unconfirmed, and linked to where it comes from.") +
 f'''<section id="about"><h2>About this guide</h2><p>An independent guide to investing in Jizzakh region. It is not run, funded or approved by a government body.</p><p>Figures are taken from named sources. Where a figure is missing, the page says so. Where sources disagree, the disagreement is listed below.</p><p class="meta">Updated 1 January 2027: new navigation, Why Jizzakh page, water-use tax correction.</p></section>\n<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
+["Road distances","We show 180 km to Tashkent and 90 km to Samarkand. The same page also gives 203 km to Tashkent, and a 2011 UNDP guide gives 186 km and 95 km."],
 ["Land by zone","The ministry presentation with zone totals is undated."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
 ["Regional product 2025","The preliminary release of January 2026 gave 53.0 trillion soum and 8.2% growth. The database updated on 13 November 2026 gives 64.5 trillion and 8.0%. We use the newer figures."],
