@@ -116,3 +116,9 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 ## Planned Egizbulak supplier zone (merged and live)
 - 200 ha zone for nuclear plant suppliers added to the land, costs and sectors pages as planned.
 - Tax and customs decision was due by the end of 2026; no adopted text found on 1 January 2027. Check lex.uz again and update the land and costs pages.
+
+## Building materials market page (branch materials-market, not merged)
+- /market/ in four languages: 2024 imports by product, demand against supply for six product groups, buyers, risks and gaps.
+- Trade figures: German Economic Team briefing (July 2026), read twice. Two import groups left out because their names are cut off in the source.
+- Glass figures and the Kazakh import ban were read as search extracts only. Check whether the ban was extended after November 2026.
+- Next market study: car parts.
