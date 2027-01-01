@@ -33,7 +33,7 @@ JS = {  # key: (en, ru, uz, zh)
  "copied": ("Copied", "Скопировано", "Nusxalandi", "已复制"),
  "approx": (" (approximate)", " (приблизительно)", " (taxminan)", "（近似位置）")}
 IDX = {"en": 0, "ru": 1, "uz": 2, "zh": 3}
-TPL = ["Name", "Company", "Country", "Email", "Sector", "Investment range (USD)", "Land needed (ha)", "Power needed (MW)", "Timing", "Message"]
+TPL = ["Name", "Company", "Country", "Email", "Project", "Sector", "Investment range (USD)", "Land needed (ha)", "Power needed (MW)", "Timing", "Message"]
 
 def date(s, l):
     if l == "en": return s
@@ -65,6 +65,7 @@ def extra(l):
         pairs += [x for x in (o["title"], o["capacity"], o["note"]) if x]
         if o["mahalla"]: pairs.append(o["mahalla"] + [o["mahalla"][0]])
         pairs.append([o["id"]] * 4)
+        pairs.append([f"{o['id']} · {t}" for t in o["title"]])
     return {w.format(p[0]): w.format(p[i]) for p in pairs for w in ("{}", "<0>{}</0>")}
 
 def switcher(cur, slug):

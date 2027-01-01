@@ -37,13 +37,15 @@ const form=document.getElementById('enq');
 if(form){form.hidden=false;const st=document.getElementById('status');
  const fields=[...form.querySelectorAll('input,select,textarea')];
  const label=x=>x.parentElement.firstChild.textContent.replace(T.req,'').trim();
- const text=()=>fields.map(x=>label(x)+': '+x.value.trim()).join('\n');
+ const text=()=>fields.map(x=>label(x)+': '+(x.name==='project'?(x.value&&x.selectedOptions[0].text):x.value.trim())).join('\n');
+ const proj=form.elements.project,want=new URLSearchParams(location.search).get('project');
+ if([...proj.options].some(o=>o.value===want))proj.value=want;
  const check=x=>{let m='';if(x.required&&!x.value.trim())m=T.fill;else if(!x.validity.valid)m=x.type==='email'?T.email:T.num;
   x.parentElement.querySelector('.err').textContent=m;x.setAttribute('aria-invalid',!!m);return !m};
  const valid=()=>{const bad=fields.filter(x=>!check(x));if(bad.length){bad[0].focus();st.textContent=T.check}return !bad.length};
  fields.forEach(x=>x.addEventListener('input',()=>{if(x.getAttribute('aria-invalid')==='true')check(x)}));
  form.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;st.textContent=T.opening;
-  location.href='mailto:'+form.dataset.to+'?subject='+encodeURIComponent(T.subject)+'&body='+encodeURIComponent(text())});
+  location.href='mailto:'+form.dataset.to+'?subject='+encodeURIComponent(T.subject+(proj.value?', '+proj.value:''))+'&body='+encodeURIComponent(text())});
  document.getElementById('copy').addEventListener('click',()=>{if(!valid())return;const no=()=>st.textContent=T.copyfail;
   navigator.clipboard?navigator.clipboard.writeText(text()).then(()=>st.textContent=T.copied,no):no()})}
 })();
