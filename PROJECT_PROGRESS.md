@@ -100,9 +100,9 @@ Done:
 
 Open, needs research or institutions: status of the 31 projects, projects that seek partners, project-level market studies, plots with utilities, supplier directory, district profiles, licensed industrial photos.
 
-## Project status search, 1 January 2027 (branch project-status, not merged)
+## Project status search, 1 January 2027 (merged and live)
 - 14 of 31 projects searched in news and official sites; findings for 9 are on the opportunities page and the project briefs (`report`, `report_src`, `searched` in data/opportunities.json).
 - Searched, nothing found: JZ-M20, JZ-S3, JZ-S18, JZ-S49, JZ-M30. Not searched yet: the other 17.
 - No report clearly confirms that a decree project is operating. JZ-M12 moved to "Under implementation".
 - Gazeta.uz, Spot, Kun.uz, Podrobno and Yangi O'zbekiston reports were read as search extracts only.
-- A letter asking the regional administration for status and partner needs is drafted outside the repo.
+- A letter to the regional administration is drafted but on hold.
