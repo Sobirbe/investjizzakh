@@ -9,12 +9,12 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
  ("Sectors", ("sectors",), [("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("investors/#investor-map","Investor map")]),
- ("Costs and incentives", ("costs",), [("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
+ ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
  ("About", ("sources",), [("sources/#about","About this guide"),("sources/","Sources and method")])]
 
@@ -98,7 +98,7 @@ def page(slug, title, desc, body, maps=False):
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
-<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","invest","sources") or slug.startswith("opportunities/") else ""}>
+<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
 <button type="button" class="menubtn" aria-expanded="false" aria-controls="nav" hidden>Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
@@ -342,6 +342,50 @@ f'''<section class="white"><h2>Wages, energy and distance</h2>{table(["Item","Va
 <section><h2>Direct private foreign investment outside the zones</h2><p>Tax Code article 471 gives exemption from land and property taxes in approved sectors. Water-use tax was removed from this relief on 1 January 2026; companies already using it keep it until it expires.</p>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 10 million","5"],["Over $10 million","7"]])}
 <p>Main conditions: outside Tashkent city and region (Jizzakh qualifies); foreign share of at least 33%, or 15% in a joint-stock company; freely convertible currency or new modern equipment; at least half of the saved money reinvested.</p><p class="meta">{src("gide","orq1108")}. Band edges are as the guide states them; confirm which band applies to an exact threshold amount.</p></section>
 <section class="white" id="guarantees"><h2>Investor guarantees</h2>{table(["Guarantee","What the law says","Article"],[["Moving money","Free transfer after taxes; it can be suspended in listed cases such as insolvency or a court ruling","17"],["Stability","For 10 years, later changes that worsen listed conditions do not apply; national-security exceptions","19"],["Expropriation","No nationalisation; expropriation only in emergencies, with compensation","21"]])}<p class="meta">{src("zru")}</p></section>''')
+
+# ---------- calculators
+def num(n, label, value="", step="any"):
+    return f'<label>{label}<input name="{n}" type="number" min="0" step="{step}" value="{value}" inputmode="decimal"></label>'
+def neg(n, label, value): return f'<label>{label}<input name="{n}" type="number" step="any" value="{value}"></label>'
+def choose(n, label, opts): return f'<label>{label}<select name="{n}">' + "".join(f'<option value="{k}">{v}</option>' for k,v in opts) + '</select></label>'
+def tool(i, title, intro, fields, note):
+    return (f'<section class="calc{" white" if i in ("opc","tax") else ""}" id="{i}"><h2>{title}</h2><p>{intro}</p><div class="calcols"><form id="f-{i}" autocomplete="off">{fields}'
+            f'<div class="actions"><button type="reset">Reset</button></div></form><div><div class="out" id="o-{i}" aria-live="polite"></div></div></div>{note}</section>')
+grp = lambda t, *f: f'<fieldset><legend>{t}</legend>{"".join(f)}</fieldset>'
+W = 5511000
+opc = (grp("Staff and monthly gross wages, soum", num("n1","Production employees"), num("w1","Wage, production",W), num("n2","Engineers"), num("w2","Wage, engineer",W), num("n3","Administrative staff"), num("w3","Wage, administrative",W), num("soc","Employer social tax, %",12)) +
+ grp("Utilities per month", num("el","Electricity, kWh"), num("elp","Electricity price, soum per kWh",1100), num("gas","Gas, cubic metres"), num("gasp","Gas price, soum per cubic metre",2000), num("wat","Water, cubic metres"), num("watp","Water price, soum per cubic metre")) +
+ grp("Other costs per month, soum", num("rent","Property rent"), num("log","Logistics"), num("mnt","Maintenance"), num("oth","Other")) +
+ grp("Conversion", num("fx","Soum per US dollar",12084), num("units","Units produced per month")))
+reg = [("jizzakh","Jizzakh"),("syrdarya","Syrdarya"),("samarkand","Samarkand"),("navoi","Navoi"),("uzbekistan","Uzbekistan")]
+RW = {"jizzakh": REG["regions"]["jizzakh"]["wage"][-1]}
+for k,_ in reg[1:]: RW[k] = REG["regions"][k]["wage"]
+cmpf = grp("Average monthly wage in 2025, soum", *[num("r_"+k, v, round(RW[k])) for k,v in reg])
+taxf = (choose("route","Route",[("zone","Free economic zone participant"),("fdi","Direct foreign investment outside the zones")]) + num("amt","Investment, US dollars") +
+ choose("date","Zone participant status obtained",[("new","From 1 April 2026"),("old","Before 1 April 2026")]) + num("share","Foreign share, %") +
+ choose("jsc","Joint-stock company",[("no","No"),("yes","Yes")]) + choose("sector","Sector approved for this relief",[("unknown","Not checked"),("yes","Yes"),("no","No")]) +
+ choose("cur","Invested in convertible currency or new equipment",[("yes","Yes"),("no","No")]) + choose("reinv","At least half of the saved tax reinvested",[("yes","Yes"),("no","No")]))
+fin = (grp("Your assumptions, US dollars", num("capex","Initial capital spending"), num("wc","Working capital"), num("rev","Revenue in year 1"), num("cost","Operating costs in year 1"), num("res","Residual value at the end",0)) +
+ grp("Rates and duration", num("years","Project duration, years",10,"1"), neg("gr","Revenue growth a year, %",0), neg("gc","Cost growth a year, %",0), num("disc","Discount rate, %",15), num("tax","Corporate income tax, %",15), num("hol","Years without profit tax",0,"1")) +
+ grp("Scenario changes", neg("c_rev","Conservative: change in revenue, %",-15), neg("c_cost","Conservative: change in costs, %",10), neg("o_rev","Optimistic: change in revenue, %",10), neg("o_cost","Optimistic: change in costs, %",-5)))
+K = {"month":"Per month","year":"Per year","soum":"Soum","usd":"US dollars","total":"Total operating cost","labour":"Labour","l1":"Production staff","l2":"Engineers","l3":"Administrative staff","social":"Social tax","util":"Utilities","elec":"Electricity","gasx":"Gas","water":"Water","other":"Other costs","unit":"Cost per unit","nowater":"Water use is entered but its price is not, so water is not counted.",
+"region":"Region","cmp":"Monthly cost, US dollars","diff":"Against Jizzakh","needstaff":"Enter staff numbers or costs above to compare.",
+"lp":"Land and property tax exemption","pt":"Profit tax exemption","ad":"Accelerated depreciation, not a tax exemption","yrs":"{n} years","none":"No relief at this amount","enter":"Enter the investment amount.","edge":"The amount is exactly on a band edge. Confirm which band applies.","if":"This applies only if you meet every condition and the authorities confirm it.","zone":"You need participant status in a free economic zone.","fail":"With these answers the conditions are not met.","f_share":"The foreign share is below the minimum.","f_sector":"The sector is not approved for this relief.","f_cur":"The investment form does not qualify.","f_reinv":"The reinvestment condition is not met.","u_sector":"Check that your sector is on the approved list.",
+"base":"Base case","cons":"Conservative","opt":"Optimistic","measure":"Result","npv":"Net present value","irr":"Internal rate of return","pb":"Payback, years","dpb":"Discounted payback, years","be":"Revenue change for zero net present value","never":"Not within the project","noirr":"No solution","multi":"More than one solution; rely on net present value.","flows":"Annual cash flow, base case","yr":"Year","cf":"Cash flow","cum":"Cumulative","need":"Enter capital spending, revenue and costs to see results.","reslim":"Residual value cannot exceed capital spending.","yrlim":"Duration must be between 1 and 40 years.","ind":"Indicative only. Check every assumption before a decision.","print":"Print the results"}
+keys = '<ul id="ck" hidden>' + "".join(f'<li data-k="{k}">{v}</li>' for k,v in K.items()) + '</ul>'
+body = (head("Calculators", "Estimate costs, tax relief and returns with your own assumptions. What you type stays in your browser.") +
+ '<noscript><p class="warn">The calculators need JavaScript.</p></noscript><section class="jump"><p><a href="#opc">Operating costs</a> · <a href="#loc">Compare regions</a> · <a href="#tax">Tax relief</a> · <a href="#fin">Project returns</a></p><p><button type="button" class="printbtn" hidden>Print the results</button></p></section>' +
+ tool("opc","Operating costs","The wage and price boxes start with published figures. Replace them with your own quotes.", opc,
+  f'''<p class="meta">The starting wage is the regional average for January to September 2026, not a rate for a particular job. {src("wage")}. Social tax: {src("soc27")}. Electricity and gas are base business tariffs: {src("tar")}. Exchange rate: {src("fx")}. No water price is filled in because we have no verified one.</p>''') +
+ tool("loc","Compare regions","Uses your staff, utility and other costs from above. Only the wage differs: every employee is paid the average wage of that region.", cmpf,
+  f'''<p class="meta">Wages: {src("swage")}. The same utility prices and other costs are used for every region. Check local rents and connection costs yourself.</p>''') +
+ tool("tax","Tax relief check","Shows the published relief band for your answers. It does not grant or calculate relief.", taxf,
+  f'''<p class="meta">Zone rules: {src("faq","gide")}, profit tax: {src("bux","pwc")}. Outside zones (Tax Code article 471): {src("gide","orq1108")}. Water-use tax gets no new relief from 1 January 2026. Foreign share, currency, sector and reinvestment answers apply only to the route outside zones.</p>''') +
+ tool("fin","Project returns","Enter your own figures. Nothing about revenue or costs is filled in for you.", fin,
+  '''<details class="method"><summary>How this is calculated</summary><ul><li>Year 0 cash flow is minus capital spending and working capital.</li><li>Yearly cash flow is revenue minus operating costs minus profit tax.</li><li>Capital spending less residual value is depreciated in equal parts over the project. Tax applies to profit after depreciation. Losses are not carried forward.</li><li>Working capital and residual value return in the last year.</li><li>Payback is the point after which the cumulative cash flow stays at zero or above.</li><li>Accelerated depreciation, loan finance, inflation adjustments, VAT and dividends are not modelled.</li></ul></details>''') + keys)
+page("calculators", "Investment calculators for Jizzakh: costs, tax relief and returns", "Operating cost, regional comparison, tax relief and project return calculators for investors in Jizzakh. Figures stay in your browser.", body)
+out = R/"en"/"calculators"/"index.html"
+out.write_text(out.read_text(encoding="utf-8").replace('</body>', f'<script src="../../assets/calc.js?v={ver("calc.js")}"></script></body>'), encoding="utf-8")
 
 # ---------- invest
 F = lambda n,l,t="text",req=False,full=False: f'<label class="{"full" if full else ""}">{l}{" (required)" if req else ""}' + (f'<textarea name="{n}" rows="4"{" required" if req else ""}></textarea>' if t=="area" else f'<input name="{n}" type="{t}"{" required" if req else ""}{" min=\"0\" step=\"any\"" if t=="number" else ""}>') + '<span class="err" aria-live="polite"></span></label>'
