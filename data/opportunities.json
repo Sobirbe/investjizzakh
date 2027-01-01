@@ -191,9 +191,16 @@
     "Nurliobod"
    ],
    "note": null,
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "In late 2025 the Chinese company JAH was reported to make 28 types of wire at a plant in the region. The report does not mention this expansion.",
+    "В конце 2025 года сообщалось, что китайская компания JAH выпускает на заводе в области 28 видов проводов. О данном расширении не говорится.",
+    "2025-yil oxirida Xitoyning JAH kompaniyasi viloyatdagi korxonada 28 turdagi sim işlab çiqarayotgani xabar qilingan. Uşbu kengaytiriş haqida aytilmagan.",
+    "2025年底有报道称，中国企业 JAH 在该州工厂生产28种线缆，但未提及本次扩产。"
+   ],
+   "report_src": [
+    "jah"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-S52",
@@ -223,9 +230,16 @@
     "Bunyodkor"
    ],
    "note": null,
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "BYD began local production of a new model, the Yuan Up, in Jizzakh in December 2026. The decree names no company, so we cannot tell whether this is the same project.",
+    "В декабре 2026 года BYD начала в Джизаке производство новой модели Yuan Up. В постановлении компания не названа, поэтому неизвестно, тот ли это проект.",
+    "2026-yil dekabrda BYD Jizzaxda yangi Yuan Up modelini işlab çiqarişni boşladi. Qarorda kompaniya nomi yöq, şuning uçun bu aynan şu loyihami, aniqlab bölmaydi.",
+    "2026年12月，比亚迪在吉扎克开始本地生产新车型 Yuan Up。决议未列企业名称，无法判断是否为同一项目。"
+   ],
+   "report_src": [
+    "byd"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-S56",
@@ -477,7 +491,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-M17",
@@ -509,7 +523,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-S12",
@@ -541,7 +555,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-S20",
@@ -573,7 +587,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-S37",
@@ -605,7 +619,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-S18",
@@ -635,8 +649,15 @@
     "Oqar"
    ],
    "note": null,
-   "report": null,
-   "report_src": [],
+   "report": [
+    "In February 2026 a cotton processing plant was under construction in Zarbdor: $10 million, 55,000 tonnes a year and about 200 jobs. The decree lists $40 million and 10,000 jobs, so it may be only a part of this project or a different one.",
+    "В феврале 2026 года в Зарбдоре строили хлопкоперерабатывающее предприятие: 10 млн долларов, 55 тыс. тонн в год, около 200 рабочих мест. В постановлении указаны 40 млн долларов и 10 000 рабочих мест, поэтому это может быть часть проекта или другой проект.",
+    "2026-yil fevralda Zarbdorda paxtani qayta işlaş korxonasi qurilayotgan edi: 10 mln dollar, yiliga 55 ming tonna, 200 ga yaqin iş örni. Qarorda 40 mln dollar va 10 000 iş örni körsatilgan, şuning uçun bu loyihaning bir qismi yoki boşqa loyiha bölişi mumkin.",
+    "2026年2月，扎尔布多尔一家棉花加工厂在建：投资1000万美元，年加工5.5万吨，约200个岗位。决议所列为4000万美元和1万个岗位，因此可能只是本项目的一部分，或为另一项目。"
+   ],
+   "report_src": [
+    "zarb"
+   ],
    "searched": true
   },
   {
@@ -669,7 +690,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-M27",
@@ -844,7 +865,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-S11",
@@ -876,7 +897,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-S6",
@@ -908,7 +929,7 @@
    "note": null,
    "report": null,
    "report_src": [],
-   "searched": false
+   "searched": true
   },
   {
    "id": "JZ-M25",
@@ -938,9 +959,16 @@
     "Egizbuloq"
    ],
    "note": null,
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "A tourist centre on the Aydarkul lakeshore opened in November 2025, before the decree was issued. We found no report on the complex that the decree lists for October 2026.",
+    "Туристический центр на берегу Айдаркуля открылся в ноябре 2025 года, до выхода постановления. О комплексе, который постановление относит к октябрю 2026 года, сообщений мы не нашли.",
+    "Aydarköl sohilidagi turizm markazi 2025-yil noyabrda, qaror çiqişidan oldin oçilgan. Qarorda 2026-yil oktyabrga belgilangan majmua haqida xabar topmadik.",
+    "艾达尔库尔湖畔一处旅游中心已于2025年11月开业，早于决议发布。决议列明2026年10月投产的综合体，未找到相关报道。"
+   ],
+   "report_src": [
+    "lake"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A1",
@@ -991,9 +1019,17 @@
    "capacity": null,
    "mahalla": null,
    "note": null,
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "At the end of December 2026 this was still a plan. In October 2026 several component makers were reported to be starting work at the technopark, without names or products.",
+    "В конце декабря 2026 года это оставалось планом. В октябре 2026 года сообщалось, что в технопарке начинают работу несколько производителей компонентов, без названий и продукции.",
+    "2026-yil dekabr oxirida bu hali reja edi. 2026-yil oktyabrda texnoparkda bir neça butlovçi qism işlab çiqaruvçilari iş boşlayotgani xabar qilingan, nomi va mahsuloti aytilmagan.",
+    "截至2026年12月底仍为计划。2026年10月有报道称数家零部件企业开始在科技园运营，但未说明名称和产品。"
+   ],
+   "report_src": [
+    "reg",
+    "bydloc"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A3",
@@ -1014,9 +1050,16 @@
    "capacity": null,
    "mahalla": null,
    "note": null,
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "At the end of December 2026 this was still a plan. No company is named.",
+    "В конце декабря 2026 года это оставалось планом. Компания не названа.",
+    "2026-yil dekabr oxirida bu hali reja edi. Kompaniya nomi aytilmagan.",
+    "截至2026年12月底仍为计划，未列明企业名称。"
+   ],
+   "report_src": [
+    "reg"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A4",
@@ -1037,9 +1080,17 @@
    "capacity": null,
    "mahalla": null,
    "note": null,
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "The project was discussed with the government in July 2026 and presented to the region's governor in November 2026. Neither report says that it has been signed or started.",
+    "Проект обсуждали с правительством в июле 2026 года и представили хокиму области в ноябре 2026 года. Ни в одном сообщении не говорится, что он подписан или начат.",
+    "Loyiha 2026-yil iyulda hukumat bilan muhokama qilingan, 2026-yil noyabrda viloyat hokimiga taqdim etilgan. Heç bir xabarda u imzolangani yoki boşlangani aytilmagan.",
+    "该项目于2026年7月与政府商讨，11月向州长介绍。两篇报道均未说明已签约或启动。"
+   ],
+   "report_src": [
+    "orange2",
+    "orange"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A5",
@@ -1065,14 +1116,21 @@
     "CCECC va Cevia Enviro, kuniga 1 000 tonna çiqindi.",
     "CCECC 与 Cevia Enviro，日处理垃圾1000吨。"
    ],
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "We found nothing newer than the September 2026 decision, and no report that construction has begun.",
+    "Мы не нашли ничего новее решения сентября 2026 года и сообщений о начале строительства.",
+    "2026-yil sentyabrdagi qarordan keyingi maʼlumot va quriliş boşlangani haqida xabar topmadik.",
+    "未找到2026年9月决定之后的消息，也未找到开工报道。"
+   ],
+   "report_src": [
+    "wte"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A6",
    "sector": "energy",
-   "district": "none",
+   "district": "rash",
    "cost": 6.2,
    "jobs": null,
    "date": null,
@@ -1093,9 +1151,16 @@
     "Koreya ekologiya korporatsiyasi bilan grant kelişuvi, 2024-yil oktyabr. Bajarilişi tasdiqlanmagan.",
     "2024年10月与韩国环境公团签署赠款协议。进展未证实。"
    ],
-   "report": null,
-   "report_src": [],
-   "searched": false
+   "report": [
+    "In January 2025 the site was named as the Sharaf Rashidov district landfill, with work due to run until December 2026. We found no report on progress or completion.",
+    "В январе 2025 года площадкой назван полигон Шараф-Рашидовского района, работы планировались до декабря 2026 года. Сообщений о ходе или завершении работ мы не нашли.",
+    "2025-yil yanvarda loyiha joyi sifatida Şarof Raşidov tumani poligoni körsatilgan, işlar 2026-yil dekabrgaça davom etişi kerak edi. Borişi yoki tugagani haqida xabar topmadik.",
+    "2025年1月确定项目地点为沙拉夫·拉希多夫区垃圾填埋场，计划实施至2026年12月。未找到进展或完工报道。"
+   ],
+   "report_src": [
+    "keco2"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A7",
