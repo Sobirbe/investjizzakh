@@ -69,3 +69,18 @@ Untested: background map tiles and real touch input.
 Done: operating cost, regional wage comparison, tax relief band check and project returns (NPV, IRR, payback, scenarios, break-even) in four languages; all client-side; `assets/calc.js` maths tested.
 Not done: water tariff (no verified source, left blank); region-specific utility prices; modelling of accelerated depreciation, loans and loss carry-forward; relief amounts in money.
 Untested: printing on a real printer, real touch input. Tax bands still need checking against primary law.
+
+## Phase 7: launch readiness (preview on invest-2.0, awaiting approval)
+Done:
+- axe: no violations on 13 page types, 4 languages, 390 and 1440 px.
+- Lighthouse (phone, local server, map tiles and photos blocked): accessibility, best practices and SEO 97 to 100; performance 90 to 99. Layout shift on load fixed.
+- Internal links and anchors: no broken ones. Enquiry form validation and email handoff checked in 4 languages.
+- Dead zone-land source replaced by the ministry's current presentation (same figures).
+- Investor guarantees checked against the Law on Investments on lex.uz. Zone bands agree with invest.gov.uz and PwC.
+- Monthly source link check (GitHub Actions) and update guide in README.
+
+Open:
+- Tax Code articles 471 and 473 not read in the law's own text.
+- president.uz refused the automated browser; that link was not re-checked.
+- Most other source links were checked only by the automated workflow, not re-read.
+- No native-speaker review of ru, uz, zh. No test on a real phone. Map markers can overlap on small screens.

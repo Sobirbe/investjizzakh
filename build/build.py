@@ -414,7 +414,7 @@ srows = [[f'<a href="{e(v[0])}" target="_blank" rel="noopener">{e(v[1])}</a>', e
 page("sources", "About and sources: Invest in Jizzakh", "All sources used on this site, when they were checked, and where they disagree.",
 head("About and sources", "Each figure is marked as actual, preliminary, target, planned or unconfirmed, and linked to where it comes from.") +
 f'''<section id="about"><h2>About this guide</h2><p>An independent guide to investing in Jizzakh region. It is not run, funded or approved by a government body.</p><p>Figures are taken from named sources. Where a figure is missing, the page says so. Where sources disagree, the disagreement is listed below.</p><p class="meta">Updated 1 January 2027: new navigation, Why Jizzakh page, water-use tax correction.</p></section>\n<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
-["Land by zone","The brochure with zone totals is undated. It says there are four zones but lists five."],
+["Land by zone","The ministry presentation with zone totals is undated."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
 ["Regional product 2025","The preliminary release of January 2026 gave 53.0 trillion soum and 8.2% growth. The database updated on 13 November 2026 gives 64.5 trillion and 8.0%. We use the newer figures."],
 ["Water-use tax","Some guides still list water-use relief. The text of law ORQ-1108 removes it for new cases from 1 January 2026, and that text is followed here."],

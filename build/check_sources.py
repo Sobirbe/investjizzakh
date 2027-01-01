@@ -13,4 +13,4 @@ for key, v in S.items():
 report = f"## Source links: {len(S) - len(bad)} of {len(S)} opened\n\n" + ("A failure can be a block on automated requests. Open each one in a browser before changing anything.\n\n| Key | Result | Link |\n|---|---|---|\n" + "\n".join(bad) if bad else "All links opened.")
 print(report)
 if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(report + "\n")
-sys.exit(1 if bad else 0)
+sys.exit(1 if {"404", "410"} & set(seen.values()) else 0)  # blocks and timeouts are listed, not failed
