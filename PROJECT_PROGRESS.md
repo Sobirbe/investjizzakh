@@ -112,3 +112,7 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - No decree project is clearly confirmed as operating. Possible matches needing confirmation: JZ-S52 (BYD Yuan Up), JZ-S18 (Zarbdor cotton plant), JZ-M22 (Zomin appliances).
 - JZ-A6 now placed in Sharaf Rashidov district (UzA, 24 January 2025).
 - Avtoelon and Zarbdor administration reports were read as search extracts only.
+
+## Planned Egizbulak supplier zone (branch egizbulak-zone, not merged)
+- 200 ha zone for nuclear plant suppliers added to the land, costs and sectors pages as planned.
+- Tax and customs decision was due by the end of 2026; no adopted text found on 1 January 2027. Check lex.uz again and update the land and costs pages.

@@ -145,6 +145,7 @@ def build(base, contact, missing):
             if l == "zh":
                 html = html.replace("</header>", '<p class="mt">本页面由机器翻译，尚未经母语人士审校。如有出入，请以<a href="' + "../" * (slug.count("/") + 2 if slug else 1) + "en/" + tail + '">英文版</a>为准。</p></header>', 1)
             html = re.sub(r'(<script [^>]*assets/site\.js[^>]*>)', lambda m: f'<script id="i18n" type="application/json">{strings}</script>' + m[1], html)
+            if l == "uz": html = html.replace("\u02bc", "\u2019")  # the site font has no U+02BC, which left a gap inside words
             d = R / l / tail
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(html, encoding="utf-8")
