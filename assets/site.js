@@ -2,7 +2,7 @@
 const T=JSON.parse(document.getElementById('i18n').textContent);
 let map=null,marks=[];
 const root=document.documentElement,$=s=>document.querySelectorAll(s),data=document.getElementById('pts');
-if(data&&window.L){
+if(data&&window.L&&document.getElementById('map')){
  const P=JSON.parse(data.textContent),c=getComputedStyle(root),el=document.getElementById('map');el.textContent='';
  map=L.map(el,{scrollWheelZoom:false});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);

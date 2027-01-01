@@ -51,11 +51,16 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 ### Next
 Confirm with institutions which projects seek partners; then phase 4.
 
-## Phase 4: economy and comparison (preview on invest-2.0, awaiting approval)
+## Phase 4: economy and comparison (merged and live)
 Done: /economy/ page with 2015-2025 regional product, real growth, wage (from 2017), fixed investment, exports (SIAT, data/regional.json); 2025 comparison with Syrdarya, Samarkand, Navoi and Uzbekistan; homepage regional product corrected from preliminary 53.0tn/8.2% to 64.5tn/8.0%.
 Not done: sector structure, employment and unemployment, foreign direct investment by country and sector, imports and trade partners, industrial output series, graduates.
 Per-person values are calculated from start-of-year population.
 
-## Interactivity and fewer source notes (preview on invest-2.0, awaiting approval)
+## Interactivity and fewer source notes (merged and live)
 Sortable tables (sort menu on phones), selectable bar charts on /economy/, district map with details panel and available/total switch.
 Source links hidden behind a footer "Show sources" button, except on costs, investor guide, project briefs and the sources page.
+
+## Phase 5: investment map (preview on invest-2.0, awaiting approval)
+Done: map page in four languages with district boundaries, zone, investor and project layers, district/sector/status filters, search, list synchronised with the map, precision label on every entry. Home page now leads with figures and projects; the land map stays on the Land page.
+Not done: plot boundaries, own road/rail/airport/logistics layers (only visible on the background map), electricity/water/gas networks, workforce and environment layers. No verified coordinates or boundaries available for these.
+Untested: background map tiles and real touch input.

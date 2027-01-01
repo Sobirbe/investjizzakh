@@ -9,11 +9,11 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
  ("Sectors", ("sectors",), [("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
- ("Map and land", ("land",), [("land/","Zones and available land"),("investors/#investor-map","Investor map")]),
+ ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs",), [("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
  ("About", ("sources",), [("sources/#about","About this guide"),("sources/","Sources and method")])]
@@ -141,13 +141,12 @@ WHY = lambda p: (
 page("", "Invest in Jizzakh: sectors, sites and operating costs (independent guide)",
  "Independent guide to investing in Jizzakh region, Uzbekistan: regional figures, sectors, industrial sites, operating costs and contacts, with sources.",
 f'''<section class="top hero"><div class="intro"><h1>Invest in Jizzakh</h1>
-  <p class="lead">Compare sectors, industrial sites and operating costs in Jizzakh region, Uzbekistan, with a source for every figure.</p>
-  <ul class="routes"><li><a href="opportunities/">Explore opportunities</a></li><li><a href="land/">Find an industrial site</a></li><li><a href="costs/">Compare operating costs</a></li></ul>
+  <p class="lead">Compare sectors, industrial sites and operating costs in Jizzakh region, Uzbekistan.</p>
+  <ul class="routes"><li><a href="opportunities/">Explore opportunities</a></li><li><a href="map/">Open the investment map</a></li><li><a href="costs/">Compare operating costs</a></li></ul>
   <p><a href="invest/#contacts">Contact investment representatives</a></p></div>
- <div class="plan">{choropleth("land/")}<p><a href="land/">Open zones and available land</a></p></div></section>
-<section class="white" id="numbers"><h2>Jizzakh in numbers</h2>{numbers()}<p><a href="why/#numbers">Definitions and notes</a></p></section>
+ <div class="plan" id="numbers"><h2>Jizzakh in numbers</h2>{numbers()}<p><a href="economy/">Economy since 2015</a></p></div></section>
+<section class="white"><h2>Projects listed for the region</h2><p class="meta">Announced projects, not offers open to investors. Six of them, chosen by us.</p>{otable(FEATURED, "opportunities/")}<p><a href="opportunities/">All projects and filters</a> · <a href="map/">Investment map</a></p></section>
 <section><h2>Why Jizzakh</h2>{WHY("")}<p><a href="why/#limits">Limits to check before you decide</a></p></section>
-<section><h2>Projects listed for the region</h2><p class="meta">Announced projects, not offers open to investors. Six of them, chosen by us.</p>{otable(FEATURED, "opportunities/")}<p><a href="opportunities/">All projects and filters</a></p></section>
 <section class="figures two" aria-label="Investment targets">
  <div class="goal"><b>$6.3bn</b><p>Foreign investment the region aims to attract in 2027</p><p class="meta">{tag("Target")} {src("reg")}</p></div>
  <div class="goal"><b>80</b><p>Projects planned for 2027, worth about $455m, with 18,800 jobs. A separate list from the $6.3bn target.</p><p class="meta">{tag("Planned")} {src("reg")}</p></div></section>
@@ -271,6 +270,46 @@ f'''<section class="white"><div class="charts">{bars("Real growth, %", [g-100 fo
 <section><h2>Year by year</h2>{yearly()}<p class="meta">Money values are in current prices, so they include inflation. Figures from 2017 were revised after the census, so do not compare them directly with 2015 and 2016. {src("sgrp","sgrowth","swage","sinv","sexp")}</p></section>
 <section class="white" id="compare"><h2>Compared with neighbours</h2><p>In 2025 Jizzakh grew slightly faster than the country and invested more per person. Its output per person, average wage and exports per person were below the national figures.</p>{compare()}
 <p class="meta">Per-person values are our calculation, using population at the start of 2025. Navoi is a mining region, so its values are unusually high. A lower wage can mean lower labour costs and also lower productivity. The population series differs from the census-based figure on the home page. {src("sgrp","sgrowth","swage","sinv","sexp","spop")}</p></section>''')
+
+# ---------- investment map
+DIST = {"1708401":"Jizzakh city","1708201":"Arnasoy","1708204":"Bakhmal","1708209":"Gallaorol","1708212":"Sharaf Rashidov","1708215":"Dustlik","1708218":"Zomin","1708220":"Zarbdor","1708223":"Mirzachul","1708225":"Zafarabad","1708228":"Pakhtakor","1708235":"Forish","1708237":"Yangiabad"}
+OKEY = {"city":"1708401","rash":"1708212","zomin":"1708218","forish":"1708235","gallaorol":"1708209","zarbdor":"1708220","dustlik":"1708215","arnasoy":"1708201","mirza":"1708223","pakhta":"1708228"}
+PDIST = {0:"1708401",1:"1708225",2:"1708235",3:"1708209",4:"1708212"}
+ISEC = {"Automotive":"auto","Building materials and glass":"mat","Energy and utilities":"energy"}
+SNAME = {k:v[0] for k,v in OPP["sectors"].items()}
+def mapitem(layer, title, href, dist, sector, status, precision, latlng=None):
+    at = f' data-at="{latlng[0]},{latlng[1]}"' if latlng else ""
+    link = f'<a href="{href}">{title}</a>' if href else title
+    kind = {"zone":"Industrial or free zone","inv":"Investor","opp":"Listed project"}[layer]
+    return (f'<li data-layer="{layer}" data-district="{dist or ""}" data-sector="{sector}" data-status="{status}"{at}><div class="t">{link}</div>'
+            f'<div>{kind}</div><div>{DIST.get(dist, "Not stated")}</div><div class="meta">{precision}</div></li>')
+def mapitems():
+    out = ""
+    for z in Z:
+        d = {"A":"1708209","B":"1708218","D":"1708212","E":"1708218"}.get(z["id"])
+        out += mapitem("zone", e(z["name"]), f'../land/#zone-{z["id"]}', d, "", "", "District-level approximation" if d else "Location unavailable")
+    for x in I:
+        p = x["point"]
+        prec = "Location unavailable" if p is None else "Approximate facility location" if p == 4 else "Municipality-level approximation" if p == 0 else "District-level approximation"
+        out += mapitem("inv", e(x["name"]), "../investors/", PDIST.get(p) if p is not None else None, ISEC.get(x["sector"], ""), x["status"], prec, None if p is None else P[p][:2])
+    for o in OPP["items"]:
+        d = OKEY.get(o["district"])
+        out += mapitem("opp", e(o["title"][0]), f'../opportunities/{o["id"].lower()}/', d, o["sector"], o["class"], "District-level approximation" if d else "Location unavailable")
+    return out
+def options(pairs, first): return f'<option value="">{first}</option>' + "".join(f'<option value="{k}">{v}</option>' for k,v in pairs)
+STATUSES = sorted({x["status"] for x in I} | {o["class"] for o in OPP["items"]})
+page("map", "Investment map of Jizzakh region: zones, investors and projects", "Interactive map of Jizzakh region with industrial zones, existing investors and listed projects by district.",
+head("Investment map", "Zones, investors and listed projects by district. Tap a district to see what is there.") +
+f'''<section class="white imap"><form id="mapf" hidden><label>Search<input type="search" name="q"></label>
+<label>District<select name="district">{options(DIST.items(), "All districts")}</select></label>
+<label>Sector<select name="sector">{options(SNAME.items(), "All sectors")}</select></label>
+<label>Status<select name="status">{options([(x,x) for x in STATUSES], "Any status")}</select></label>
+<fieldset><legend>Layers</legend><label><input type="checkbox" name="bounds" checked><span>District boundaries</span></label><label><input type="checkbox" name="zone" checked><i class="mk zone"></i><span>Industrial zones</span></label><label><input type="checkbox" name="inv" checked><i class="mk inv"></i><span>Investors</span></label><label><input type="checkbox" name="opp" checked><i class="mk opp"></i><span>Listed projects</span></label></fieldset></form>
+<div class="mapcols"><div><div id="imap" role="region" aria-label="Investment map"><p>The map needs JavaScript. Everything on it is in the list.</p></div>
+<p class="meta">Markers show a district or town, not a plot. District lines are not official: © OpenStreetMap contributors (ODbL), HDX, pdlpad. Roads, railways and airports appear on the background map. Power, water and gas networks are not mapped here.</p></div>
+<div><p class="meta" id="mapn" role="status"></p><span id="showon" hidden>Show on map</span><ul class="mlist">{mapitems()}</ul></div></div></section>''', maps=True)
+out = R/"en"/"map"/"index.html"
+out.write_text(out.read_text(encoding="utf-8").replace('<script id="pts"', f'<script id="geo" type="application/json">{(R/"data"/"districts.geo.json").read_text()}</script><script id="pts"').replace('</body>', f'<script src="../../assets/map.js?v={ver("map.js")}"></script></body>'), encoding="utf-8")
 
 # ---------- sectors
 def sector(i, name, why, buyers, check, nxt):
