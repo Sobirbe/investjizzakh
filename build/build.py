@@ -9,10 +9,10 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("market","Building materials market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("market","Building materials market"),("car-parts","Car parts market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
- ("Sectors", ("sectors","market"), [("market/","Building materials market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
+ ("Sectors", ("sectors","market","car-parts"), [("market/","Building materials market"),("car-parts/","Car parts market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
@@ -97,7 +97,7 @@ def page(slug, title, desc, body, maps=False):
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
-<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market") or slug.startswith("opportunities/") else ""}>
+<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market","car-parts") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
 <button type="button" class="menubtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
@@ -336,7 +336,7 @@ PH = [("Jizzax_viloyati_zomin_tumani.jpg","Visola Tangirova","Zaamin nature rese
 gal = "".join(f'<figure><a href="https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(f)}" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/{urllib.parse.quote(f)}?width=800" alt="{c}" loading="lazy" width="800" height="600"></a><figcaption>{c}. Photo: {a}, Wikimedia Commons (licence on the file page)</figcaption></figure>' for f,a,c in PH)
 page("sectors", "Priority sectors for investment in Jizzakh", "Auto and EV parts, agro-processing, electrical equipment and renewables in Jizzakh: why here, existing producers, what to check.",
 head("Sectors", "Three sectors we suggest looking at first, one emerging field, and two more in brief. This is our analytical view, not an official list.") +
-sector("auto","Auto and EV parts", f"Two vehicle assemblers operate in the region. Filters, seats and shock absorbers have been listed as planned local production. {src('reg')}", f"BYD (over 41,000 cars in 2026 to 20 December, {src('byd')}) and ADM Jizzakh (new hybrid and EV line, {src('adm')}).", "Actual purchase volumes, the assemblers' quality and approval requirements, and availability of trained staff. Jizzakh Polytechnic's engineering faculty trains about 300 specialists a year. " + src("infra"), 'Ask the assemblers which parts they will buy locally, then <a href="../invest/#enquiry">ask about floor space or a plot</a>.') +
+sector("auto","Auto and EV parts", f"Two vehicle assemblers operate in the region. Filters, seats and shock absorbers have been listed as planned local production. {src('reg')}", f"BYD (over 41,000 cars in 2026 to 20 December, {src('byd')}) and ADM Jizzakh (new hybrid and EV line, {src('adm')}).", "Actual purchase volumes, the assemblers' quality and approval requirements, and availability of trained staff. Jizzakh Polytechnic's engineering faculty trains about 300 specialists a year. " + src("infra"), 'See the <a href="../car-parts/">car parts market</a>. Ask the assemblers which parts they will buy locally, then <a href="../invest/#enquiry">ask about floor space or a plot</a>.') +
 sector("agro","Agro-processing", f"7,000 ha of new orchards and vineyards are planned for 2027, along with poultry and sheep projects. {src('reg')}", f"A $140 million agro-industrial complex has been discussed with Shaanxi Orange Industrial; it is a proposal. {src('orange')}", "Water supply, raw material volumes by season, cold storage, and the limits on foreigners leasing farmland. " + src("faq"), 'Name your crop and annual volume in <a href="../invest/#enquiry">an enquiry</a>.') +
 sector("energy","Electrical equipment and renewables", f"Large power projects create a local energy base and possible demand for equipment and services. {src('reg')}", f"Huadian 500 MW solar ({src('hua')}), Masdar 220 MW solar ({src('infra')}), Cengiz 550 MW gas plant ({src('cenlive')}).", "Grid connection, power purchase terms, gas infrastructure and whether operators buy equipment locally.", 'State your power demand in MW in <a href="../invest/#enquiry">an enquiry</a>.') +
 sector("waste","Waste-to-energy and circular economy", f"An emerging field: one municipal waste-to-energy project and one landfill gas grant are planned. Neither is verified as a free economic zone participant, so treat both as regional projects without assuming zone tax relief.", f"CCECC and Cevia Enviro: $130 million, 1,000 tonnes a day and a stated 110 million kWh of electricity, with power purchase and waste supply guaranteed for 30 years ({src('wte')}). K-eco: $6.2 million grant to reclaim a landfill, capture its gas and generate power ({src('keco')}).", f"Feedstock volume and quality, environmental approvals, and the status of both projects. Official plans also seek investors for sorted waste collection and processing in Sharaf Rashidov district. {src('pq35')}", 'Possible openings, in our view: sorting and recycling, industrial waste management and environmental equipment. No project terms are published for these; say which interests you in <a href="../invest/#enquiry">an enquiry</a>.') +
@@ -380,6 +380,58 @@ f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan i
 <li>A public list of the 70 products wanted for the nuclear plant, with quantities and standards.</li>
 <li>How a supplier qualifies, and whom to contact.</li>
 <li>Selling prices by product, except for cement.</li></ul>
+<p><a href="../invest/#enquiry">Write an enquiry</a></p></section>''')
+
+page("car-parts", "Car parts market: demand, imports and supply in Uzbekistan", "Which car parts Uzbekistan imports, which are already made in Jizzakh, and what to ask BYD and ADM before planning a plant.",
+head("Car parts market", "Imports are largest in gearboxes, body parts, brakes and steering. Plastic trim, seats and body panels already have makers in Jizzakh.") +
+f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan imported $1.54 billion of car parts in 2025, up from $1.26 billion in 2024. China supplied 37% and South Korea 30%. {src('c8708')}</p>
+{table(["Product","Imports in 2025, USD million"],[
+["Gearboxes and parts","439.9"],
+["Other parts and accessories","242.8"],
+["Body parts, except bumpers, glass and seat belts","191.9"],
+["Brakes and parts","139.8"],
+["Steering systems","118.1"],
+["Wheels and parts","107.5"],
+["Drive axles","106.9"],
+["Suspension","70.3"]], plot="cols")}
+<p class="meta">Customs group 8708, the eight largest product groups. Engines, tyres, batteries, glass and seats are counted in other groups. The product groups add up to slightly more than the published total.</p></section>
+<section id="local"><h2>Already made in the Jizzakh zone</h2><p>These six companies belong to or work with the ADM group. Their plants were designed mainly around ADM's own models. {src('admgrp')}</p>
+{table(["Company","Product","Stated capacity"],[
+["ADM Stamping","Body panels","120,000 sets a year"],
+["ADM Component","Body frame parts, door frames, cross members","50,000 vehicle kits a year in the first stage; 150,000 planned"],
+["ADMC Dasan","Bumpers, door trims, consoles","Parts for over 40,000 vehicles a year"],
+["Youngsan","Front and rear seats","Not stated"],
+["DMC Jizzakh","Rubber seals for doors, windows and boots","Not stated"],
+["KCC Paints","Car paints, mixing and colour matching","Not stated"]])}</section>
+<section class="white" id="products"><h2>Where a new plant could fit</h2><p class="meta">The last column is our reading of the figures, not advice from the sources.</p>
+{table(["Product","Demand","Supply already here","Our reading","Source"],[
+["Gearboxes, steering and drive axles","$665 million imported in 2025","ADM imports its gearboxes. We found no maker in Jizzakh","The largest gap and the hardest to enter. Realistic for a company that already supplies a carmaker.",src('c8708','autos')],
+["Brakes, shock absorbers and suspension","$210 million of brakes and suspension imported in 2025","ADM imports shock absorbers and suspension parts. Shock absorbers are on the list of planned local production","Worth studying first. These parts wear out, so repair shops could buy them as well as carmakers.",src('c8708','autos','reg')],
+["Lithium-ion batteries","$423 million imported in 2025, for all uses","We found no maker in Jizzakh","Do not read this as car demand. The figure also covers other uses, such as power storage.",src('c8507')],
+["Body panels","$192 million of body parts imported in 2025","ADM Stamping can press 120,000 sets a year. ADM made 41,764 cars in ten months of 2026","Avoid, unless another carmaker orders from you.",src('c8708','admgrp','car10')],
+["Plastic trim, seats and rubber seals","Needed by both carmakers; no volumes published","Three makers already supply these parts in the Jizzakh zone","Crowded if you sell only to ADM. Ask BYD which of these it still imports.",src('admgrp')]])}</section>
+<section id="buyers"><h2>Who could buy</h2>
+{table(["Carmaker","Cars made, January to October 2026","Share of output"],[
+["UzAuto Motors","325,782","79.3%"],
+["ADM Jizzakh","41,764","10.2%"],
+["BYD Uzbekistan Factory","31,541","7.7%"],
+["Asaka Motors","11,774","2.9%"]])}<p class="meta">{src("car10")}</p><ul>
+<li><strong>BYD, Jizzakh.</strong> Works with 12 local companies that make nearly 200 types of parts. Another 100 types are being localised for the Yuan Up. Local content is to reach at least 40%, and output 60,000 cars in 2027. {src('byduza')}</li>
+<li><strong>ADM, Jizzakh.</strong> Makes Kia, Chery and Haval cars. It reported local content above 40% after its press shop opened in September 2026. Engines, gearboxes, shock absorbers and suspension parts were still imported in March 2026. {src('anh','autos')}</li>
+<li><strong>UzAuto Motors, outside Jizzakh.</strong> By far the largest carmaker. A plant that supplies only the two Jizzakh factories would serve about 18% of national output. {src('car10')}</li></ul></section>
+<section class="white" id="rules"><h2>Rules that affect parts makers</h2><ul>
+<li>Makers of electric and hybrid cars pay no customs duty on listed imported parts until 1 January 2030. Your price will be compared with duty-free imports. {src('evlaw')}</li>
+<li>The same carmakers must source glass, seats, plastic parts, door trim, dashboards and bumpers with local companies within 36 months of starting a project. If they miss the production requirements, they have to repay the relief. {src('evlaw')}</li>
+<li>Parliament approved a change in December 2026 that replaces full customs exemptions granted by presidential decree with a 1% duty. We have not confirmed the start date or whether it covers car parts. {src('gaz27')}</li></ul></section>
+<section id="risks"><h2>Risks to check</h2><ul>
+<li>Jizzakh factories run below capacity. ADM can build 100,000 cars a year but made 41,764 in ten months of 2026. Plans are not orders. {src('admj','car10')}</li>
+<li>Reports about BYD's suppliers differ: about 20 companies in October 2026, 12 in December. Ask for the current list. {src('bydloc','byduza')}</li>
+<li>Carmakers approve each supplier and each part. Ask about tests, quality certificates and how long approval takes before you order equipment.</li></ul></section>
+<section class="white" id="gaps"><h2>What we could not find</h2><ul>
+<li>The list of parts that BYD and ADM want to buy locally, with volumes.</li>
+<li>Purchasing contacts and minimum order sizes at either factory.</li>
+<li>The customs duty on each part, confirmed in the official tariff. Check it by customs code.</li>
+<li>Reliable import figures for car seats. The two values in our source contradict each other.</li></ul>
 <p><a href="../invest/#enquiry">Write an enquiry</a></p></section>''')
 
 # ---------- costs

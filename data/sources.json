@@ -382,5 +382,59 @@
   "Uzbek building materials association (in Russian)",
   "2025",
   "search extract only"
+ ],
+ "c8708": [
+  "https://corplox.net/trade/uz/hs/87/8708",
+  "Corplox (UN Comtrade)",
+  "2025",
+  "1 January 2027"
+ ],
+ "c8507": [
+  "https://corplox.net/trade/uz/hs/85/8507",
+  "Corplox (UN Comtrade)",
+  "2025",
+  "1 January 2027"
+ ],
+ "admgrp": [
+  "https://adm.uz/en/about-us/about/",
+  "ADM group website",
+  "undated",
+  "1 January 2027"
+ ],
+ "byduza": [
+  "https://uza.uz/en/posts/byd-factory-creates-2100-jobs_962175",
+  "UzA",
+  "21 Dec 2026",
+  "1 January 2027"
+ ],
+ "evlaw": [
+  "https://lex.uz/ru/docs/6316585",
+  "lex.uz, PP-443 (in Russian)",
+  "19 Dec 2022, as amended",
+  "1 January 2027"
+ ],
+ "gaz27": [
+  "https://www.gazeta.uz/ru/2026/12/22/taxes-2027/",
+  "Gazeta.uz (in Russian)",
+  "22 Dec 2026",
+  "1 January 2027"
+ ],
+ "car10": [
+  "https://www.uzdaily.uz/en/uzbekistans-passenger-car-production-rises-97-in-2026/",
+  "UzDaily",
+  "Dec 2026",
+  "search extract only"
+ ],
+ "autos": [
+  "https://www.autostrada.uz/adm-jizzakh/",
+  "Avtostrada (in Russian)",
+  "Mar 2026",
+  "search extract only"
+ ],
+ "anh": [
+  "https://anhor.uz/ru/ekonomika/lokalizacija-proizvodstva-uzbekistan-kia-hyundai",
+  "Anhor.uz (in Russian)",
+  "Sep 2026",
+  "search extract only"
  ]
 }

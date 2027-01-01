@@ -121,4 +121,11 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - /market/ in four languages: 2024 imports by product, demand against supply for six product groups, buyers, risks and gaps.
 - Trade figures: German Economic Team briefing (July 2026), read twice. Two import groups left out because their names are cut off in the source.
 - Glass figures and the Kazakh import ban were read as search extracts only. Check whether the ban was extended after November 2026.
-- Next market study: car parts.
+
+## Car parts market page (built, awaiting approval)
+- /car-parts/ in four languages: 2025 imports by product group, six makers in the Jizzakh zone, demand against supply, buyers, rules, risks, gaps. Based on a research brief supplied by the owner; figures re-checked against sources.
+- Opened and confirmed: HS 8708 and 8507 imports (Corplox, a UN Comtrade copy), ADM group makers, BYD supplier figures (UzA), PP-443, Gazeta.uz on the 1% duty.
+- Search extracts only: output by carmaker January to October 2026 (UzDaily), ADM local content and imported parts (Anhor.uz, Avtostrada).
+- Left out because not confirmed: 5% parts duty, tyre, glass, wiring and seat imports, Jizzakh battery plant capacity, glass oversupply.
+- Check next: start date and scope of the 1% duty (Customs Code art. 297); final tax law ZRU-1216 of 29 December 2026 against the costs page.
+- Uzbek spelling of "soliştir-" corrected across the site.
