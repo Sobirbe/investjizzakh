@@ -122,7 +122,7 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Trade figures: German Economic Team briefing (July 2026), read twice. Two import groups left out because their names are cut off in the source.
 - Glass figures and the Kazakh import ban were read as search extracts only. Check whether the ban was extended after November 2026.
 
-## Car parts market page (built, awaiting approval)
+## Car parts market page (merged and live)
 - /car-parts/ in four languages: 2025 imports by product group, six makers in the Jizzakh zone, demand against supply, buyers, rules, risks, gaps. Based on a research brief supplied by the owner; figures re-checked against sources.
 - Opened and confirmed: HS 8708 and 8507 imports (Corplox, a UN Comtrade copy), ADM group makers, BYD supplier figures (UzA), PP-443, Gazeta.uz on the 1% duty.
 - Search extracts only: output by carmaker January to October 2026 (UzDaily), ADM local content and imported parts (Anhor.uz, Avtostrada).
