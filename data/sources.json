@@ -334,5 +334,23 @@
   "UzDaily",
   "26 Oct 2026",
   "1 January 2027"
+ ],
+ "egi": [
+  "https://podrobno.uz/cat/politic/v-uzbekistane-sozdadut-spetszonu-dlya-proizvodstva-materialov-dlya-stroitelstva-aes",
+  "Podrobno.uz (in Russian)",
+  "20 Nov 2026",
+  "1 January 2027"
+ ],
+ "egi2": [
+  "https://newshub.uz/articles/dlia-stroitelstva-aes-v-uzbekistane-sozdadut-promzonu-ploshhadiu-200-gektarov",
+  "Newshub.uz (in Russian)",
+  "6 Sep 2026",
+  "1 January 2027"
+ ],
+ "egi3": [
+  "https://dunyo.info/uz/news/prezident-uzbekistana-rassmotrel-hod-stroitelstva-aes-i-proekt-goroda",
+  "Dunyo news agency (in Uzbek)",
+  "Sep 2026",
+  "search extract only"
  ]
 }
