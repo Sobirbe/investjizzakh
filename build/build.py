@@ -224,7 +224,8 @@ STAGES = "".join(f'<div><b>{n}</b><h3>{h}</h3><p>{t}</p></div>' for h,n,t in [
  ("Announced projects", sum(1 for o in OPP["items"] if o["class"] == "Announced"), "Named in a decree or an announcement. Progress is not verified.")])
 page("opportunities", "Investment projects in Jizzakh: announced and under implementation", "Projects listed for Jizzakh region by decree PQ-35 and recent announcements, with sector, district, cost and source. Not offers to invest.",
 head("Opportunities", "Projects named for Jizzakh in a presidential decree or a recent announcement. None is confirmed as open to new investors: ask before you plan around one.") +
-f'''<section id="stages"><h2>Where the projects stand</h2><div class="stages">{STAGES}</div><p class="warn">{LATE} of the {DECREE} decree projects were due to be commissioned by the end of 2026. We have not verified whether any of them is operating.</p></section>
+f'''<section id="stages"><h2>Where the projects stand</h2><div class="stages">{STAGES}</div><p class="warn">{LATE} of the {DECREE} decree projects were due to be commissioned by the end of 2026. We found no report that clearly confirms any of them is operating.</p></section>
+<section id="reports"><h2>What public reports say</h2><p>We searched news and official sites for {sum(1 for o in OPP["items"] if o["searched"])} of the 31 projects on 1 January 2027. Reports exist for these. The others have no finding yet.</p>{table(["Project","What was reported","Source"],[[f'<a href="{o["id"].lower()}/">{e(o["title"][0])}</a>', e(o["report"][0]), src(*o["report_src"])] for o in OPP["items"] if o["report"]])}</section>
 <section class="white"><h2>All listed projects</h2><p>Decree PQ-35 of 30 January 2026 lists 99 projects for 2026 and 2027, worth about $2.56 billion, with 25,142 planned jobs. We show a selection of the larger or more specific ones, plus newer announcements. {src("pq35")}</p>
 <form id="filters" class="filters" hidden><label>Search<input type="search" name="q"></label>
 {select("sector","Sector",used("sector","sectors"))}{select("district","District",used("district","districts"))}
@@ -245,6 +246,8 @@ for o in OPP["items"]:
     rows.append(["Planned jobs", f'{o["jobs"]:,}' if o["jobs"] is not None else "Not stated"])
     if o["date"]: rows.append([o["date_label"], o["date"]])
     rows.append(["Source", src(o["src"])]); rows.append(["Last checked", "1 January 2027"])
+    rep = (f'<p>{e(o["report"][0])}</p><p class="meta">{src(*o["report_src"])}</p>' if o["report"] else
+           "<p>We searched news and official sites on 1 January 2027 and found no report on this project.</p>" if o["searched"] else "<p>We have not yet searched for reports on this project.</p>")
     note = f'<p>{e(o["note"][0])}</p>' if o["note"] else ""
     warn = ""
     if o["src"] == "pq35":
@@ -252,7 +255,8 @@ for o in OPP["items"]:
     page("opportunities/" + o["id"].lower(), o["title"][0], "Project brief with classification, district, cost and source. Not an offer to invest.",
     head(e(o["title"][0]), "A project brief from public sources. It is not an offer to invest.") +
     f'''<section class="white"><p><a href="../">All projects</a> <button type="button" class="printbtn" hidden>Print or save as PDF</button></p>{note}{warn}{table(["Item","Detail"], rows)}</section>
-<section><h2>Not stated in the source</h2><ul>{"".join(f"<li>{x}</li>" for x in MISSING)}</ul><p><a class="btn" href="../../invest/?project={o["id"]}#enquiry">Ask about this project</a></p></section>''')
+<section><h2>What public reports say</h2>{rep}</section>
+<section class="white"><h2>Not stated in the decree or announcement</h2><ul>{"".join(f"<li>{x}</li>" for x in MISSING)}</ul><p><a class="btn" href="../../invest/?project={o["id"]}#enquiry">Ask about this project</a></p></section>''')
 
 # ---------- economy
 REG = load("regional.json")

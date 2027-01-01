@@ -151,7 +151,17 @@
     "Нурлиобод",
     "Nurliobod"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "Plastic car components are already made in Jizzakh, according to a December 2026 report. It does not mention this expansion.",
+    "По сообщению от декабря 2026 года, пластиковые автокомпоненты в Джизаке уже производят. О данном расширении не говорится.",
+    "2026-yil dekabrdagi xabarga köra, Jizzaxda plastik avtomobil qismlari allaqaçon işlab çiqarilmoqda. Uşbu kengaytiriş haqida aytilmagan.",
+    "据2026年12月报道，吉扎克已在生产汽车塑料零件，但未提及本次扩产。"
+   ],
+   "report_src": [
+    "reg"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-S53",
@@ -180,7 +190,10 @@
     "Нурлиобод",
     "Nurliobod"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S52",
@@ -209,7 +222,10 @@
     "Бунёдкор",
     "Bunyodkor"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S56",
@@ -238,7 +254,17 @@
     "Бунёдкор",
     "Bunyodkor"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "At the end of September 2026 ADM was still developing the vehicle concept and preparing a production site. A first passenger car prototype is expected in early 2027.",
+    "В конце сентября 2026 года ADM ещё разрабатывала концепцию автомобиля и готовила производственную площадку. Первый прототип легкового автомобиля ожидается в начале 2027 года.",
+    "2026-yil sentyabr oxirida ADM hali avtomobil konsepsiyasini işlab çiqayotgan va işlab çiqariş maydonini tayyorlayotgan edi. Birinçi yengil avtomobil namunasi 2027-yil boşida kutilmoqda.",
+    "截至2026年9月底，ADM 仍在开发车型概念并准备生产场地。首款乘用车样车预计于2027年初亮相。"
+   ],
+   "report_src": [
+    "dost"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-M22",
@@ -267,7 +293,17 @@
     "Галлакор",
     "Ğallakor"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "An appliance plant with capacity for 4 million units a year started work in Zomin in 2026. The decree lists 1 million units and a second stage, so it may not be the same project.",
+    "В 2026 году в Заамине начал работу завод бытовой техники мощностью 4 млн единиц в год. В постановлении указаны 1 млн единиц и второй этап, поэтому это может быть другой проект.",
+    "2026-yilda Zominda yiliga 4 mln dona maişiy texnika işlab çiqariş quvvatiga ega korxona iş boşladi. Qarorda 1 mln dona va ikkinçi bosqiç körsatilgan, şuning uçun bu boşqa loyiha bölişi mumkin.",
+    "2026年佐明一家年产能400万台的家电厂投产。决议所列为100万件及二期，因此可能并非同一项目。"
+   ],
+   "report_src": [
+    "gz29"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-S45",
@@ -296,7 +332,17 @@
     "Токчилик",
     "Tokçilik"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "Mono Electrics LED presented this project to a government commission in April 2026, with the same cost, capacity and jobs. The report does not say whether building had started.",
+    "В апреле 2026 года Mono Electrics LED представила проект правительственной комиссии с той же стоимостью, мощностью и числом рабочих мест. Началось ли строительство, не сообщается.",
+    "2026-yil aprelda Mono Electrics LED loyihani hukumat komissiyasiga taqdim etgan: qiymati, quvvati va iş örinlari bir xil. Quriliş boşlangani aytilmagan.",
+    "2026年4月，Mono Electrics LED 向政府委员会介绍了该项目，金额、产能和岗位数相同。报道未说明是否已开工。"
+   ],
+   "report_src": [
+    "kap"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-M20",
@@ -325,7 +371,10 @@
     "Галлакор",
     "Ğallakor"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": true
   },
   {
    "id": "JZ-S3",
@@ -354,7 +403,10 @@
     "Бахтли",
     "Baxtli"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": true
   },
   {
    "id": "JZ-M9",
@@ -383,7 +435,17 @@
     "Хонимкурган",
     "Xonimqörğon"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "In February 2026 the investment minister said Egypt's Nile Sugar would start a $450 million project of the same capacity in March. The decree gives $150 million. We found no later report.",
+    "В феврале 2026 года министр инвестиций сообщил, что египетская Nile Sugar в марте начнёт проект той же мощности на 450 млн долларов. В постановлении указано 150 млн. Более поздних сообщений мы не нашли.",
+    "2026-yil fevralda investitsiyalar vaziri Misrning Nile Sugar kompaniyasi martda şu quvvatdagi 450 mln dollarlik loyihani boşlaşini aytgan. Qarorda 150 mln dollar körsatilgan. Keyingi xabarlarni topmadik.",
+    "2026年2月，投资部长称埃及 Nile Sugar 将于3月启动同等产能、投资4.5亿美元的项目。决议所列为1.5亿美元。未找到后续报道。"
+   ],
+   "report_src": [
+    "nile"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-M15",
@@ -412,7 +474,10 @@
     "Галлакор",
     "Ğallakor"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-M17",
@@ -441,7 +506,10 @@
     "Галлакор",
     "Ğallakor"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S12",
@@ -470,7 +538,10 @@
     "Саноатчилар",
     "Sanoatçilar"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S20",
@@ -499,7 +570,10 @@
     "Ёшлик",
     "Yoşlik"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S37",
@@ -528,7 +602,10 @@
     "Самарканд",
     "Samarqand"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S18",
@@ -557,7 +634,10 @@
     "Окар",
     "Oqar"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": true
   },
   {
    "id": "JZ-S29",
@@ -586,7 +666,10 @@
     "Галаба",
     "Ğalaba"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-M27",
@@ -615,7 +698,17 @@
     "Эгизбулак",
     "Egizbuloq"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "A basalt products plant in the same mahalla was put up for auction over debts in 2026, with a starting price of 230.5 billion soum. No source says it is part of this project.",
+    "В 2026 году в той же махалле за долги выставили на аукцион завод базальтовых изделий, начальная цена 230,5 млрд сумов. Ни один источник не связывает его с этим проектом.",
+    "2026-yilda şu mahalladagi bazalt mahsulotlari zavodi qarz evaziga auksionga qöyilgan, boşlanğiç narxi 230,5 mlrd söm. Uning şu loyihaga aloqadorligi heç qaysi manbada aytilmagan.",
+    "2026年，同一社区的一家玄武岩制品厂因债务被拍卖，起价2305亿苏姆。没有来源表明其属于本项目。"
+   ],
+   "report_src": [
+    "bas"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-M30",
@@ -644,7 +737,10 @@
     "Эгизбулак",
     "Egizbuloq"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": true
   },
   {
    "id": "JZ-M12",
@@ -654,7 +750,7 @@
    "jobs": 100,
    "date": "Dec 2026",
    "date_label": "Scheduled commissioning in the decree",
-   "class": "Announced",
+   "class": "Under implementation",
    "src": "pq35",
    "title": [
     "Tungsten mining and processing",
@@ -673,7 +769,18 @@
     "Койташ",
     "Qöytoş"
    ],
-   "note": null
+   "note": null,
+   "report": [
+    "In December 2025 the old Koytosh mine was being cleared with Chinese investors, and mining was planned for 2026. In July 2026 the deposit was still listed for development. We found no report of a launch.",
+    "В декабре 2025 года с китайскими инвесторами завершали очистку старого рудника Койташ, добыча планировалась на 2026 год. В июле 2026 года месторождение ещё значилось в планах освоения. Сообщений о запуске мы не нашли.",
+    "2025-yil dekabrda xitoylik investorlar bilan eski Qöytoş koni tozalanayotgan, qazib oliş 2026-yilga rejalaştirilgan edi. 2026-yil iyulda kon hali özlaştiriş rejasida turgan. Işga tuşirilgani haqida xabar topmadik.",
+    "2025年12月，中国投资者参与的科伊塔什旧矿正在清理，计划2026年开采。2026年7月该矿床仍列于开发计划。未找到投产报道。"
+   ],
+   "report_src": [
+    "tung",
+    "crit"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-S49",
@@ -702,7 +809,10 @@
     "Бунёдкор",
     "Bunyodkor"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": true
   },
   {
    "id": "JZ-M26",
@@ -731,7 +841,10 @@
     "Эгизбулак",
     "Egizbuloq"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S11",
@@ -760,7 +873,10 @@
     "Кахрамон",
     "Qahramon"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-S6",
@@ -789,7 +905,10 @@
     "Бахтли",
     "Baxtli"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-M25",
@@ -818,7 +937,10 @@
     "Эгизбулак",
     "Egizbuloq"
    ],
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-A1",
@@ -838,7 +960,17 @@
    ],
    "capacity": null,
    "mahalla": null,
-   "note": null
+   "note": null,
+   "report": [
+    "At the end of December 2026 this was still described as a proposal.",
+    "В конце декабря 2026 года это всё ещё называлось предложением.",
+    "2026-yil dekabr oxirida bu hali taklif sifatida tilga olingan.",
+    "截至2026年12月底，该项目仍被称为提议。"
+   ],
+   "report_src": [
+    "gz29"
+   ],
+   "searched": true
   },
   {
    "id": "JZ-A2",
@@ -858,7 +990,10 @@
    ],
    "capacity": null,
    "mahalla": null,
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-A3",
@@ -878,7 +1013,10 @@
    ],
    "capacity": null,
    "mahalla": null,
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-A4",
@@ -898,7 +1036,10 @@
    ],
    "capacity": null,
    "mahalla": null,
-   "note": null
+   "note": null,
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-A5",
@@ -923,7 +1064,10 @@
     "CCECC и Cevia Enviro, 1000 тонн отходов в сутки.",
     "CCECC va Cevia Enviro, kuniga 1 000 tonna çiqindi.",
     "CCECC 与 Cevia Enviro，日处理垃圾1000吨。"
-   ]
+   ],
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-A6",
@@ -948,7 +1092,10 @@
     "Грантовое соглашение с Корейской экологической корпорацией, октябрь 2024 года. Ход работ не подтверждён.",
     "Koreya ekologiya korporatsiyasi bilan grant kelişuvi, 2024-yil oktyabr. Bajarilişi tasdiqlanmagan.",
     "2024年10月与韩国环境公团签署赠款协议。进展未证实。"
-   ]
+   ],
+   "report": null,
+   "report_src": [],
+   "searched": false
   },
   {
    "id": "JZ-A7",
@@ -973,7 +1120,17 @@
     "ADM Jizzakh — действующая компания, строящая эту линию. Стоимость приблизительная.",
     "ADM Jizzakh işlayotgan kompaniya bölib, bu liniyani qurmoqda. Qiymat taxminiy.",
     "ADM Jizzakh 为在营企业，正在建设该生产线。金额为约数。"
-   ]
+   ],
+   "report": [
+    "The company says construction of its plant for electric and hybrid vehicles began on 26 December 2025. It gives no completion date.",
+    "По данным компании, строительство завода электромобилей и гибридов началось 26 декабря 2025 года. Срок завершения не указан.",
+    "Kompaniya maʼlumotiga köra, elektromobil va gibridlar zavodi qurilişi 2025-yil 26-dekabrda boşlangan. Tugaş muddati körsatilmagan.",
+    "公司称其电动及混动汽车工厂于2025年12月26日开工，未给出完工日期。"
+   ],
+   "report_src": [
+    "admj"
+   ],
+   "searched": true
   }
  ]
 }
