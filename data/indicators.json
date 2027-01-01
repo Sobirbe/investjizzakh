@@ -1,10 +1,74 @@
 [
- {"id":"population","value":"1.55m","label":"Residents","period":"1 October 2026","status":"Actual","src":"pop26","def":"Resident population, recalculated after the census."},
- {"id":"grp","value":"53.0tn","label":"Gross regional product, soum","period":"2025, up 8.2% on 2024","status":"Preliminary","src":"grp25","def":"Value at current prices; growth rate as published by the statistics committee."},
- {"id":"industry","value":"38.0tn","label":"Industrial output, soum","period":"January to September 2026, up 13.1%","status":"Actual","src":"ind26","def":"Nine months only. Do not compare with full-year figures."},
- {"id":"investment","value":"$1.4bn","label":"Foreign investment used","period":"2025","status":"Actual","src":"pres","def":"Foreign investment used in the region. The source does not separate direct investment from loans."},
- {"id":"exports","value":"$285m","label":"Exports","period":"2025","status":"Actual","src":"pres","def":"Export value as reported to the President."},
- {"id":"exporters","value":"160","label":"Exporting enterprises","period":"2025","status":"Actual","src":"pres","def":"Enterprises that exported."},
- {"id":"wage","value":"5.51m","label":"Average monthly wage, soum","period":"January to September 2026","status":"Actual","src":"wage","def":"Average nominal wage, before tax."},
- {"id":"zones","value":"5","label":"Economic and industrial zones","period":"Brochure undated","status":"Unconfirmed","src":"brochure","def":"Zones listed by the ministry brochure."}
+ {
+  "id": "population",
+  "value": "1.55m",
+  "label": "Residents",
+  "period": "1 October 2026",
+  "status": "Actual",
+  "src": "pop26",
+  "def": "Resident population, recalculated after the census."
+ },
+ {
+  "id": "grp",
+  "value": "64.5tn",
+  "label": "Gross regional product, soum",
+  "period": "2025, up 8.0% on 2024",
+  "status": "Actual",
+  "src": "sgrp",
+  "def": "Value at current prices; growth rate as published by the statistics committee."
+ },
+ {
+  "id": "industry",
+  "value": "38.0tn",
+  "label": "Industrial output, soum",
+  "period": "January to September 2026, up 13.1%",
+  "status": "Actual",
+  "src": "ind26",
+  "def": "Nine months only. Do not compare with full-year figures."
+ },
+ {
+  "id": "investment",
+  "value": "$1.4bn",
+  "label": "Foreign investment used",
+  "period": "2025",
+  "status": "Actual",
+  "src": "pres",
+  "def": "Foreign investment used in the region. The source does not separate direct investment from loans."
+ },
+ {
+  "id": "exports",
+  "value": "$285m",
+  "label": "Exports",
+  "period": "2025",
+  "status": "Actual",
+  "src": "pres",
+  "def": "Export value as reported to the President."
+ },
+ {
+  "id": "exporters",
+  "value": "160",
+  "label": "Exporting enterprises",
+  "period": "2025",
+  "status": "Actual",
+  "src": "pres",
+  "def": "Enterprises that exported."
+ },
+ {
+  "id": "wage",
+  "value": "5.51m",
+  "label": "Average monthly wage, soum",
+  "period": "January to September 2026",
+  "status": "Actual",
+  "src": "wage",
+  "def": "Average nominal wage, before tax."
+ },
+ {
+  "id": "zones",
+  "value": "5",
+  "label": "Economic and industrial zones",
+  "period": "Brochure undated",
+  "status": "Unconfirmed",
+  "src": "brochure",
+  "def": "Zones listed by the ministry brochure."
+ }
 ]

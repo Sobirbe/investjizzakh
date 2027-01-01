@@ -220,5 +220,41 @@
   "UzDaily (in Uzbek), citing the economy ministry",
   "1 Nov 2026",
   "1 January 2027"
+ ],
+ "sgrp": [
+  "https://siat.stat.uz/data/1299/",
+  "stat.uz database, regional product",
+  "13 Nov 2026",
+  "1 January 2027"
+ ],
+ "sgrowth": [
+  "https://siat.stat.uz/data/658/",
+  "stat.uz database, growth rates",
+  "13 Nov 2026",
+  "1 January 2027"
+ ],
+ "swage": [
+  "https://siat.stat.uz/data/500/",
+  "stat.uz database, wages",
+  "8 Jul 2026",
+  "1 January 2027"
+ ],
+ "sinv": [
+  "https://siat.stat.uz/data/1326/",
+  "stat.uz database, investment",
+  "20 Nov 2026",
+  "1 January 2027"
+ ],
+ "sexp": [
+  "https://siat.stat.uz/data/2360/",
+  "stat.uz database, exports",
+  "15 Jul 2026",
+  "1 January 2027"
+ ],
+ "spop": [
+  "https://siat.stat.uz/data/246/",
+  "stat.uz database, population",
+  "12 Nov 2026",
+  "1 January 2027"
  ]
 }

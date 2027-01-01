@@ -9,8 +9,8 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
-NAV = [("Why Jizzakh", ("why","investors"), [("why/","Overview"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
+NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
  ("Sectors", ("sectors",), [("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land",), [("land/","Zones and available land"),("investors/#investor-map","Investor map")]),
@@ -147,7 +147,7 @@ f'''<section class="top hero"><div class="intro"><h1>Invest in Jizzakh</h1>
  <div class="sec"><h3>Electrical equipment and renewables</h3><p>Solar plants by Huadian and Masdar and a gas power plant by Cengiz operate in the region.</p><p><a href="sectors/#energy">What to check first</a></p></div></section>
 <section class="here"><div><h2>Companies operating in Jizzakh</h2>{firms([x for x in I if x["status"]=="Operating"], "h3")}<p><a href="investors/">All investors and planned projects</a></p></div>{mapblock([0,1,2,3,4])}</section>
 <section class="white"><h2>Operating costs</h2>{table(["Item","Value","Source"],[["Average monthly wage, Jizzakh","5.51 million soum",src("wage")],["Business electricity, base tariff, per kWh","1,100 soum",src("tar")],["Business natural gas, per m³","2,000 soum",src("tar")]])}<p><a href="costs/">All costs, taxes and incentives</a></p></section>
-<section><h2>Investor resources</h2><ul class="res"><li><a href="invest/">Steps, documents and visas</a></li><li><a href="why/">Regional profile</a></li><li><a href="sectors/">Sector notes</a></li><li><a href="land/">Industrial zone information</a></li><li><a href="sources/">Method and sources</a></li></ul></section>
+<section><h2>Investor resources</h2><ul class="res"><li><a href="invest/">Steps, documents and visas</a></li><li><a href="why/">Regional profile</a></li><li><a href="economy/">Economy since 2015</a></li><li><a href="sectors/">Sector notes</a></li><li><a href="land/">Industrial zone information</a></li><li><a href="sources/">Method and sources</a></li></ul></section>
 <section class="askbox"><div><h2>Ask a question</h2><p>Send your sector, land and power needs to the Jizzakh free economic zone directorate. This site stores nothing, and we cannot guarantee a reply.</p></div>
  <div><p class="actions"><a class="btn" href="invest/#enquiry">Write an enquiry</a></p><p><a href="tel:+998722215303">{PHONE}</a><br>{CONTACT}</p></div></section>''', maps=True)
 
@@ -233,6 +233,35 @@ for o in OPP["items"]:
     f'''<section class="white"><p><a href="../">All projects</a> <button type="button" class="printbtn" hidden>Print or save as PDF</button></p>{note}{warn}{table(["Item","Detail"], rows)}</section>
 <section><h2>Not stated in the source</h2><ul>{"".join(f"<li>{x}</li>" for x in MISSING)}</ul><p><a href="../../invest/#contacts">Ask the investment contacts</a></p></section>''')
 
+# ---------- economy
+REG = load("regional.json")
+def bars(title, vals, dec):
+    top = max(vals); out = ""
+    for i,(y,v) in enumerate(zip(REG["years"], vals)):
+        h = max(2, v/top*110); x = 4 + i*32
+        out += f'<rect x="{x}" y="{132-h:.0f}" width="26" height="{h:.0f}"/><text x="{x+13}" y="{127-h:.0f}">{v:,.{dec}f}</text><text x="{x+13}" y="146">{y}</text>'
+    return f'<figure class="chart"><figcaption>{title}</figcaption><svg viewBox="0 0 360 150" role="img" aria-label="{title}">{out}</svg></figure>'
+J = REG["regions"]["jizzakh"]
+def yearly():
+    rows = [[str(y), f'{J["grp"][i]/1000:.1f}', f'{J["growth"][i]-100:.1f}', "Not published" if J["wage"][i] is None else f'{J["wage"][i]/1e6:.2f}', f'{J["investment"][i]/1000:.1f}', f'{J["exports"][i]:.1f}'] for i,y in enumerate(REG["years"])]
+    return table(["Year","Regional product, trillion soum","Real growth, %","Average monthly wage, million soum","Fixed investment, trillion soum","Exports, USD million"], rows)
+def compare():
+    keys = ["jizzakh","syrdarya","samarkand","navoi","uzbekistan"]; v = [REG["regions"][k] for k in keys]
+    last = lambda r,k: r[k][-1] if isinstance(r[k], list) else r[k]
+    row = lambda label, fn, dec: [label] + [f"{fn(r):,.{dec}f}" for r in v]
+    return table(["Measure, 2025"] + [r["name"] for r in v], [
+        row("Real growth, %", lambda r: last(r,"growth")-100, 1),
+        row("Regional product per person, million soum", lambda r: last(r,"grp")/last(r,"population"), 1),
+        row("Average monthly wage, million soum", lambda r: last(r,"wage")/1e6, 2),
+        row("Fixed investment per person, million soum", lambda r: last(r,"investment")/last(r,"population"), 1),
+        row("Exports per person, USD", lambda r: last(r,"exports")*1000/last(r,"population"), 0)])
+page("economy", "Jizzakh economy since 2015: official figures and comparison", "Regional product, growth, wages, investment and exports of Jizzakh region since 2015, compared with neighbouring regions and Uzbekistan.",
+head("Economy", "Official yearly figures for Jizzakh region, and how it compares with its neighbours.") +
+f'''<section class="white"><div class="charts">{bars("Real growth, %", [g-100 for g in J["growth"]], 1)}{bars("Fixed investment, trillion soum", [x/1000 for x in J["investment"]], 1)}{bars("Exports, USD million", J["exports"], 0)}</div></section>
+<section><h2>Year by year</h2>{yearly()}<p class="meta">Money values are in current prices, so they include inflation. Figures from 2017 were revised after the census, so do not compare them directly with 2015 and 2016. {src("sgrp","sgrowth","swage","sinv","sexp")}</p></section>
+<section class="white" id="compare"><h2>Compared with neighbours</h2><p>In 2025 Jizzakh grew slightly faster than the country and invested more per person. Its output per person, average wage and exports per person were below the national figures.</p>{compare()}
+<p class="meta">Per-person values are our calculation, using population at the start of 2025. Navoi is a mining region, so its values are unusually high. A lower wage can mean lower labour costs and also lower productivity. The population series differs from the census-based figure on the home page. {src("sgrp","sgrowth","swage","sinv","sexp","spop")}</p></section>''')
+
 # ---------- sectors
 def sector(i, name, why, buyers, check, nxt):
     return f'<section class="sector" id="{i}"><h2>{name}</h2><dl><div><dt>Why here</dt><dd>{why}</dd></div><div><dt>Buyers and producers already here</dt><dd>{buyers}</dd></div><div><dt>Check first</dt><dd>{check}</dd></div><div><dt>Next step</dt><dd>{nxt}</dd></div></dl></section>'
@@ -295,6 +324,7 @@ head("About and sources", "Each figure is marked as actual, preliminary, target,
 f'''<section id="about"><h2>About this guide</h2><p>An independent guide to investing in Jizzakh region. It is not run, funded or approved by a government body.</p><p>Figures are taken from named sources. Where a figure is missing, the page says so. Where sources disagree, the disagreement is listed below.</p><p class="meta">Updated 1 January 2027: new navigation, Why Jizzakh page, water-use tax correction.</p></section>\n<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
 ["Land by zone","The brochure with zone totals is undated. It says there are four zones but lists five."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
+["Regional product 2025","The preliminary release of January 2026 gave 53.0 trillion soum and 8.2% growth. The database updated on 13 November 2026 gives 64.5 trillion and 8.0%. We use the newer figures."],
 ["Water-use tax","Some guides still list water-use relief. The text of law ORQ-1108 removes it for new cases from 1 January 2026, and that text is followed here."],
 ["Zone tax bands","Land and property relief and profit tax relief use different bands. A ministry web page showed bands that differ again."],
 ["ADM Jizzakh brands","Earlier text named Kia, Chery and Haval; the cited article names Chery, Haval and Changan. Brands are left out."],

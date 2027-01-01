@@ -39,7 +39,7 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 - [ ] Opportunities section enters navigation with phase 3
 - [ ] Regional comparison (phase 4)
 
-### Phase 3: opportunities database (branch invest-2.0, awaiting approval to merge)
+### Phase 3: opportunities database (branch invest-2.0, merged and live)
 - [x] 31 records in data/opportunities.json: 24 from decree PQ-35 (lex.uz/docs/8028084, annex 1), 7 from announcements
 - [x] List with search, sector, district, cost and classification filters, sorting and reset
 - [x] A printable brief page for each record, in four languages
@@ -50,3 +50,8 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 
 ### Next
 Confirm with institutions which projects seek partners; then phase 4.
+
+## Phase 4: economy and comparison (preview on invest-2.0, awaiting approval)
+Done: /economy/ page with 2015-2025 regional product, real growth, wage (from 2017), fixed investment, exports (SIAT, data/regional.json); 2025 comparison with Syrdarya, Samarkand, Navoi and Uzbekistan; homepage regional product corrected from preliminary 53.0tn/8.2% to 64.5tn/8.0%.
+Not done: sector structure, employment and unemployment, foreign direct investment by country and sector, imports and trade partners, industrial output series, graduates.
+Per-person values are calculated from start-of-year population.
