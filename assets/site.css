@@ -148,3 +148,6 @@ body.hidesrc main a.src,body.hidesrc table .s,body.hidesrc .x{display:none!impor
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
 .choro a{cursor:pointer}.choro a.sel path{stroke-width:4}.zinfo{border-left:3px solid var(--accent);padding:6px 12px;margin:0 0 12px;font-size:14px}.zinfo p{margin:0 0 4px}
 @media print{.tabs,.sortsel,.srcbtn{display:none}}
+
+.choro text.dn{font-size:22px;font-weight:600;stroke-width:4px}
+@media(max-width:600px){.choro .nm{display:block}.choro text.nm,.choro text.dn{font-size:28px}.choro text.big{font-size:40px}.choro text{font-size:28px}}

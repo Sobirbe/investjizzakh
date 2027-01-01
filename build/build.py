@@ -38,7 +38,14 @@ def choropleth(link=""):
         x, y = v["at"]
         tot = z["total"] + (zone["E"]["total"] if zid == "B" else 0)
         marks += f'<a class="{cls}" data-z="{zid}" data-free="{z["free"]}" data-total="{tot:.1f}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares reported as available"><path d="{v["d"]}"/></a>'
-        labels += f'<text class="nm" x="{x}" y="{y-34}">{name}</text><text class="big" data-z="{zid}" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
+        labels += f'<text class="nm" x="{x - (30 if zid == "D" else 0)}" y="{y-(68 if zid == "D" else 34)}">{name}</text><text class="big" data-z="{zid}" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
+    names = {'1708201': 'Arnasoy', '1708204': 'Bakhmal', '1708209': 'Gallaorol', '1708212': 'Sharaf Rashidov', '1708215': 'Dustlik', '1708218': 'Zomin', '1708220': 'Zarbdor', '1708223': 'Mirzachul', '1708225': 'Zafarabad', '1708228': 'Pakhtakor', '1708235': 'Forish', '1708237': 'Yangiabad'}
+    for k, name in names.items():
+        if k not in shade:
+            x, y = G["districts"][k]["at"]
+            dx, dy = {"1708225": (-42, -8), "1708228": (26, 20), "1708220": (42, 22), "1708201": (-26, -20), "1708215": (34, 22), "1708237": (-6, 48)}.get(k, (0, 0))
+            x, y = x + dx, y + dy
+            labels += f'<text class="dn" x="{x}" y="{y+8}">{name}</text>'
     return (f'<p class="maptitle">Industrial land reported as available, hectares by district</p><svg class="choro" viewBox="0 0 {G["w"]} {G["h"]}" role="group" aria-label="Map of Jizzakh region districts">'
             f'<g class="none">{base}</g>{marks}<g class="lbl" aria-hidden="true">{labels}</g></svg>'
             '<ul class="scale"><li><span class="key k3"></span> 600 and more</li><li><span class="key k2"></span> 200 to 599</li><li><span class="key k1"></span> Under 200</li><li><span class="key k0"></span> No zone placed here</li></ul>'
