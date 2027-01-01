@@ -62,7 +62,7 @@ def extra(l):
     i = IDX[l]
     pairs = list(OPP["sectors"].values()) + list(OPP["districts"].values())
     for o in OPP["items"]:
-        pairs += [x for x in (o["title"], o["capacity"], o["note"]) if x]
+        pairs += [x for x in (o["title"], o["capacity"], o["note"], o["report"]) if x]
         if o["mahalla"]: pairs.append(o["mahalla"] + [o["mahalla"][0]])
         pairs.append([o["id"]] * 4)
         pairs.append([f"{o['id']} · {t}" for t in o["title"]])
