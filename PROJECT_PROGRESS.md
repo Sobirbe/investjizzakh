@@ -31,7 +31,7 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 - [ ] Re-open every source link
 - [ ] Native-speaker check of translations
 
-### Phase 2: strategic redesign (branch invest-2.0, awaiting approval to merge)
+### Phase 2: strategic redesign (merged and live)
 - [x] Grouped navigation with mobile menu; works without JavaScript
 - [x] Why Jizzakh page with definitions and limits
 - [x] Homepage: actions, sourced figures, reasons, announced projects, companies, costs, resources
