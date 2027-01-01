@@ -352,5 +352,35 @@
   "Dunyo news agency (in Uzbek)",
   "Sep 2026",
   "search extract only"
+ ],
+ "getm": [
+  "https://www.german-economic-team.com/wp-content/uploads/2026/09/GET_UZB_PB_04_2026_en.pdf",
+  "German Economic Team, Policy Briefing 04",
+  "Jul 2026",
+  "1 January 2027"
+ ],
+ "matm": [
+  "https://www.uzdaily.uz/en/mirziyoyev-sets-new-tourism-and-construction-industry-targets/",
+  "UzDaily",
+  "20 Nov 2026",
+  "1 January 2027"
+ ],
+ "nppm": [
+  "https://www.trend.az/casia/uzbekistan/4220072.html",
+  "Trend",
+  "2 Sep 2026",
+  "1 January 2027"
+ ],
+ "kzban": [
+  "https://mybuh.kz/news/vveden-zapret-na-vvoz-nekotorykh-stroitelnykh-materialov-v-kazakhstan/",
+  "Mybuh.kz (in Russian)",
+  "May 2026",
+  "search extract only"
+ ],
+ "glassm": [
+  "https://uzsm.uz/ru/press_center/news/rynok-stroitelnogo-stekla-v-uzbekistane-analiz-proizvodstva-i-importa/",
+  "Uzbek building materials association (in Russian)",
+  "2025",
+  "search extract only"
  ]
 }

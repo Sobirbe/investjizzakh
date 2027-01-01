@@ -9,10 +9,10 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("market","Building materials market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
- ("Sectors", ("sectors",), [("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
+ ("Sectors", ("sectors","market"), [("market/","Building materials market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
@@ -97,7 +97,7 @@ def page(slug, title, desc, body, maps=False):
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
-<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources") or slug.startswith("opportunities/") else ""}>
+<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
 <button type="button" class="menubtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
@@ -340,8 +340,47 @@ sector("auto","Auto and EV parts", f"Two vehicle assemblers operate in the regio
 sector("agro","Agro-processing", f"7,000 ha of new orchards and vineyards are planned for 2027, along with poultry and sheep projects. {src('reg')}", f"A $140 million agro-industrial complex has been discussed with Shaanxi Orange Industrial; it is a proposal. {src('orange')}", "Water supply, raw material volumes by season, cold storage, and the limits on foreigners leasing farmland. " + src("faq"), 'Name your crop and annual volume in <a href="../invest/#enquiry">an enquiry</a>.') +
 sector("energy","Electrical equipment and renewables", f"Large power projects create a local energy base and possible demand for equipment and services. {src('reg')}", f"Huadian 500 MW solar ({src('hua')}), Masdar 220 MW solar ({src('infra')}), Cengiz 550 MW gas plant ({src('cenlive')}).", "Grid connection, power purchase terms, gas infrastructure and whether operators buy equipment locally.", 'State your power demand in MW in <a href="../invest/#enquiry">an enquiry</a>.') +
 sector("waste","Waste-to-energy and circular economy", f"An emerging field: one municipal waste-to-energy project and one landfill gas grant are planned. Neither is verified as a free economic zone participant, so treat both as regional projects without assuming zone tax relief.", f"CCECC and Cevia Enviro: $130 million, 1,000 tonnes a day and a stated 110 million kWh of electricity, with power purchase and waste supply guaranteed for 30 years ({src('wte')}). K-eco: $6.2 million grant to reclaim a landfill, capture its gas and generate power ({src('keco')}).", f"Feedstock volume and quality, environmental approvals, and the status of both projects. Official plans also seek investors for sorted waste collection and processing in Sharaf Rashidov district. {src('pq35')}", 'Possible openings, in our view: sorting and recycling, industrial waste management and environmental equipment. No project terms are published for these; say which interests you in <a href="../invest/#enquiry">an enquiry</a>.') +
-f'''<section class="white"><h2>Also here, in brief</h2><div class="sec"><h3>Building materials and glass</h3><p>Huaxin Cement and Mingyuan Silk Road already produce here. A nuclear power plant under construction in Forish district is expected to need about $2.2 billion of construction materials, and a 200 ha supplier zone is planned. {src("egi")} <a href="../land/#egizbulak">About the planned zone</a></p><p>Check market overcapacity, energy cost and environmental rules.</p></div>
+f'''<section class="white"><h2>Also here, in brief</h2><div class="sec"><h3>Building materials and glass</h3><p>Huaxin Cement and Mingyuan Silk Road already produce here. A nuclear power plant under construction in Forish district is expected to need about $2.2 billion of construction materials, and a 200 ha supplier zone is planned. {src("egi")} <a href="../land/#egizbulak">About the planned zone</a></p><p>Check market overcapacity, energy cost and environmental rules. <a href="../market/">Building materials market</a></p></div>
 <div class="sec"><h3 id="tourism">Zomin tourism</h3><p>Resorts in Zomin, Bakhmal and Forish are to be linked into one route. {src("reg")}</p><p>Check seasonality, roads, water and nature protection rules.</p></div><div class="gal">{gal}</div></section>''')
+
+page("market", "Building materials market: demand, imports and supply in Uzbekistan", "Which building materials Uzbekistan imports, where capacity already exceeds demand, and who could buy from a plant in Jizzakh.",
+head("Building materials market", "Import demand is in finished products such as paints, sealants and wallpaper. Cement and ordinary tiles are already oversupplied.") +
+f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan imported $791 million of building materials in 2024 and exported $333 million. China supplied 36% of the imports, Russia 19% and Türkiye 12%. {src('getm')}</p>
+{table(["Product","Imports in 2024, USD million","Exports in 2024, USD million"],[
+["Plastic plates and sheeting","86","Outside top ten"],
+["Paints and varnishes","78","Outside top ten"],
+["Sealants and putty","66","Outside top ten"],
+["Wallpaper","64","9"],
+["Plastic pipes and fittings","60","16"],
+["Cellular plastics","58","26"],
+["Ceramic tiles","52","58"],
+["Worked building stone","45","21"]], plot="cols")}
+<p class="meta">These are eight of the ten largest import groups; the names of the other two are cut off in the source. There is no official list of building materials, so totals differ between sources: the industry association reports higher exports.</p></section>
+<section id="products"><h2>Where a new plant could fit</h2><p class="meta">The last column is our reading of the figures, not advice from the sources.</p>
+{table(["Product","Demand","Supply already here","Our reading","Source"],[
+["Paints, sealants and construction chemicals","$144 million imported in 2024","A $30 million paint plant with Betek of Türkiye is being built near Tashkent","Worth studying. Know-how and brand matter more than capacity.",src('getm','matm')],
+["Plastic sheets, pipes and foams","$204 million imported in 2024","Pipes and foams are also exported; 174,500 tonnes of PVC pipes and fittings made in 2024","Look for the grades that are imported, not the whole group.",src('getm')],
+["Ceramic tiles","$52 million imported in 2024; large-format tiles are $25 million a year","Capacity is three times domestic demand","Avoid ordinary tiles. Only large-format has visible import demand.",src('getm','matm')],
+["Construction glass","57.7 million m² needed in 2024, 13% of it imported","Three plants can make 59 million m² a year, one of them Mingyuan in Jizzakh","Plain glass is covered. Energy-efficient glass is named among the imports.",src('glassm','matm')],
+["Basalt and mineral wool","Exports of $31 million in 2024","Several plants operate. Two basalt plants in Forish were put up for auction in 2026","Find out why those plants were put up for sale before building another.",src('getm','bas')],
+["Cement","18.1 million tonnes needed in 2024","About 40 million tonnes of capacity in 42 plants. Prices fell from $65–70 to $42–47 a tonne","Avoid, unless the plant has a signed buyer.",src('getm')]])}</section>
+<section class="white" id="buyers"><h2>Who could buy</h2><ul>
+<li><strong>The nuclear power plant in Forish.</strong> It is expected to need $2.2 billion of building materials. At least 30% of its goods are to be local, up from an estimated 21%. {src('matm','nppm')}</li>
+<li><strong>Works around the plant.</strong> Plans include 388 km of power lines, 141 km of water pipelines, 39.5 km of roads, 11 km of railway and a town of about 10,000 flats. Local goods and services are to make up 60 to 70%. {src('nppm')}</li>
+<li><strong>State-funded construction.</strong> From 2027 it must give priority to local products. A separate section of the state procurement portal is planned, for a market of 15 to 20 trillion soum a year. {src('matm')}</li>
+<li><strong>Neighbouring countries.</strong> Kazakhstan, Russia, Kyrgyzstan and Tajikistan take nearly 90% of exports. {src('getm')}</li></ul>
+<p><a href="../land/#egizbulak">About the planned zone</a></p></section>
+<section id="risks"><h2>Risks to check</h2><ul>
+<li>Kazakhstan banned imports of cement and some other building materials for six months from 31 May 2026. We have not confirmed whether the ban was extended. {src('kzban')}</li>
+<li>Buyers often prefer products with international certificates, because local certification is not trusted. {src('getm')}</li>
+<li>Energy supply in winter is unreliable for heavy producers such as cement and brick plants. {src('getm')}</li>
+<li>The nuclear plant is being built by Russia's Rosatom. Check sanctions and payment rules in your country before you plan to supply it.</li></ul></section>
+<section class="white" id="gaps"><h2>What we could not find</h2><ul>
+<li>Demand or imports for Jizzakh region on its own.</li>
+<li>A public list of the 70 products wanted for the nuclear plant, with quantities and standards.</li>
+<li>How a supplier qualifies, and whom to contact.</li>
+<li>Selling prices by product, except for cement.</li></ul>
+<p><a href="../invest/#enquiry">Write an enquiry</a></p></section>''')
 
 # ---------- costs
 page("costs", "Costs, taxes and incentives for investors in Jizzakh", "Wages, energy tariffs, 2027 tax rates, free economic zone relief, tax relief for direct foreign investment and investor guarantees.",
