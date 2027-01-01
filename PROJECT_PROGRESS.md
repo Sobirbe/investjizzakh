@@ -60,12 +60,12 @@ Per-person values are calculated from start-of-year population.
 Sortable tables (sort menu on phones), selectable bar charts on /economy/, district map with details panel and available/total switch.
 Source links hidden behind a footer "Show sources" button, except on costs, investor guide, project briefs and the sources page.
 
-## Phase 5: investment map (preview on invest-2.0, awaiting approval)
+## Phase 5: investment map (merged and live)
 Done: map page in four languages with district boundaries, zone, investor and project layers, district/sector/status filters, search, list synchronised with the map, precision label on every entry. Home page now leads with figures and projects; the land map stays on the Land page.
 Not done: plot boundaries, own road/rail/airport/logistics layers (only visible on the background map), electricity/water/gas networks, workforce and environment layers. No verified coordinates or boundaries available for these.
 Untested: background map tiles and real touch input.
 
-## Phase 6: calculators (preview on invest-2.0, awaiting approval)
+## Phase 6: calculators (merged and live)
 Done: operating cost, regional wage comparison, tax relief band check and project returns (NPV, IRR, payback, scenarios, break-even) in four languages; all client-side; `assets/calc.js` maths tested.
 Not done: water tariff (no verified source, left blank); region-specific utility prices; modelling of accelerated depreciation, loans and loss carry-forward; relief amounts in money.
 Untested: printing on a real printer, real touch input. Tax bands still need checking against primary law.
