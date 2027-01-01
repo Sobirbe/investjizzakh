@@ -91,7 +91,7 @@ def build(base, contact, missing):
                 def tr(s):
                     if s in D: return D[s]
                     d = date(s, l)
-                    if d == s and letters(s) and not s.startswith("<0>"): missing.add((l, s))
+                    if d == s and letters(s): missing.add((l, s))
                     return d
                 soup = BeautifulSoup(english, "html.parser")
                 for o in soup.select("#filters option"):
