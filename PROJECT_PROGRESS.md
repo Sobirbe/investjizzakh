@@ -129,7 +129,7 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Left out because not confirmed: 5% parts duty, tyre, glass, wiring and seat imports, Jizzakh battery plant capacity, glass oversupply.
 - Uzbek spelling of "soliştir-" corrected across the site.
 
-## 2027 tax law check (built, awaiting approval)
+## 2027 tax law check (merged and live)
 - Main rates confirmed unchanged; company property tax (1.5%) and turnover tax (4%) added. Signed law ZRU-1216 (29 December 2026) read through UzDaily reports only; the full text was not opened.
 - New section costs/#industry: electrical equipment (PP-325), Forbes Global 2000 investors, real estate projects (ZRU-1205, through EY), logistics centres, greenhouses.
 - 1% customs duty: in the December bill, but not mentioned in reports on the signed law. Wording corrected on the costs and car parts pages. Check the Customs Code art. 297 text on lex.uz.
