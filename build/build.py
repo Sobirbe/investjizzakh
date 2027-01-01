@@ -93,20 +93,19 @@ def page(slug, title, desc, body, maps=False):
     leaf_css = f'<link rel="stylesheet" href="{up}assets/vendor/leaflet.css">' if maps else ""
     leaf_js = f'<script id="pts" type="application/json">{json.dumps(P)}</script><script src="{up}assets/vendor/leaflet.js"></script>' if maps else ""
     out = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><script>document.documentElement.classList.add("js")</script><title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
 <body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
-<button type="button" class="menubtn" aria-expanded="false" aria-controls="nav" hidden>Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
+<button type="button" class="menubtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
 <main id="main">
 {body}
 </main>
 <footer><p><button type="button" class="srcbtn" hidden>Show sources</button></p><ul id="ui" hidden><li>Hide sources</li><li>Sort by</li><li>Original order</li><li>See zone details</li><li>Available land</li><li>Total land</li><li>Industrial land in total, hectares by district</li><li>Tap a district on the map for details.</li></ul><p>Invest in Jizzakh is an independent information site, not an official government website. It is not legal or investment advice. Information as of 1 January 2027.</p></footer>
-{leaf_js}<script src="{up}assets/site.js?v={ver("site.js")}"></script>
+{leaf_js}<script src="{up}assets/site.js?v={ver("site.js")}" onerror="document.documentElement.classList.remove('js')"></script>
 </body></html>'''
     d = R/"en"/slug if slug else R/"en"
     d.mkdir(parents=True, exist_ok=True)
@@ -163,7 +162,7 @@ f'''<section class="top hero"><div class="intro"><h1>Invest in Jizzakh</h1>
 # ---------- why
 page("why", "Why Jizzakh: regional figures, strengths and limits", "Jizzakh region's economy in figures, the evidence for investing there, workforce, transport and the limits to check.",
 head("Why Jizzakh", "The evidence for the region, and what it does not yet show.") +
-f'''<section id="overview">{WHY("../")}</section>
+f'''<section id="overview"><h2>The case in brief</h2>{WHY("../")}</section>
 <section class="white" id="numbers"><h2>Region in numbers</h2>{numbers()}
 <h3>Definitions</h3>{table(["Indicator","What it measures"],[[x["label"], x["def"]] for x in IND])}
 <p>Industry rose from 9.1% to 18.8% of gross regional product; the source gives no start and end years. {src("pres")}</p></section>
@@ -300,7 +299,7 @@ def options(pairs, first): return f'<option value="">{first}</option>' + "".join
 STATUSES = sorted({x["status"] for x in I} | {o["class"] for o in OPP["items"]})
 page("map", "Investment map of Jizzakh region: zones, investors and projects", "Interactive map of Jizzakh region with industrial zones, existing investors and listed projects by district.",
 head("Investment map", "Zones, investors and listed projects by district. Tap a district to see what is there.") +
-f'''<section class="white imap"><form id="mapf" hidden><label>Search<input type="search" name="q"></label>
+f'''<section class="white imap"><form id="mapf"><label>Search<input type="search" name="q"></label>
 <label>District<select name="district">{options(DIST.items(), "All districts")}</select></label>
 <label>Sector<select name="sector">{options(SNAME.items(), "All sectors")}</select></label>
 <label>Status<select name="status">{options([(x,x) for x in STATUSES], "Any status")}</select></label>

@@ -25,7 +25,7 @@ const fmt=(x,d=0)=>new Intl.NumberFormat(loc,{maximumFractionDigits:d,minimumFra
 const form=i=>document.getElementById('f-'+i),out=i=>document.getElementById('o-'+i);
 const read=f=>{const v={};[...f.elements].forEach(x=>{if(!x.name)return;v[x.name]=x.type==='number'?(Number.isFinite(x.valueAsNumber)?x.valueAsNumber:0):x.value});return v};
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-const table=(head,rows)=>{const t=el('table',undefined,'res'),h=el('tr');head.forEach(x=>h.appendChild(el('th',x)));t.appendChild(h);rows.forEach(r=>{const tr=el('tr',undefined,r.cls);r.c.forEach((x,i)=>tr.appendChild(el(i?'td':'th',x)));t.appendChild(tr)});return t};
+const table=(head,rows)=>{const t=el('table',undefined,'res'),h=el('tr');head.forEach(x=>h.appendChild(el(x?'th':'td',x)));t.appendChild(h);rows.forEach(r=>{const tr=el('tr',undefined,r.cls);r.c.forEach((x,i)=>tr.appendChild(el(i?'td':'th',x)));t.appendChild(tr)});return t};
 const note=x=>el('p',x,'meta');
 function runOp(){const v=read(form('opc')),c=opcost(v),o=out('opc');o.textContent='';const usd=x=>v.fx>0?fmt(x/v.fx):'–';
  const row=(k,x,cls)=>({cls,c:[T[k],fmt(x),usd(x),usd(x*12)]});

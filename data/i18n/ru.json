@@ -753,5 +753,6 @@
 "Enter capital spending, revenue and costs to see results.": "Введите капитальные затраты, выручку и расходы, чтобы увидеть результат.",
 "Residual value cannot exceed capital spending.": "Остаточная стоимость не может превышать капитальные затраты.",
 "Duration must be between 1 and 40 years.": "Срок должен быть от 1 до 40 лет.",
-"Indicative only. Check every assumption before a decision.": "Расчёт ориентировочный. Проверьте все допущения перед принятием решения."
+"Indicative only. Check every assumption before a decision.": "Расчёт ориентировочный. Проверьте все допущения перед принятием решения.",
+"The case in brief": "Кратко о преимуществах"
 }
