@@ -70,7 +70,7 @@ Done: operating cost, regional wage comparison, tax relief band check and projec
 Not done: water tariff (no verified source, left blank); region-specific utility prices; modelling of accelerated depreciation, loans and loss carry-forward; relief amounts in money.
 Untested: printing on a real printer, real touch input. Tax bands still need checking against primary law.
 
-## Phase 7: launch readiness (preview on invest-2.0, awaiting approval)
+## Phase 7: launch readiness (merged and live)
 Done:
 - axe: no violations on 13 page types, 4 languages, 390 and 1440 px.
 - Lighthouse (phone, local server, map tiles and photos blocked): accessibility, best practices and SEO 97 to 100; performance 90 to 99. Layout shift on load fixed.
