@@ -55,3 +55,7 @@ Confirm with institutions which projects seek partners; then phase 4.
 Done: /economy/ page with 2015-2025 regional product, real growth, wage (from 2017), fixed investment, exports (SIAT, data/regional.json); 2025 comparison with Syrdarya, Samarkand, Navoi and Uzbekistan; homepage regional product corrected from preliminary 53.0tn/8.2% to 64.5tn/8.0%.
 Not done: sector structure, employment and unemployment, foreign direct investment by country and sector, imports and trade partners, industrial output series, graduates.
 Per-person values are calculated from start-of-year population.
+
+## Interactivity and fewer source notes (preview on invest-2.0, awaiting approval)
+Sortable tables (sort menu on phones), selectable bar charts on /economy/, district map with details panel and available/total switch.
+Source links hidden behind a footer "Show sources" button, except on costs, investor guide, project briefs and the sources page.

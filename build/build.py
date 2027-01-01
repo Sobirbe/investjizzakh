@@ -36,8 +36,9 @@ def choropleth(link=""):
     for k, (cls, zid, letters, name) in shade.items():
         v, z = G["districts"][k], zone[zid]
         x, y = v["at"]
-        marks += f'<a class="{cls}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares reported as available"><path d="{v["d"]}"/></a>'
-        labels += f'<text class="nm" x="{x}" y="{y-34}">{name}</text><text class="big" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
+        tot = z["total"] + (zone["E"]["total"] if zid == "B" else 0)
+        marks += f'<a class="{cls}" data-z="{zid}" data-free="{z["free"]}" data-total="{tot:.1f}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares reported as available"><path d="{v["d"]}"/></a>'
+        labels += f'<text class="nm" x="{x}" y="{y-34}">{name}</text><text class="big" data-z="{zid}" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
     return (f'<p class="maptitle">Industrial land reported as available, hectares by district</p><svg class="choro" viewBox="0 0 {G["w"]} {G["h"]}" role="group" aria-label="Map of Jizzakh region districts">'
             f'<g class="none">{base}</g>{marks}<g class="lbl" aria-hidden="true">{labels}</g></svg>'
             '<ul class="scale"><li><span class="key k3"></span> 600 and more</li><li><span class="key k2"></span> 200 to 599</li><li><span class="key k1"></span> Under 200</li><li><span class="key k0"></span> No zone placed here</li></ul>'
@@ -48,14 +49,16 @@ def ztable():
     return f'<table class="zones"><thead><tr><th scope="col">Zone</th><th scope="col">Total, ha</th><th scope="col">Reported available, ha</th></tr></thead><tbody>{rows}</tbody><tfoot><tr><th scope="row">All five</th><td>{ha(total)}</td><td>{ha(free)}</td></tr></tfoot></table>'
 ZNOTE = f'<p class="meta">{src("brochure")}. A December 2025 report gives 118 ha for the Sharaf Rashidov zone, not 158. {src("infra")}</p>'
 
-def table(head, rows, cls="data"):
-    h = "".join(f'<th scope="col">{x}</th>' for x in head)
-    b = "".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f'<td data-l="{e(head[i+1])}">{c}</td>' for i,c in enumerate(r[1:])) + "</tr>" for r in rows)
-    return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
+def table(head, rows, cls="data", plot=""):
+    sc = lambda i: ' class="s"' if head[i] == "Source" else ""
+    h = "".join(f'<th scope="col"{sc(i)}>{x}</th>' for i,x in enumerate(head))
+    b = "".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f'<td data-l="{e(head[i+1])}"{sc(i+1)}>{c}</td>' for i,c in enumerate(r[1:])) + "</tr>" for r in rows)
+    plot = f' data-plot="{plot}"' if plot else ""
+    return f'<table class="{cls}"{plot}><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
 
 def mapblock(idx):
     items = "".join(f"<li data-i=\"{i}\"><span>{e(P[i][2])}</span><span>{P[i][0]:.2f}° N, {P[i][1]:.2f}° E</span></li>" for i in idx)
-    return f'<div class="mapwrap" id="investor-map"><div id="map" role="region" aria-label="Map of investors, approximate locations"><p>The map needs a connection. Locations are listed below it.</p></div><ol class="coords">{items}</ol><p class="meta">Locations are approximate, mostly at town or district level. The Cengiz point is from {src("gem")}.</p></div>'
+    return f'<div class="mapwrap" id="investor-map"><div id="map" role="region" aria-label="Map of investors, approximate locations"><p>The map needs a connection. Locations are listed below it.</p></div><ol class="coords">{items}</ol><p class="meta">Locations are approximate, mostly at town or district level. {src("gem")}</p></div>'
 
 IND = load("indicators.json")
 def numbers():
@@ -88,14 +91,14 @@ def page(slug, title, desc, body, maps=False):
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
-<body>
+<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","invest","sources") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
 <button type="button" class="menubtn" aria-expanded="false" aria-controls="nav" hidden>Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
 <main id="main">
 {body}
 </main>
-<footer><p>Invest in Jizzakh is an independent information site, not an official government website. It is not legal or investment advice. Information as of 1 January 2027.</p></footer>
+<footer><p><button type="button" class="srcbtn" hidden>Show sources</button></p><ul id="ui" hidden><li>Hide sources</li><li>Sort by</li><li>Original order</li><li>See zone details</li><li>Available land</li><li>Total land</li><li>Industrial land in total, hectares by district</li><li>Tap a district on the map for details.</li></ul><p>Invest in Jizzakh is an independent information site, not an official government website. It is not legal or investment advice. Information as of 1 January 2027.</p></footer>
 {leaf_js}<script src="{up}assets/site.js?v={ver("site.js")}"></script>
 </body></html>'''
     d = R/"en"/slug if slug else R/"en"
@@ -244,7 +247,7 @@ def bars(title, vals, dec):
 J = REG["regions"]["jizzakh"]
 def yearly():
     rows = [[str(y), f'{J["grp"][i]/1000:.1f}', f'{J["growth"][i]-100:.1f}', "Not published" if J["wage"][i] is None else f'{J["wage"][i]/1e6:.2f}', f'{J["investment"][i]/1000:.1f}', f'{J["exports"][i]:.1f}'] for i,y in enumerate(REG["years"])]
-    return table(["Year","Regional product, trillion soum","Real growth, %","Average monthly wage, million soum","Fixed investment, trillion soum","Exports, USD million"], rows)
+    return table(["Year","Regional product, trillion soum","Real growth, %","Average monthly wage, million soum","Fixed investment, trillion soum","Exports, USD million"], rows, plot="cols")
 def compare():
     keys = ["jizzakh","syrdarya","samarkand","navoi","uzbekistan"]; v = [REG["regions"][k] for k in keys]
     last = lambda r,k: r[k][-1] if isinstance(r[k], list) else r[k]
@@ -254,7 +257,7 @@ def compare():
         row("Regional product per person, million soum", lambda r: last(r,"grp")/last(r,"population"), 1),
         row("Average monthly wage, million soum", lambda r: last(r,"wage")/1e6, 2),
         row("Fixed investment per person, million soum", lambda r: last(r,"investment")/last(r,"population"), 1),
-        row("Exports per person, USD", lambda r: last(r,"exports")*1000/last(r,"population"), 0)])
+        row("Exports per person, USD", lambda r: last(r,"exports")*1000/last(r,"population"), 0)], plot="rows")
 page("economy", "Jizzakh economy since 2015: official figures and comparison", "Regional product, growth, wages, investment and exports of Jizzakh region since 2015, compared with neighbouring regions and Uzbekistan.",
 head("Economy", "Official yearly figures for Jizzakh region, and how it compares with its neighbours.") +
 f'''<section class="white"><div class="charts">{bars("Real growth, %", [g-100 for g in J["growth"]], 1)}{bars("Fixed investment, trillion soum", [x/1000 for x in J["investment"]], 1)}{bars("Exports, USD million", J["exports"], 0)}</div></section>

@@ -567,5 +567,22 @@
 "2025, up 8.0% on 2024": "2025-yil, 2024-yilga nisbatan +8,0%",
 "Regional product 2025": "2025-yil YaHM",
 "The preliminary release of January 2026 gave 53.0 trillion soum and 8.2% growth. The database updated on 13 November 2026 gives 64.5 trillion and 8.0%. We use the newer figures.": "2026-yil yanvardagi dastlabki axborotda 53,0 trln söm va 8,2% ösiş berilgan. 2026-yil 13-noyabrda yangilangan bazada 64,5 trln va 8,0%. Biz yangiroq raqamlardan foydalanamiz.",
-"64.5tn": "64,5 trln"
+"64.5tn": "64,5 trln",
+"Show sources": "Manbalarni körsatiş",
+"Hide sources": "Manbalarni yaşiriş",
+"Original order": "Dastlabki tartib",
+"See zone details": "Zona haqida batafsil",
+"Available land": "Böş yer",
+"Total land": "Jami yer",
+"Industrial land in total, hectares by district": "Sanoat yerlarining umumiy maydoni, tumanlar böyiça, gektar",
+"Tap a district on the map for details.": "Tafsilotlar uçun xaritadagi tumanni bosing.",
+"Locations are approximate, mostly at town or district level. ⟦0⟧": "Joylaşuvlar taxminiy, asosan şahar yoki tuman darajasida. ⟦0⟧",
+"<0>Hide sources</0>": "<0>Manbalarni yaşiriş</0>",
+"<0>Sort by</0>": "<0>Saralaş</0>",
+"<0>Original order</0>": "<0>Dastlabki tartib</0>",
+"<0>See zone details</0>": "<0>Zona haqida batafsil</0>",
+"<0>Available land</0>": "<0>Böş yer</0>",
+"<0>Total land</0>": "<0>Jami yer</0>",
+"<0>Industrial land in total, hectares by district</0>": "<0>Sanoat yerlarining umumiy maydoni, tumanlar böyiça, gektar</0>",
+"<0>Tap a district on the map for details.</0>": "<0>Tafsilotlar uçun xaritadagi tumanni bosing.</0>"
 }

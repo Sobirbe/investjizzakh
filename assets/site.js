@@ -47,3 +47,50 @@ if(form){form.hidden=false;const st=document.getElementById('status');
  document.getElementById('copy').addEventListener('click',()=>{if(!valid())return;const no=()=>st.textContent=T.copyfail;
   navigator.clipboard?navigator.clipboard.writeText(text()).then(()=>st.textContent=T.copied,no):no()})}
 })();
+(function(){
+const $=(s,r=document)=>[...r.querySelectorAll(s)],lang=document.documentElement.lang,ui=$('#ui li').map(x=>x.textContent);
+const [hide,sortBy,original,details,availBtn,totalBtn,totalTitle,tapHint]=ui,comma=lang==='ru'||lang==='uz';
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const num=t=>{t=t.replace(/[≈$%\s]/g,'');t=comma?t.replace(',','.'):t.replace(/,/g,'');return /^-?\d/.test(t)?parseFloat(t):NaN};
+const sb=document.querySelector('.srcbtn');
+if(sb&&!document.body.classList.contains('keepsrc')&&document.querySelector('main a.src')){const show=sb.textContent;
+ // hide the brackets, commas and stray full stops left around a hidden source link
+ const wrap=(node,from,to)=>{const r=document.createRange();r.setStart(node,from);r.setEnd(node,to);r.surroundContents(el('span','x'))};
+ $('main a.src').forEach(a=>{const p=a.previousSibling,n=a.nextSibling;
+  if(n&&n.nodeType===3&&/^[)）]/.test(n.data)&&p&&p.nodeType===3){const m=p.data.match(/\s*[(（]$/);
+   if(m){wrap(n,0,1);wrap(p,m.index,p.data.length)}else{const c=p.data.match(/[,，、]\s*$/);if(c)wrap(p,c.index,p.data.length)}}
+  else if(n&&n.nodeType===3&&/^[.。]/.test(n.data)){let q=a.previousSibling;while(q&&(q.nodeType===3?!q.data.trim():q.matches('a.src')))q=q.previousSibling;if(!q)wrap(n,0,1)}});
+ const set=on=>{document.body.classList.toggle('hidesrc',!on);sb.textContent=on?hide:show;sb.setAttribute('aria-pressed',on)};set(false);sb.hidden=false;sb.addEventListener('click',()=>set(document.body.classList.contains('hidesrc')))}
+$('main table').forEach(t=>{const body=t.tBodies[0],head=t.tHead&&t.tHead.rows[0];if(!head||!body)return;const rows=[...body.rows];
+ if(rows.length>=4&&!t.dataset.plot?.startsWith('rows')){
+  const ths=[...head.cells],names=ths.map(h=>h.textContent);let sel;
+  const sort=(i,dir)=>{const val=r=>r.cells[i].textContent.trim(),order=i<0?rows:[...rows].sort((a,b)=>{const x=num(val(a)),y=num(val(b));
+     if(isNaN(x)&&isNaN(y))return dir*val(a).localeCompare(val(b),lang);if(isNaN(x))return 1;if(isNaN(y))return -1;return dir*(x-y)});
+   order.forEach(r=>body.appendChild(r));ths.forEach((h,k)=>h.setAttribute('aria-sort',k===i?(dir>0?'ascending':'descending'):'none'))};
+  ths.forEach((h,i)=>{if(h.classList.contains('s'))return;const b=el('button','sortbtn',names[i]);b.type='button';h.textContent='';h.appendChild(b);
+   b.addEventListener('click',()=>sort(i,h.getAttribute('aria-sort')==='ascending'?-1:1))});
+  if(t.classList.contains('data')&&!t.classList.contains('opps')){const lab=el('label','sortsel',sortBy+' ');sel=el('select');sel.add(new Option(original,'-1'));
+   names.forEach((n,i)=>{if(!ths[i].classList.contains('s')){sel.add(new Option(n+' ↑',i+':1'));sel.add(new Option(n+' ↓',i+':-1'))}});
+   sel.addEventListener('change',()=>{const [i,d]=sel.value.split(':');sort(+i,+d||1)});lab.appendChild(sel);t.before(lab)}}
+ const mode=t.dataset.plot;if(!mode)return;
+ const cells=[...head.cells].map(h=>h.textContent),label=r=>r.cells[0].textContent;
+ const series=mode==='cols'?cells.slice(1).map((n,i)=>({name:n,pts:()=>rows.map(r=>[label(r),r.cells[i+1].textContent])}))
+  :rows.map(r=>({name:label(r),pts:()=>cells.slice(1).map((n,i)=>[n,r.cells[i+1].textContent])}));
+ const box=el('div','plot'),tabs=el('div','tabs'),bars=el('ul','bars');box.append(tabs,bars);
+ const draw=k=>{[...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const pts=series[k].pts(),max=Math.max(...pts.map(p=>num(p[1])||0));bars.textContent='';
+  pts.forEach((p,i)=>{const li=el('li',mode==='rows'&&i===0?'me':''),track=el('span','track'),fill=el('i');fill.style.width=(max?Math.max(0,num(p[1])||0)/max*100:0)+'%';track.appendChild(fill);
+   li.append(el('span','',p[0]),track,el('b','',p[1]));bars.appendChild(li)})};
+ series.forEach((x,i)=>{const b=el('button','',x.name);b.type='button';b.addEventListener('click',()=>draw(i));tabs.appendChild(b)});
+ const charts=mode==='cols'&&document.querySelector('.charts');if(charts){charts.textContent='';charts.className='';charts.appendChild(box)}else t.before(box);draw(0)});
+$('svg.choro').forEach(svg=>{const marks=$('a[data-z]',svg),title=svg.previousElementSibling,free=title.textContent;
+ const panel=el('div','zinfo');panel.setAttribute('role','status');panel.textContent=tapHint;
+ const switcher=el('div','tabs');[[availBtn,'free'],[totalBtn,'total']].forEach(([name,key],i)=>{const b=el('button','',name);b.type='button';b.setAttribute('aria-pressed',!i);
+  b.addEventListener('click',()=>{[...switcher.children].forEach(x=>x.setAttribute('aria-pressed',x===b));title.textContent=i?totalTitle:free;
+   marks.forEach(a=>{const v=+a.dataset[key];a.setAttribute('class',v>=600?'d3':v>=200?'d2':'d1');const n=v.toFixed(1);svg.querySelector('text.big[data-z="'+a.dataset.z+'"]').textContent=comma?n.replace('.',','):n})});switcher.appendChild(b)});
+ title.after(switcher);svg.after(panel);
+ const row=z=>document.getElementById('zone-'+z);
+ const pick=a=>{marks.forEach(m=>{m.classList.toggle('sel',m===a);row(m.dataset.z)?.classList.toggle('sel',m===a)});
+  const link=el('a','',details);link.href=a.getAttribute('href');panel.textContent='';panel.append(el('p','',a.getAttribute('aria-label')),link)};
+ marks.forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();pick(a)});a.addEventListener('mouseenter',()=>pick(a));a.addEventListener('focus',()=>pick(a));
+  row(a.dataset.z)?.addEventListener('mouseenter',()=>pick(a));row(a.dataset.z)?.addEventListener('click',()=>pick(a))})});
+})();
