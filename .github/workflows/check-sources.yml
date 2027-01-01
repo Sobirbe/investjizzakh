@@ -1,0 +1,15 @@
+name: Check source links
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+  push:
+    paths: ["data/sources.json", "build/check_sources.py", ".github/workflows/check-sources.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build/check_sources.py

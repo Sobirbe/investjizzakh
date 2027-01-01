@@ -11,3 +11,29 @@ Independent guide to investing in Jizzakh region. Not an official government web
 The enquiry address is `CONTACT` in `build/build.py`. Photos load from Wikimedia Commons; map tiles from OpenStreetMap.
 
 `data/districts.json` holds simplified district outlines from the Ochiq Tuman boundary file: © OpenStreetMap contributors, ODbL 1.0, with HDX COD-AB (CC BY-IGO) and pdlpad/SOATO (CC BY 4.0) components. Not official boundaries.
+
+## How to update the site
+
+Edit files in `data/` or `build/`, never the generated pages in `en/`, `ru/`, `uz/`, `zh/`. Then:
+
+```
+pip install beautifulsoup4
+python3 build/build.py
+python3 build/validate.py
+```
+
+| Task | Where |
+|---|---|
+| Add an investment project | `data/opportunities.json` (`items`; title, capacity and note carry all four languages) |
+| Update a headline figure | `data/indicators.json`, with its source key |
+| Update regional statistics | `data/regional.json` |
+| Add a source | `data/sources.json`: link, name, publication date, date checked |
+| Update tax or legal text | the `costs` page in `build/build.py`; tax bands are also in `relief()` in `assets/calc.js` |
+| Add an investor | `data/investors.json`, and a location in `data/points.json` if one is verified |
+| Update a zone | `data/zones.json` |
+| Add a translation | `data/i18n/ru.json`, `uz.json`, `zh.json`, keyed by the English text |
+| Add a photograph | the photo list in `build/build.py`; use licensed photos and name the author |
+
+Publishing: push to `main`; GitHub Pages deploys it. Check the "pages build and deployment" run under Actions, then open the site.
+
+Source links are checked on the 1st of each month by the "Check source links" workflow. It reports failures and changes nothing.
