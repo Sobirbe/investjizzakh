@@ -225,7 +225,7 @@ STAGES = "".join(f'<div><b>{n}</b><h3>{h}</h3><p>{t}</p></div>' for h,n,t in [
 page("opportunities", "Investment projects in Jizzakh: announced and under implementation", "Projects listed for Jizzakh region by decree PQ-35 and recent announcements, with sector, district, cost and source. Not offers to invest.",
 head("Opportunities", "Projects named for Jizzakh in a presidential decree or a recent announcement. None is confirmed as open to new investors: ask before you plan around one.") +
 f'''<section id="stages"><h2>Where the projects stand</h2><div class="stages">{STAGES}</div><p class="warn">{LATE} of the {DECREE} decree projects were due to be commissioned by the end of 2026. We found no report that clearly confirms any of them is operating.</p></section>
-<section id="reports"><h2>What public reports say</h2><p>We searched news and official sites for {sum(1 for o in OPP["items"] if o["searched"])} of the 31 projects on 1 January 2027. Reports exist for these. The others have no finding yet.</p>{table(["Project","What was reported","Source"],[[f'<a href="{o["id"].lower()}/">{e(o["title"][0])}</a>', e(o["report"][0]), src(*o["report_src"])] for o in OPP["items"] if o["report"]])}</section>
+<section id="reports"><h2>What public reports say</h2><p>We searched news and official sites for all {len(OPP["items"])} projects on 1 January 2027 and found reports for {sum(1 for o in OPP["items"] if o["report"])}. Some may concern a different plant; the text says so. Nothing was found for the other {sum(1 for o in OPP["items"] if not o["report"])}.</p>{table(["Project","What was reported","Source"],[[f'<a href="{o["id"].lower()}/">{e(o["title"][0])}</a>', e(o["report"][0]), src(*o["report_src"])] for o in OPP["items"] if o["report"]])}</section>
 <section class="white"><h2>All listed projects</h2><p>Decree PQ-35 of 30 January 2026 lists 99 projects for 2026 and 2027, worth about $2.56 billion, with 25,142 planned jobs. We show a selection of the larger or more specific ones, plus newer announcements. {src("pq35")}</p>
 <form id="filters" class="filters" hidden><label>Search<input type="search" name="q"></label>
 {select("sector","Sector",used("sector","sectors"))}{select("district","District",used("district","districts"))}
@@ -443,7 +443,7 @@ f'''<section id="about"><h2>About this guide</h2><p>An independent guide to inve
 ["ADM Jizzakh brands","Earlier text named Kia, Chery and Haval; the cited article names Chery, Haval and Changan. Brands are left out."],
 ["JAH (automotive wiring)","Removed: the article previously cited does not mention the company."],
 ["Waste-to-energy output","The source gives 110 million kWh with a unit error and does not say it is per year."],
-["Landfill gas project","A May 2023 announcement gave a $6.6 million grant; the October 2024 agreement gives $6.2 million over four years. No completion date is confirmed."]])}</section>
+["Landfill gas project","A May 2023 announcement gave a $6.6 million grant; the October 2024 agreement gives $6.2 million over four years. A January 2025 report says work would run until December 2026. Completion is not confirmed."]])}</section>
 <section><h2>All sources</h2>{table(["Source","Published","Last checked"],srows)}<p class="meta">Last update: 1 January 2027.</p></section>''')
 
 # ---------- 404, other languages, sitemap

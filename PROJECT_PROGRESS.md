@@ -106,3 +106,9 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - No report clearly confirms that a decree project is operating. JZ-M12 moved to "Under implementation".
 - Gazeta.uz, Spot, Kun.uz, Podrobno and Yangi O'zbekiston reports were read as search extracts only.
 - A letter to the regional administration is drafted but on hold.
+
+## Project status search, second part, 1 January 2027 (branch project-status-2, not merged)
+- All 31 projects searched: reports for 18, nothing for 13 (JZ-M20, S3, S49, M30, M15, M17, S12, S20, S37, S29, M26, S11, S6).
+- No decree project is clearly confirmed as operating. Possible matches needing confirmation: JZ-S52 (BYD Yuan Up), JZ-S18 (Zarbdor cotton plant), JZ-M22 (Zomin appliances).
+- JZ-A6 now placed in Sharaf Rashidov district (UzA, 24 January 2025).
+- Avtoelon and Zarbdor administration reports were read as search extracts only.
