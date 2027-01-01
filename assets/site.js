@@ -11,6 +11,13 @@ if(data&&window.L){
  $('[data-p]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p,p=P[i];map.setView([p[0],p[1]],11);
   const d=document.createElement('div');d.textContent=b.dataset.n+', '+p[2].split(':')[0]+T.approx;marks[i].setPopupContent(d).openPopup();el.scrollIntoView({block:'center'})}));
 }else $('[data-p]').forEach(b=>b.hidden=true);
+const btn=document.querySelector('.menubtn'),hd=document.querySelector('header'),dd=[...$('nav details')];
+btn.hidden=false;hd.classList.add('js');
+const shut=keep=>dd.forEach(d=>{if(d!==keep)d.open=false});
+btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',hd.classList.toggle('open')));
+dd.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)shut(d)}));
+document.addEventListener('click',e=>{if(!e.target.closest('nav details'))shut();if(e.target.closest('nav a')){shut();hd.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=dd.find(x=>x.open);if(d){shut();d.querySelector('summary').focus()}else if(hd.classList.contains('open')){hd.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 const f=document.getElementById('filters');
 if(f){f.hidden=false;const items=[...$('.firms li')],count=document.getElementById('count');
  const rows=[...$('.coords li')].map(li=>({li,i:+li.dataset.i,span:li.firstElementChild,full:li.firstElementChild.textContent}));

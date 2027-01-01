@@ -8,7 +8,7 @@ from i18n import units, encode, norm, letters, ATTRS
 R = Path(__file__).resolve().parent.parent
 CODES = {"en": "en", "ru": "ru", "uz": "uz", "zh": "zh-Hans"}
 NAMES = {"en": "English", "ru": "Русский", "uz": "Özbekça", "zh": "中文"}
-SLUGS = ["", "land", "investors", "sectors", "costs", "invest", "sources"]
+SLUGS = ["", "why", "land", "investors", "sectors", "costs", "invest", "sources"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 RU_M = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 RU_N = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()

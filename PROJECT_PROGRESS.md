@@ -13,12 +13,13 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 - Zone districts inferred from zone names; FEZ sites not placed
 - Sharaf Rashidov zone area conflicts between sources (158 vs 118 ha)
 - Translations not checked by native speakers
-- Home page leads with land, not with why invest, opportunities and how to set up
+- No licensed industrial photo of Jizzakh, so the hero shows the district map
+- Average-age figure left out: source page could not be re-opened
 
 ## Checklist (full brief: INVEST_JIZZAKH_2_MASTER_PLAN.md)
 - [x] Record baseline; first-pass benchmarks (BENCHMARKS.md, one page per site)
 
-### Phase 1: critical corrections (branch invest-2.0, not yet merged)
+### Phase 1: critical corrections (merged and live)
 - [x] Water-use tax relief corrected against ORQ-1108 (lex.uz/ru/docs/7951016)
 - [x] "Free land" wording replaced with "reported available"
 - [x] Country filter uses arrays; BYD appears under China + Automotive
@@ -30,5 +31,13 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 - [ ] Re-open every source link
 - [ ] Native-speaker check of translations
 
+### Phase 2: strategic redesign (branch invest-2.0, awaiting approval to merge)
+- [x] Grouped navigation with mobile menu; works without JavaScript
+- [x] Why Jizzakh page with definitions and limits
+- [x] Homepage: actions, sourced figures, reasons, announced projects, companies, costs, resources
+- [x] Four languages; tested for overflow, menus, filters and links
+- [ ] Opportunities section enters navigation with phase 3
+- [ ] Regional comparison (phase 4)
+
 ### Next
-Phase 2 redesign and seven-section navigation, then phases 3 to 7.
+Phase 3: opportunities database.

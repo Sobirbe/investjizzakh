@@ -9,7 +9,13 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("land","Land and zones"),("investors","Investors"),("sectors","Sectors"),("costs","Costs and incentives"),("invest","How to invest"),("sources","Sources")]
+PAGES = [("why","Why Jizzakh"),("sectors","Sectors"),("land","Land and zones"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
+NAV = [("Why Jizzakh", ("why","investors"), [("why/","Overview"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
+ ("Sectors", ("sectors",), [("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
+ ("Map and land", ("land",), [("land/","Zones and available land"),("investors/#investor-map","Investor map")]),
+ ("Costs and incentives", ("costs",), [("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
+ ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
+ ("About", ("sources",), [("sources/#about","About this guide"),("sources/","Sources and method")])]
 
 def src(*ks):
     return " ".join(f'<a class="src" href="{e(S[k][0])}" target="_blank" rel="noopener">{e(S[k][1])}, {e(S[k][2])}</a>' for k in ks)
@@ -48,8 +54,11 @@ def table(head, rows, cls="data"):
 
 def mapblock(idx):
     items = "".join(f"<li data-i=\"{i}\"><span>{e(P[i][2])}</span><span>{P[i][0]:.2f}° N, {P[i][1]:.2f}° E</span></li>" for i in idx)
-    return f'<div class="mapwrap"><div id="map" role="region" aria-label="Map of investors, approximate locations"><p>The map needs a connection. Locations are listed below it.</p></div><ol class="coords">{items}</ol><p class="meta">Locations are approximate, mostly at town or district level. The Cengiz point is from {src("gem")}.</p></div>'
+    return f'<div class="mapwrap" id="investor-map"><div id="map" role="region" aria-label="Map of investors, approximate locations"><p>The map needs a connection. Locations are listed below it.</p></div><ol class="coords">{items}</ol><p class="meta">Locations are approximate, mostly at town or district level. The Cengiz point is from {src("gem")}.</p></div>'
 
+IND = load("indicators.json")
+def numbers():
+    return '<div class="nums">' + "".join(f'<div><b>{x["value"]}</b><h3>{x["label"]}</h3><p>{x["period"]}</p><p class="meta">{tag(x["status"])} {src(x["src"])}</p></div>' for x in IND) + '</div>'
 def firms(lst, h="h2", filt=True):
     out = ""
     for x in lst:
@@ -65,7 +74,9 @@ def page(slug, title, desc, body, maps=False):
     up = "../../" if slug else "../"
     home = "../" if slug else "./"
     link = lambda s: (f"../{s}/" if slug else f"{s}/")
-    nav = "".join(f'<a href="{link(s)}"{" aria-current=\"page\"" if s==slug else ""}>{n}</a>' for s,n in PAGES)
+    href = lambda h: ("../" if slug else "") + h
+    cur = lambda h: ' aria-current="page"' if h == f"{slug}/" else ""
+    nav = "".join(f'<details{" class=\"on\"" if slug in on else ""}><summary>{n}</summary><ul>' + "".join(f'<li><a href="{href(h)}"{cur(h)}>{t}</a></li>' for h,t in items) + '</ul></details>' for n,on,items in NAV)
     url = f"{BASE}en/{slug + '/' if slug else ''}"
     leaf_css = f'<link rel="stylesheet" href="{up}assets/vendor/leaflet.css">' if maps else ""
     leaf_js = f'<script id="pts" type="application/json">{json.dumps(P)}</script><script src="{up}assets/vendor/leaflet.js"></script>' if maps else ""
@@ -78,7 +89,7 @@ def page(slug, title, desc, body, maps=False):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
-<nav aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Ask a question</a></header>
+<button type="button" class="menubtn" aria-expanded="false" aria-controls="nav" hidden>Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
 <main id="main">
 {body}
 </main>
@@ -93,26 +104,55 @@ def head(h1, lead): return f'<div class="pagehead"><h1>{h1}</h1><p class="lead">
 WARN = f'<p class="warn">{tag("Unconfirmed")} The ministry brochure carries no date, and we have no verified list of individual plots. Confirm availability with the zone directorate.</p>'
 
 # ---------- home
-page("", "Invest in Jizzakh: zone land, investors and costs (independent guide)",
- "Independent guide to investing in Jizzakh, Uzbekistan: reported available land by zone, foreign investors already there, wages, energy tariffs and contacts, with sources.",
-f'''<section class="top" id="land">
- <div class="intro"><h1>Where can you build in Jizzakh?</h1>
-  <p class="lead">Five economic and industrial zones list <strong>{ha(free)} of {ha(total)} hectares</strong> as reported available. Most of it is outside the main free economic zone.</p>
-  <ul class="routes"><li><a href="land/">Find a site</a></li><li><a href="investors/">See who is here</a></li><li><a href="invest/#enquiry">Ask about a plot</a></li></ul>{WARN}</div>
- <div class="plan">{choropleth("land/")}{ztable()}{ZNOTE}</div>
-</section>
-<section class="figures" aria-label="Investment results and targets">
- <div><b>$1.4bn</b><p>Foreign investment used in the region over the year reported in January 2026</p><p class="meta">{tag("Actual")} {src("pres")}</p></div>
+ANNOUNCED = table(["Project","What was announced","Classification","Source"],[
+["Zomin industrial zone","600 ha with Vietnamese partners, about $1bn and 3,000 jobs",tag("Announced"),src("reg")],
+["Agro-industrial complex","$140 million, discussed with Shaanxi Orange Industrial",tag("Announced"),src("orange")],
+["Municipal waste-to-energy","$130 million, CCECC and Cevia Enviro, Sharaf Rashidov district",tag("Announced"),src("wte")]])
+def why_row(h, text, check, link, label):
+    return f'<div class="sec"><h3>{h}</h3><p>{text}</p><p class="meta">{check}<br><a href="{link}">{label}</a></p></div>'
+WHY = lambda p: (
+ why_row("Industry is growing", f"Industrial output rose 13.1% in January to September 2026, the fastest among Uzbekistan's regions. {src('ind26')}", "Check which branches and firms drove the rise.", p+"why/#numbers", "See the figures") +
+ why_row("Vehicle assembly is here", f"BYD and ADM Jizzakh assemble vehicles in the region. {src('byd','adm')}", "Check what they will buy from local suppliers.", p+"sectors/#auto", "Auto and EV parts") +
+ why_row("Between Tashkent and Samarkand", f"Jizzakh city is 180 km from Tashkent and 90 km from Samarkand. {src('loc')}", "Uzbekistan is landlocked: price freight to your market.", p+"why/#transport", "Transport") +
+ why_row("New power capacity", f"Solar plants by Huadian and Masdar and a gas power plant by Cengiz operate in the region. {src('hua','infra','cenlive')}", "Capacity at your plot is not published.", p+"land/", "Land and zones"))
+page("", "Invest in Jizzakh: sectors, sites and operating costs (independent guide)",
+ "Independent guide to investing in Jizzakh region, Uzbekistan: regional figures, sectors, industrial sites, operating costs and contacts, with sources.",
+f'''<section class="top hero"><div class="intro"><h1>Invest in Jizzakh</h1>
+  <p class="lead">Compare sectors, industrial sites and operating costs in Jizzakh region, Uzbekistan, with a source for every figure.</p>
+  <ul class="routes"><li><a href="sectors/">Explore sectors</a></li><li><a href="land/">Find an industrial site</a></li><li><a href="costs/">Compare operating costs</a></li></ul>
+  <p><a href="invest/#contacts">Contact investment representatives</a></p></div>
+ <div class="plan">{choropleth("land/")}<p><a href="land/">Open zones and available land</a></p></div></section>
+<section class="white" id="numbers"><h2>Jizzakh in numbers</h2>{numbers()}<p><a href="why/#numbers">Definitions and notes</a></p></section>
+<section><h2>Why Jizzakh</h2>{WHY("")}<p><a href="why/#limits">Limits to check before you decide</a></p></section>
+<section class="white"><h2>Announced projects</h2><p class="meta">Announcements, not offers open to investors. Terms are not published.</p>{ANNOUNCED}</section>
+<section class="figures two" aria-label="Investment targets">
  <div class="goal"><b>$6.3bn</b><p>Foreign investment the region aims to attract in 2027</p><p class="meta">{tag("Target")} {src("reg")}</p></div>
- <div class="goal"><b>80</b><p>Projects planned for 2027, worth about $455m, with 18,800 jobs. A separate list from the $6.3bn target.</p><p class="meta">{tag("Planned")} {src("reg")}</p></div>
-</section>
-<section class="here"><div><h2>Who is already here</h2>{firms([x for x in I if x["status"]=="Operating"], "h3")}<p><a href="investors/">All investors and planned projects</a></p></div>{mapblock([0,1,2,3,4])}</section>
+ <div class="goal"><b>80</b><p>Projects planned for 2027, worth about $455m, with 18,800 jobs. A separate list from the $6.3bn target.</p><p class="meta">{tag("Planned")} {src("reg")}</p></div></section>
 <section class="white"><h2>Three sectors to look at first</h2><p class="meta">Our analytical suggestion, not an official list.</p>
  <div class="sec"><h3>Auto and EV parts</h3><p>BYD and ADM Jizzakh assemble vehicles in the region.</p><p><a href="sectors/#auto">What to check first</a></p></div>
  <div class="sec"><h3>Agro-processing</h3><p>7,000 ha of new orchards and vineyards are planned for 2027. {src("reg")}</p><p><a href="sectors/#agro">What to check first</a></p></div>
  <div class="sec"><h3>Electrical equipment and renewables</h3><p>Solar plants by Huadian and Masdar and a gas power plant by Cengiz operate in the region.</p><p><a href="sectors/#energy">What to check first</a></p></div></section>
+<section class="here"><div><h2>Companies operating in Jizzakh</h2>{firms([x for x in I if x["status"]=="Operating"], "h3")}<p><a href="investors/">All investors and planned projects</a></p></div>{mapblock([0,1,2,3,4])}</section>
+<section class="white"><h2>Operating costs</h2>{table(["Item","Value","Source"],[["Average monthly wage, Jizzakh","5.51 million soum",src("wage")],["Business electricity, base tariff, per kWh","1,100 soum",src("tar")],["Business natural gas, per m³","2,000 soum",src("tar")]])}<p><a href="costs/">All costs, taxes and incentives</a></p></section>
+<section><h2>Investor resources</h2><ul class="res"><li><a href="invest/">Steps, documents and visas</a></li><li><a href="why/">Regional profile</a></li><li><a href="sectors/">Sector notes</a></li><li><a href="land/">Industrial zone information</a></li><li><a href="sources/">Method and sources</a></li></ul></section>
 <section class="askbox"><div><h2>Ask a question</h2><p>Send your sector, land and power needs to the Jizzakh free economic zone directorate. This site stores nothing, and we cannot guarantee a reply.</p></div>
  <div><p class="actions"><a class="btn" href="invest/#enquiry">Write an enquiry</a></p><p><a href="tel:+998722215303">{PHONE}</a><br>{CONTACT}</p></div></section>''', maps=True)
+
+# ---------- why
+page("why", "Why Jizzakh: regional figures, strengths and limits", "Jizzakh region's economy in figures, the evidence for investing there, workforce, transport and the limits to check.",
+head("Why Jizzakh", "The evidence for the region, and what it does not yet show.") +
+f'''<section id="overview">{WHY("../")}</section>
+<section class="white" id="numbers"><h2>Region in numbers</h2>{numbers()}
+<h3>Definitions</h3>{table(["Indicator","What it measures"],[[x["label"], x["def"]] for x in IND])}
+<p>Industry rose from 9.1% to 18.8% of gross regional product; the source gives no start and end years. {src("pres")}</p></section>
+<section id="workforce"><h2>Workforce</h2><ul><li>Average monthly wage of 5.51 million soum in January to September 2026. {src("wage")}</li><li>Jizzakh Polytechnic's engineering faculty trains about 300 specialists a year. {src("infra")}</li></ul><p class="warn">Labour force, vocational enrolment and skills by district are not yet collected here.</p></section>
+<section class="white" id="transport"><h2>Transport</h2>{table(["Route","Distance","Source"],[["Jizzakh city to Tashkent","180 km",src("loc")],["Jizzakh city to Samarkand","90 km",src("loc")]])}<p class="warn">Rail sidings, freight terminals, transit times and border crossing costs are not yet collected here.</p></section>
+<section id="limits"><h2>Limits to check</h2><ul>
+<li>Only 6.0 ha is reported available in the Jizzakh free economic zone.</li>
+<li>Most reported available land is in small industrial zones, which may not carry zone tax relief.</li>
+<li>Power, gas and water capacity by plot is not published.</li>
+<li>Uzbekistan is landlocked, so exports cross at least one other country.</li>
+<li>No water-use tax relief is given to new participants.</li></ul></section>''')
 
 # ---------- land
 page("land", "Land and industrial zones in Jizzakh: reported available land by zone", "Total and reported available land in five economic and industrial zones of Jizzakh region, how plots are allocated, and what is planned.",
@@ -167,7 +207,7 @@ f'''<section class="white"><h2>Wages, energy and distance</h2>{table(["Item","Va
 ["Business electricity, base tariff, per kWh","1,100 soum","≈$0.09",src("tar")],["Large industrial users, semi-peak hours, per kWh","about 733 soum","≈$0.06",src("tou")],
 ["Business natural gas, per m³","2,000 soum","≈$0.17",src("tar")],["Jizzakh city to Tashkent","180 km","",src("loc")],["Jizzakh city to Samarkand","90 km","",src("loc")]])}
 <p class="meta">Converted at 12,084 soum per dollar. {src("fx")}. Under the September 2026 time-of-use change, night hours are charged at the standard rate; the source does not state the start date.</p></section>
-<section><h2>Main tax rates in 2027</h2>{table(["Tax","Rate","Source"],[["Corporate income tax","15%",src("tax27")],["VAT","12%",src("tax27")],["Personal income tax","12%",src("tax27")],["Social tax (non-budget employers)","12%",src("soc27")]])}<p class="meta">Fixed land and property tax rates are indexed by 6% from 1 January 2027. {src("tax27")}</p></section>
+<section id="taxes"><h2>Main tax rates in 2027</h2>{table(["Tax","Rate","Source"],[["Corporate income tax","15%",src("tax27")],["VAT","12%",src("tax27")],["Personal income tax","12%",src("tax27")],["Social tax (non-budget employers)","12%",src("soc27")]])}<p class="meta">Fixed land and property tax rates are indexed by 6% from 1 January 2027. {src("tax27")}</p></section>
 <section class="white" id="incentives"><h2>Free economic zone participants</h2><p>Three separate rules with different bands. Do not mix them.</p>
 <h3>Land and property tax exemption</h3>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 5 million","5"],["$5 to 10 million","7"],["Over $10 million","10"]])}<p class="meta">{src("faq","gide")}</p>
 <h3>Profit tax: depends on when you got participant status</h3>{table(["Investment","Status before 1 April 2026: profit tax exemption","Status from 1 April 2026: accelerated depreciation instead"],[["$3 to 5 million","3 years","for 3 years"],["$5 to 15 million","5 years","for 5 years"],["$15 million or more","10 years","for 10 years"]])}<p class="meta">{src("bux","pwc")}</p>
@@ -175,7 +215,7 @@ f'''<section class="white"><h2>Wages, energy and distance</h2>{table(["Item","Va
 <p class="warn">Water-use tax: no new relief from 1 January 2026. Participants already using it keep it until it expires. {src("orq1108")}</p></section>
 <section><h2>Direct private foreign investment outside the zones</h2><p>Tax Code article 471 gives exemption from land and property taxes in approved sectors. Water-use tax was removed from this relief on 1 January 2026; companies already using it keep it until it expires.</p>{table(["Investment","Years"],[["$300,000 to $3 million","3"],["$3 to 10 million","5"],["Over $10 million","7"]])}
 <p>Main conditions: outside Tashkent city and region (Jizzakh qualifies); foreign share of at least 33%, or 15% in a joint-stock company; freely convertible currency or new modern equipment; at least half of the saved money reinvested.</p><p class="meta">{src("gide","orq1108")}. Band edges are as the guide states them; confirm which band applies to an exact threshold amount.</p></section>
-<section class="white"><h2>Investor guarantees</h2>{table(["Guarantee","What the law says","Article"],[["Moving money","Free transfer after taxes; it can be suspended in listed cases such as insolvency or a court ruling","17"],["Stability","For 10 years, later changes that worsen listed conditions do not apply; national-security exceptions","19"],["Expropriation","No nationalisation; expropriation only in emergencies, with compensation","21"]])}<p class="meta">{src("zru")}</p></section>''')
+<section class="white" id="guarantees"><h2>Investor guarantees</h2>{table(["Guarantee","What the law says","Article"],[["Moving money","Free transfer after taxes; it can be suspended in listed cases such as insolvency or a court ruling","17"],["Stability","For 10 years, later changes that worsen listed conditions do not apply; national-security exceptions","19"],["Expropriation","No nationalisation; expropriation only in emergencies, with compensation","21"]])}<p class="meta">{src("zru")}</p></section>''')
 
 # ---------- invest
 F = lambda n,l,t="text",req=False,full=False: f'<label class="{"full" if full else ""}">{l}{" (required)" if req else ""}' + (f'<textarea name="{n}" rows="4"{" required" if req else ""}></textarea>' if t=="area" else f'<input name="{n}" type="{t}"{" required" if req else ""}{" min=\"0\" step=\"any\"" if t=="number" else ""}>') + '<span class="err" aria-live="polite"></span></label>'
@@ -195,16 +235,16 @@ f'''<section class="split"><div><h2>Steps</h2><ol class="steps">
 <div><h2>Documents</h2><ul><li>Passport of the founder or representative, with power of attorney if needed.</li><li>Company registration documents; the registration service lists them by company type.</li><li>Feasibility study or business plan for a zone application.</li><li>Full zone application list: <strong>not published here, ask the directorate</strong>.</li></ul>
 <p>For help from the investment promotion agency, its FAQ asks for an English business plan, presentations in Uzbek and English, project cost above $1 million and more than half of the initial cost from the owner's funds. {src("faq")}</p>
 <h2>Visas</h2><p>Many nationalities can enter without a visa, usually for 30 days; others can use e-visa.gov.uz. Foreigners must register their place of stay within 3 working days. Check current rules before travel. {src("faq")}</p>
-<h2>Contacts</h2><p><strong>Jizzakh free economic zone directorate</strong><br><a href="tel:+998722215303">{PHONE}</a><br>{CONTACT}<br><a href="https://fezjizzakh.uz/" target="_blank" rel="noopener">fezjizzakh.uz</a></p>
+<h2 id="contacts">Contacts</h2><p><strong>Jizzakh free economic zone directorate</strong><br><a href="tel:+998722215303">{PHONE}</a><br>{CONTACT}<br><a href="https://fezjizzakh.uz/" target="_blank" rel="noopener">fezjizzakh.uz</a></p>
 <p><strong>Investment promotion agency</strong><br><a href="tel:+998712020210">+998 71 202 02 10</a> {src("agency")}</p></div></section>
 <section class="white" id="enquiry"><h2>Send an enquiry</h2><p>The form opens a prefilled message in your email app, addressed to {CONTACT}. Nothing is stored on this site, and we cannot guarantee a reply.</p>
 <noscript><p><a class="btn" href="{MAIL}">Open email template</a></p></noscript>
 <form id="enq" class="enq" data-to="{CONTACT}" novalidate hidden>{form}<div class="full actions"><button class="btn" type="submit">Open in email</button><button type="button" id="copy">Copy text</button><span id="status" role="status"></span></div></form></section>''')
 # ---------- sources
 srows = [[f'<a href="{e(v[0])}" target="_blank" rel="noopener">{e(v[1])}</a>', e(v[2]), e(v[3])] for v in S.values()]
-page("sources", "Sources and method: Invest in Jizzakh", "All sources used on this site, when they were checked, and where they disagree.",
-head("Sources and method", "Each figure is marked as actual, target, planned or unconfirmed, and linked to where it comes from.") +
-f'''<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
+page("sources", "About and sources: Invest in Jizzakh", "All sources used on this site, when they were checked, and where they disagree.",
+head("About and sources", "Each figure is marked as actual, preliminary, target, planned or unconfirmed, and linked to where it comes from.") +
+f'''<section id="about"><h2>About this guide</h2><p>An independent guide to investing in Jizzakh region. It is not run, funded or approved by a government body.</p><p>Figures are taken from named sources. Where a figure is missing, the page says so. Where sources disagree, the disagreement is listed below.</p><p class="meta">Updated 1 January 2027: new navigation, Why Jizzakh page, water-use tax correction.</p></section>\n<section class="white"><h2>Where sources disagree or fall short</h2>{table(["Subject","Problem"],[
 ["Land by zone","The brochure with zone totals is undated. It says there are four zones but lists five."],
 ["Sharaf Rashidov zone","118 ha in a December 2025 report, 158 ha in the brochure."],
 ["Water-use tax","Some guides still list water-use relief. The text of law ORQ-1108 removes it for new cases from 1 January 2026, and that text is followed here."],
