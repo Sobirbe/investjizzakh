@@ -18,6 +18,14 @@ for x in I:
     if x["point"] is not None and not 0 <= x["point"] < len(P): bad.append(f"investor {x['name']}: unknown map point")
 for lat, lon, label in P:
     if not (39 < lat < 42 and 66 < lon < 70): bad.append(f"map point outside Jizzakh area: {label}")
+O = load("opportunities.json")
+ids = [o["id"] for o in O["items"]]
+bad += [f"duplicate opportunity: {i}" for i in set(ids) if ids.count(i) > 1]
+for o in O["items"]:
+    if o["src"] not in S: bad.append(f"{o['id']}: unknown source")
+    if o["sector"] not in O["sectors"] or o["district"] not in O["districts"]: bad.append(f"{o['id']}: unknown sector or district")
+    for f in ("title", "capacity", "note"):
+        if o[f] and (len(o[f]) != 4 or not all(o[f])): bad.append(f"{o['id']}: {f} needs four languages")
 keys = [set(load(f"i18n/{l}.json")) for l in ("ru", "uz", "zh")]
 bad += [f"translation missing in one language: {k[:70]}" for k in sorted(set().union(*keys) - set.intersection(*keys))]
 for page in R.glob("*/**/index.html"):

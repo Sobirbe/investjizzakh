@@ -8,7 +8,8 @@ from i18n import units, encode, norm, letters, ATTRS
 R = Path(__file__).resolve().parent.parent
 CODES = {"en": "en", "ru": "ru", "uz": "uz", "zh": "zh-Hans"}
 NAMES = {"en": "English", "ru": "Русский", "uz": "Özbekça", "zh": "中文"}
-SLUGS = ["", "why", "land", "investors", "sectors", "costs", "invest", "sources"]
+OPP = json.loads((R / "data" / "opportunities.json").read_text(encoding="utf-8"))
+SLUGS = ["", "why", "opportunities"] + ["opportunities/" + o["id"].lower() for o in OPP["items"]] + ["land", "investors", "sectors", "costs", "invest", "sources"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 RU_M = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 RU_N = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
@@ -56,8 +57,18 @@ def number(s, l):
         return s.replace(",", " ").replace(".", ",")
     return s
 
+def extra(l):
+    """Translations carried in data/opportunities.json."""
+    i = IDX[l]
+    pairs = list(OPP["sectors"].values()) + list(OPP["districts"].values())
+    for o in OPP["items"]:
+        pairs += [x for x in (o["title"], o["capacity"], o["note"]) if x]
+        if o["mahalla"]: pairs.append(o["mahalla"] + [o["mahalla"][0]])
+        pairs.append([o["id"]] * 4)
+    return {w.format(p[0]): w.format(p[i]) for p in pairs for w in ("{}", "<0>{}</0>")}
+
 def switcher(cur, slug):
-    up = "../../" if slug else "../"
+    up = "../" * (slug.count("/") + 2 if slug else 1)
     tail = slug + "/" if slug else ""
     return '<div class="lang">' + "".join(
         f'<a href="{up}{l}/{tail}" lang="{c}" hreflang="{c}"{" aria-current=\"true\"" if l == cur else ""}>{NAMES[l]}</a>'
@@ -75,6 +86,7 @@ def build(base, contact, missing):
             html = english
             if l != "en":
                 D = json.loads((R / "data" / "i18n" / f"{l}.json").read_text(encoding="utf-8"))
+                D = {**extra(l), **D}
                 def tr(s):
                     if s in D: return D[s]
                     d = date(s, l)

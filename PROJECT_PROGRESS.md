@@ -39,5 +39,14 @@ Baseline: `0cc89e5` (live on 1 January 2027).
 - [ ] Opportunities section enters navigation with phase 3
 - [ ] Regional comparison (phase 4)
 
+### Phase 3: opportunities database (branch invest-2.0, awaiting approval to merge)
+- [x] 31 records in data/opportunities.json: 24 from decree PQ-35 (lex.uz/docs/8028084, annex 1), 7 from announcements
+- [x] List with search, sector, district, cost and classification filters, sorting and reset
+- [x] A printable brief page for each record, in four languages
+- [ ] Filters for stage, infrastructure, partnership and verification: no data yet
+- [ ] No record is confirmed as seeking a partner; ask the region or ministry
+- [ ] Decree start dates in 2026 not checked for progress
+- [ ] Market data, utilities and competitors not researched (phase 4)
+
 ### Next
-Phase 3: opportunities database.
+Confirm with institutions which projects seek partners; then phase 4.

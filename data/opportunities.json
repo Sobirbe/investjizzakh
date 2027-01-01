@@ -1,0 +1,979 @@
+{
+ "sectors": {
+  "auto": [
+   "Automotive",
+   "Автомобильная промышленность",
+   "Avtomobilsozlik",
+   "汽车"
+  ],
+  "elec": [
+   "Electrical and machinery",
+   "Электротехника и машиностроение",
+   "Elektrotexnika va maşinasozlik",
+   "电气与机械"
+  ],
+  "agri": [
+   "Agriculture and food",
+   "Сельское хозяйство и продукты питания",
+   "Qişloq xöjaligi va oziq-ovqat",
+   "农业与食品"
+  ],
+  "text": [
+   "Textiles",
+   "Текстиль",
+   "Töqimaçilik",
+   "纺织"
+  ],
+  "mat": [
+   "Construction materials and mining",
+   "Стройматериалы и добыча",
+   "Quriliş materiallari va konçilik",
+   "建材与矿业"
+  ],
+  "chem": [
+   "Chemicals",
+   "Химия",
+   "Kimyo",
+   "化工"
+  ],
+  "energy": [
+   "Energy and environment",
+   "Энергетика и экология",
+   "Energetika va ekologiya",
+   "能源与环境"
+  ],
+  "tour": [
+   "Tourism",
+   "Туризм",
+   "Turizm",
+   "旅游"
+  ],
+  "multi": [
+   "Multi-sector",
+   "Несколько отраслей",
+   "Köp tarmoqli",
+   "综合"
+  ]
+ },
+ "districts": {
+  "city": [
+   "Jizzakh city",
+   "г. Джизак",
+   "Jizzax şahri",
+   "吉扎克市"
+  ],
+  "rash": [
+   "Sharaf Rashidov",
+   "Шараф-Рашидовский",
+   "Şarof Raşidov",
+   "沙拉夫·拉希多夫区"
+  ],
+  "zomin": [
+   "Zomin",
+   "Зааминский",
+   "Zomin",
+   "佐明区"
+  ],
+  "forish": [
+   "Forish",
+   "Фаришский",
+   "Foriş",
+   "法里什区"
+  ],
+  "gallaorol": [
+   "Gallaorol",
+   "Галляаральский",
+   "Ğallaorol",
+   "加拉奥罗尔区"
+  ],
+  "zarbdor": [
+   "Zarbdor",
+   "Зарбдарский",
+   "Zarbdor",
+   "扎尔布多尔区"
+  ],
+  "dustlik": [
+   "Dustlik",
+   "Дустликский",
+   "Döstlik",
+   "多斯特利克区"
+  ],
+  "arnasoy": [
+   "Arnasoy",
+   "Арнасайский",
+   "Arnasoy",
+   "阿尔纳赛区"
+  ],
+  "mirza": [
+   "Mirzachul",
+   "Мирзачульский",
+   "Mirzaçöl",
+   "米尔扎丘尔区"
+  ],
+  "pakhta": [
+   "Pakhtakor",
+   "Пахтакорский",
+   "Paxtakor",
+   "帕赫塔科尔区"
+  ],
+  "none": [
+   "Not stated",
+   "Не указан",
+   "Körsatilmagan",
+   "未说明"
+  ]
+ },
+ "items": [
+  {
+   "id": "JZ-S51",
+   "sector": "auto",
+   "district": "city",
+   "cost": 13.4,
+   "jobs": 60,
+   "date": "Oct 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Plastic parts for cars (expansion)",
+    "Пластиковые детали для автомобилей (расширение)",
+    "Avtomobillar uçun plastik detallar (kengaytiriş)",
+    "汽车塑料零件（扩产）"
+   ],
+   "capacity": [
+    "50 million pieces",
+    "50 млн штук",
+    "50 mln dona",
+    "5000万件"
+   ],
+   "mahalla": [
+    "Nurliobod",
+    "Нурлиобод",
+    "Nurliobod"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S53",
+   "sector": "auto",
+   "district": "city",
+   "cost": 11.5,
+   "jobs": 2500,
+   "date": "Oct 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Connectors for car electrical cables (expansion)",
+    "Соединительные детали для автомобильных электрокабелей (расширение)",
+    "Avtomobil elektr kabellari uçun ulaş detallari (kengaytiriş)",
+    "汽车电缆连接件（扩产）"
+   ],
+   "capacity": [
+    "210,000 pieces",
+    "210 тыс. штук",
+    "210 ming dona",
+    "21万件"
+   ],
+   "mahalla": [
+    "Nurliobod",
+    "Нурлиобод",
+    "Nurliobod"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S52",
+   "sector": "auto",
+   "district": "city",
+   "cost": 40,
+   "jobs": 875,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "New electric vehicle models and spare parts",
+    "Новые модели электромобилей и запчасти",
+    "Yangi rusumli elektromobillar va ehtiyot qismlar",
+    "新型电动汽车及零配件"
+   ],
+   "capacity": [
+    "15,000 units",
+    "15 тыс. штук",
+    "15 ming dona",
+    "1.5万辆"
+   ],
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S56",
+   "sector": "auto",
+   "district": "city",
+   "cost": 30.248,
+   "jobs": 450,
+   "date": "Nov 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Light commercial vehicles under the DOST brand",
+    "Лёгкие коммерческие автомобили под брендом DOST",
+    "DOST brendi ostida yengil tijorat avtomobillari",
+    "DOST品牌轻型商用车"
+   ],
+   "capacity": [
+    "15,000 units",
+    "15 тыс. штук",
+    "15 ming dona",
+    "1.5万辆"
+   ],
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M22",
+   "sector": "elec",
+   "district": "zomin",
+   "cost": 19.835,
+   "jobs": 1000,
+   "date": "Nov 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Household appliances and components (second stage)",
+    "Бытовая техника и комплектующие (2-й этап)",
+    "Maişiy texnika va butlovçi qismlar (2-bosqiç)",
+    "家用电器及零部件（二期）"
+   ],
+   "capacity": [
+    "1 million pieces",
+    "1 млн штук",
+    "1 mln dona",
+    "100万件"
+   ],
+   "mahalla": [
+    "Gallakor",
+    "Галлакор",
+    "Ğallakor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S45",
+   "sector": "elec",
+   "district": "rash",
+   "cost": 31,
+   "jobs": 100,
+   "date": "Nov 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "LED lamps",
+    "Светодиодные лампы",
+    "LED elektr lampalari",
+    "LED灯"
+   ],
+   "capacity": [
+    "60,000 units",
+    "60 тыс. штук",
+    "60 ming dona",
+    "6万件"
+   ],
+   "mahalla": [
+    "Tokchilik",
+    "Токчилик",
+    "Tokçilik"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M20",
+   "sector": "elec",
+   "district": "zomin",
+   "cost": 60,
+   "jobs": 120,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Wind turbine manufacturing",
+    "Производство ветрогенераторов",
+    "Şamol parraklari işlab çiqariş",
+    "风力发电机制造"
+   ],
+   "capacity": [
+    "3,000 units",
+    "3 000 штук",
+    "3 000 dona",
+    "3000台"
+   ],
+   "mahalla": [
+    "Gallakor",
+    "Галлакор",
+    "Ğallakor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S3",
+   "sector": "elec",
+   "district": "arnasoy",
+   "cost": 48,
+   "jobs": 100,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Cotton harvester assembly",
+    "Сборка хлопкоуборочных комбайнов",
+    "Paxta teriş kombaynlarini yiğiş",
+    "采棉机组装"
+   ],
+   "capacity": [
+    "500 units",
+    "500 штук",
+    "500 dona",
+    "500台"
+   ],
+   "mahalla": [
+    "Bakhtli",
+    "Бахтли",
+    "Baxtli"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M9",
+   "sector": "agri",
+   "district": "gallaorol",
+   "cost": 150,
+   "jobs": 200,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Sugar beet growing and sugar production",
+    "Выращивание сахарной свёклы и производство сахара",
+    "Qand lavlagi yetiştiriş va şakar işlab çiqariş",
+    "甜菜种植与制糖"
+   ],
+   "capacity": [
+    "200,000 tonnes",
+    "200 тыс. тонн",
+    "200 ming tonna",
+    "20万吨"
+   ],
+   "mahalla": [
+    "Khonimkurgan",
+    "Хонимкурган",
+    "Xonimqörğon"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M15",
+   "sector": "agri",
+   "district": "zomin",
+   "cost": 400,
+   "jobs": 90,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Biotechnology: maize sugar syrup and farm drones",
+    "Биотехнологии: сироп из кукурузы и сельхоздроны",
+    "Biotexnologiyalar: makkajöxori şirasi va qişloq xöjaligi dronlari",
+    "生物技术：玉米糖浆与农业无人机"
+   ],
+   "capacity": [
+    "5,000 tonnes",
+    "5 тыс. тонн",
+    "5 ming tonna",
+    "5000吨"
+   ],
+   "mahalla": [
+    "Gallakor",
+    "Галлакор",
+    "Ğallakor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M17",
+   "sector": "agri",
+   "district": "zomin",
+   "cost": 66,
+   "jobs": 300,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Protein and ethanol from wheat",
+    "Белок и этанол из пшеницы",
+    "Buğdoydan oqsil va etanol",
+    "小麦蛋白与乙醇"
+   ],
+   "capacity": [
+    "50,000 tonnes",
+    "50 тыс. тонн",
+    "50 ming tonna",
+    "5万吨"
+   ],
+   "mahalla": [
+    "Gallakor",
+    "Галлакор",
+    "Ğallakor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S12",
+   "sector": "agri",
+   "district": "dustlik",
+   "cost": 5.025,
+   "jobs": 200,
+   "date": "Oct 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Vegetable oil production",
+    "Производство растительных масел",
+    "Ösimlik yoğlari işlab çiqariş",
+    "植物油生产"
+   ],
+   "capacity": [
+    "6,000 tonnes",
+    "6 000 тонн",
+    "6 000 tonna",
+    "6000吨"
+   ],
+   "mahalla": [
+    "Sanoatchilar",
+    "Саноатчилар",
+    "Sanoatçilar"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S20",
+   "sector": "agri",
+   "district": "zarbdor",
+   "cost": 10,
+   "jobs": 120,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Meat processing",
+    "Переработка мяса",
+    "Göştni qayta işlaş",
+    "肉类加工"
+   ],
+   "capacity": [
+    "1,000 tonnes",
+    "1 000 тонн",
+    "1 000 tonna",
+    "1000吨"
+   ],
+   "mahalla": [
+    "Yoshlik",
+    "Ёшлик",
+    "Yoşlik"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S37",
+   "sector": "agri",
+   "district": "pakhta",
+   "cost": 5.265,
+   "jobs": 30,
+   "date": "Sep 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Fruit drying and flour production",
+    "Сушка фруктов и производство муки",
+    "Mevalarni quritiş va un işlab çiqariş",
+    "水果干制与面粉生产"
+   ],
+   "capacity": [
+    "6,300 tonnes",
+    "6,3 тыс. тонн",
+    "6,3 ming tonna",
+    "6300吨"
+   ],
+   "mahalla": [
+    "Samarkand",
+    "Самарканд",
+    "Samarqand"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S18",
+   "sector": "text",
+   "district": "zarbdor",
+   "cost": 40,
+   "jobs": 10000,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Cotton and textile cluster",
+    "Хлопково-текстильный кластер",
+    "Paxta-töqimaçilik klasteri",
+    "棉纺织产业集群"
+   ],
+   "capacity": [
+    "8,000 tonnes",
+    "8 тыс. тонн",
+    "8 ming tonna",
+    "8000吨"
+   ],
+   "mahalla": [
+    "Okar",
+    "Окар",
+    "Oqar"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S29",
+   "sector": "text",
+   "district": "mirza",
+   "cost": 22,
+   "jobs": 100,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Denim, fabric dyeing and garments",
+    "Джинсовая ткань, крашение и швейные изделия",
+    "Jinsi mahsulotlar, mato böyaş va tikuv",
+    "牛仔布、面料染色与成衣"
+   ],
+   "capacity": [
+    "2,000 tonnes",
+    "2 тыс. тонн",
+    "2 ming tonna",
+    "2000吨"
+   ],
+   "mahalla": [
+    "Galaba",
+    "Галаба",
+    "Ğalaba"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M27",
+   "sector": "mat",
+   "district": "forish",
+   "cost": 70,
+   "jobs": 150,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Wool insulation from basalt stone",
+    "Вата из базальта",
+    "Bazalt toşidan paxta (izolyatsiya)",
+    "玄武岩棉"
+   ],
+   "capacity": [
+    "20,000 tonnes",
+    "20 тыс. тонн",
+    "20 ming tonna",
+    "2万吨"
+   ],
+   "mahalla": [
+    "Egizbulak",
+    "Эгизбулак",
+    "Egizbuloq"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M30",
+   "sector": "mat",
+   "district": "forish",
+   "cost": 63.43,
+   "jobs": 200,
+   "date": "Aug 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Cement production",
+    "Производство цемента",
+    "Sement işlab çiqariş",
+    "水泥生产"
+   ],
+   "capacity": [
+    "1 million tonnes",
+    "1 млн тонн",
+    "1 mln tonna",
+    "100万吨"
+   ],
+   "mahalla": [
+    "Egizbulak",
+    "Эгизбулак",
+    "Egizbuloq"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M12",
+   "sector": "mat",
+   "district": "gallaorol",
+   "cost": 20,
+   "jobs": 100,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Tungsten mining and processing",
+    "Добыча и переработка вольфрама",
+    "Volfram qazib oliş va qayta işlaş",
+    "钨矿开采与加工"
+   ],
+   "capacity": [
+    "30,000 tonnes",
+    "30 тыс. тонн",
+    "30 ming tonna",
+    "3万吨"
+   ],
+   "mahalla": [
+    "Koytosh",
+    "Койташ",
+    "Qöytoş"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S49",
+   "sector": "chem",
+   "district": "city",
+   "cost": 40,
+   "jobs": 192,
+   "date": "Feb 2027",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Caustic soda production",
+    "Производство каустической соды",
+    "Kaustik soda işlab çiqariş",
+    "烧碱生产"
+   ],
+   "capacity": [
+    "50,000 tonnes",
+    "50 тыс. тонн",
+    "50 ming tonna",
+    "5万吨"
+   ],
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M26",
+   "sector": "chem",
+   "district": "forish",
+   "cost": 24,
+   "jobs": 1100,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Calcium hydroxide production",
+    "Производство гидроксида кальция",
+    "Kalsiy gidroksid işlab çiqariş",
+    "氢氧化钙生产"
+   ],
+   "capacity": [
+    "100,000 tonnes",
+    "100 тыс. тонн",
+    "100 ming tonna",
+    "10万吨"
+   ],
+   "mahalla": [
+    "Egizbulak",
+    "Эгизбулак",
+    "Egizbuloq"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S11",
+   "sector": "energy",
+   "district": "dustlik",
+   "cost": 50,
+   "jobs": 80,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "50 MW solar power station",
+    "Солнечная электростанция 50 МВт",
+    "50 MVt quyoş elektr stansiyasi",
+    "50兆瓦光伏电站"
+   ],
+   "capacity": [
+    "50 MW",
+    "50 МВт",
+    "50 MVt",
+    "50兆瓦"
+   ],
+   "mahalla": [
+    "Kakhramon",
+    "Кахрамон",
+    "Qahramon"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-S6",
+   "sector": "energy",
+   "district": "arnasoy",
+   "cost": 30,
+   "jobs": 100,
+   "date": "Dec 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Drip irrigation equipment and installation",
+    "Производство и монтаж капельного орошения",
+    "Tomçilatib suğoriş texnologiyalari: işlab çiqariş va örnatiş",
+    "滴灌设备生产与安装"
+   ],
+   "capacity": [
+    "10,000 hectares",
+    "10 000 га",
+    "10 000 gektar",
+    "1万公顷"
+   ],
+   "mahalla": [
+    "Bakhtli",
+    "Бахтли",
+    "Baxtli"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-M25",
+   "sector": "tour",
+   "district": "forish",
+   "cost": 80,
+   "jobs": 250,
+   "date": "Oct 2026",
+   "date_label": "Scheduled start in the decree",
+   "class": "Announced",
+   "src": "pq35",
+   "title": [
+    "Lakeshore recreation and tourism complex",
+    "Прибрежный комплекс отдыха и туризма",
+    "Qirğoqböyi dam oliş va turizm majmuasi",
+    "湖滨度假旅游综合体"
+   ],
+   "capacity": [
+    "416 beds",
+    "416 мест",
+    "416 örin",
+    "416个床位"
+   ],
+   "mahalla": [
+    "Egizbulak",
+    "Эгизбулак",
+    "Egizbuloq"
+   ],
+   "note": null
+  },
+  {
+   "id": "JZ-A1",
+   "sector": "multi",
+   "district": "zomin",
+   "cost": 1000,
+   "jobs": 3000,
+   "date": null,
+   "date_label": "Stated timing",
+   "class": "Announced",
+   "src": "reg",
+   "title": [
+    "600 ha industrial zone with Vietnamese partners",
+    "Промышленная зона 600 га с вьетнамскими партнёрами",
+    "Vyetnamlik hamkorlar bilan 600 ga sanoat zonasi",
+    "与越南伙伴合作的600公顷工业区"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": null
+  },
+  {
+   "id": "JZ-A2",
+   "sector": "auto",
+   "district": "none",
+   "cost": null,
+   "jobs": null,
+   "date": null,
+   "date_label": "Stated timing",
+   "class": "Announced",
+   "src": "reg",
+   "title": [
+    "Car filters and seats at Jizzakh Technopark",
+    "Автофильтры и сиденья в Джизакском технопарке",
+    "Jizzax texnoparkida avtomobil filtrlari va örindiqlari",
+    "吉扎克科技园汽车滤清器与座椅"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": null
+  },
+  {
+   "id": "JZ-A3",
+   "sector": "auto",
+   "district": "city",
+   "cost": null,
+   "jobs": null,
+   "date": null,
+   "date_label": "Stated timing",
+   "class": "Announced",
+   "src": "reg",
+   "title": [
+    "Shock absorbers at the regional centre",
+    "Амортизаторы в областном центре",
+    "Viloyat markazida amortizatorlar",
+    "州府减震器生产"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": null
+  },
+  {
+   "id": "JZ-A4",
+   "sector": "agri",
+   "district": "none",
+   "cost": 140,
+   "jobs": 1000,
+   "date": "2026–2030",
+   "date_label": "Stated timing",
+   "class": "Announced",
+   "src": "orange",
+   "title": [
+    "Agro-industrial complex with Shaanxi Orange Industrial",
+    "Агропромышленный комплекс с Shaanxi Orange Industrial",
+    "Shaanxi Orange Industrial bilan agrosanoat majmuasi",
+    "与陕西果业集团合作的农工综合体"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": null
+  },
+  {
+   "id": "JZ-A5",
+   "sector": "energy",
+   "district": "rash",
+   "cost": 130,
+   "jobs": null,
+   "date": "2026–2028",
+   "date_label": "Stated timing",
+   "class": "Announced",
+   "src": "wte",
+   "title": [
+    "Municipal waste-to-energy plant",
+    "Завод по выработке энергии из бытовых отходов",
+    "Maişiy çiqindidan energiya olinadigan zavod",
+    "生活垃圾发电厂"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": [
+    "CCECC and Cevia Enviro, 1,000 tonnes of waste a day.",
+    "CCECC и Cevia Enviro, 1000 тонн отходов в сутки.",
+    "CCECC va Cevia Enviro, kuniga 1 000 tonna çiqindi.",
+    "CCECC 与 Cevia Enviro，日处理垃圾1000吨。"
+   ]
+  },
+  {
+   "id": "JZ-A6",
+   "sector": "energy",
+   "district": "none",
+   "cost": 6.2,
+   "jobs": null,
+   "date": null,
+   "date_label": "Stated timing",
+   "class": "Announced",
+   "src": "keco",
+   "title": [
+    "Landfill gas recovery grant project",
+    "Грантовый проект по улавливанию свалочного газа",
+    "Poligon gazini yiğiş grant loyihasi",
+    "垃圾填埋气回收赠款项目"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": [
+    "A grant agreement with Korea Environment Corporation, October 2024. Progress not confirmed.",
+    "Грантовое соглашение с Корейской экологической корпорацией, октябрь 2024 года. Ход работ не подтверждён.",
+    "Koreya ekologiya korporatsiyasi bilan grant kelişuvi, 2024-yil oktyabr. Bajarilişi tasdiqlanmagan.",
+    "2024年10月与韩国环境公团签署赠款协议。进展未证实。"
+   ]
+  },
+  {
+   "id": "JZ-A7",
+   "sector": "auto",
+   "district": "city",
+   "cost": 100,
+   "jobs": null,
+   "date": null,
+   "date_label": "Stated timing",
+   "class": "Under implementation",
+   "src": "adm",
+   "title": [
+    "ADM Jizzakh hybrid and electric vehicle line",
+    "Линия гибридов и электромобилей ADM Jizzakh",
+    "ADM Jizzakh gibrid va elektromobil liniyasi",
+    "ADM Jizzakh 混动及电动车生产线"
+   ],
+   "capacity": null,
+   "mahalla": null,
+   "note": [
+    "ADM Jizzakh is an operating company building this line. The cost is approximate.",
+    "ADM Jizzakh — действующая компания, строящая эту линию. Стоимость приблизительная.",
+    "ADM Jizzakh işlayotgan kompaniya bölib, bu liniyani qurmoqda. Qiymat taxminiy.",
+    "ADM Jizzakh 为在营企业，正在建设该生产线。金额为约数。"
+   ]
+  }
+ ]
+}

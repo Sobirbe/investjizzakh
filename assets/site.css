@@ -127,3 +127,8 @@ header nav{order:6;flex-direction:column;max-height:70vh;overflow:auto}header.js
 .figures.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.figures.two{grid-template-columns:minmax(0,1fr)}}
 .res{list-style:none;padding:0;columns:2 280px;column-gap:48px}.res a{display:block;padding:12px 0;border-bottom:1px solid var(--ink);font-weight:600;color:var(--ink);text-decoration:none;break-inside:avoid}
 section[id],[id=contacts],#investor-map{scroll-margin-top:150px}@media(max-width:900px){header{position:static}}
+
+.filters input[type=search]{font:inherit;padding:.5rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink);min-width:0;width:100%}
+.filters button,.printbtn{font:inherit;padding:.5rem .9rem;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;align-self:end}
+.opps tr[hidden]{display:none}
+@media print{header nav,.menubtn,.ask,.lang,.printbtn,.skip{display:none!important}header{position:static}body{background:#fff;color:#000}section,.pagehead{padding:.6rem 0!important;background:#fff!important}a.src::after{content:" (" attr(href) ")";font-size:.75em;word-break:break-all}}

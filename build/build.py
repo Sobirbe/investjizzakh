@@ -9,8 +9,9 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("sectors","Sectors"),("land","Land and zones"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("opportunities","Opportunities"),("sectors","Sectors"),("land","Land and zones"),("investors","Investors"),("costs","Costs and incentives"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","investors"), [("why/","Overview"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
+ ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
  ("Sectors", ("sectors",), [("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land",), [("land/","Zones and available land"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs",), [("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#guarantees","Investor guarantees")]),
@@ -71,12 +72,13 @@ TPL = "Name:\nCompany:\nCountry:\nEmail:\nSector:\nInvestment range (USD):\nLand
 MAIL = f"mailto:{CONTACT}?subject={urllib.parse.quote('Investment enquiry: Jizzakh')}&body={urllib.parse.quote(TPL)}"
 
 def page(slug, title, desc, body, maps=False):
-    up = "../../" if slug else "../"
-    home = "../" if slug else "./"
-    link = lambda s: (f"../{s}/" if slug else f"{s}/")
-    href = lambda h: ("../" if slug else "") + h
+    depth = slug.count("/") + 1 if slug else 0
+    up = "../" * (depth + 1)
+    home = "../" * depth or "./"
+    href = lambda h: "../" * depth + h
+    link = lambda s: href(f"{s}/")
     cur = lambda h: ' aria-current="page"' if h == f"{slug}/" else ""
-    nav = "".join(f'<details{" class=\"on\"" if slug in on else ""}><summary>{n}</summary><ul>' + "".join(f'<li><a href="{href(h)}"{cur(h)}>{t}</a></li>' for h,t in items) + '</ul></details>' for n,on,items in NAV)
+    nav = "".join(f'<details{" class=\"on\"" if slug.split("/")[0] in on else ""}><summary>{n}</summary><ul>' + "".join(f'<li><a href="{href(h)}"{cur(h)}>{t}</a></li>' for h,t in items) + '</ul></details>' for n,on,items in NAV)
     url = f"{BASE}en/{slug + '/' if slug else ''}"
     leaf_css = f'<link rel="stylesheet" href="{up}assets/vendor/leaflet.css">' if maps else ""
     leaf_js = f'<script id="pts" type="application/json">{json.dumps(P)}</script><script src="{up}assets/vendor/leaflet.js"></script>' if maps else ""
@@ -103,11 +105,22 @@ def page(slug, title, desc, body, maps=False):
 def head(h1, lead): return f'<div class="pagehead"><h1>{h1}</h1><p class="lead">{lead}</p></div>'
 WARN = f'<p class="warn">{tag("Unconfirmed")} The ministry brochure carries no date, and we have no verified list of individual plots. Confirm availability with the zone directorate.</p>'
 
+OPP = load("opportunities.json")
+def money(x): return f"{x:,.1f}".removesuffix(".0") if x is not None else "Not stated"
+def sec_of(o): return OPP["sectors"][o["sector"]][0]
+def dis_of(o): return OPP["districts"][o["district"]][0]
+def otable(items, prefix, filterable=False):
+    rows = ""
+    for o in items:
+        c = o["cost"]
+        size = "" if c is None else ("small" if c < 10 else "mid" if c <= 50 else "large")
+        attrs = f' data-sector="{o["sector"]}" data-district="{o["district"]}" data-size="{size or "none"}" data-class="{o["class"]}" data-cost="{c if c is not None else -1}" data-jobs="{o["jobs"] if o["jobs"] is not None else -1}"' if filterable else ""
+        rows += (f'<tr{attrs}><th scope="row"><a href="{prefix}{o["id"].lower()}/">{e(o["title"][0])}</a></th><td data-l="Sector">{sec_of(o)}</td><td data-l="District">{dis_of(o)}</td>'
+                 f'<td data-l="Cost, USD million">{money(c)}</td><td data-l="Classification">{tag(o["class"])}</td></tr>')
+    return f'<table class="data opps"><thead><tr><th scope="col">Project</th><th scope="col">Sector</th><th scope="col">District</th><th scope="col">Cost, USD million</th><th scope="col">Classification</th></tr></thead><tbody>{rows}</tbody></table>'
+FEATURED = [next(o for o in OPP["items"] if o["id"] == i) for i in ("JZ-S52","JZ-M22","JZ-M9","JZ-M27","JZ-S49","JZ-S11")]
+
 # ---------- home
-ANNOUNCED = table(["Project","What was announced","Classification","Source"],[
-["Zomin industrial zone","600 ha with Vietnamese partners, about $1bn and 3,000 jobs",tag("Announced"),src("reg")],
-["Agro-industrial complex","$140 million, discussed with Shaanxi Orange Industrial",tag("Announced"),src("orange")],
-["Municipal waste-to-energy","$130 million, CCECC and Cevia Enviro, Sharaf Rashidov district",tag("Announced"),src("wte")]])
 def why_row(h, text, check, link, label):
     return f'<div class="sec"><h3>{h}</h3><p>{text}</p><p class="meta">{check}<br><a href="{link}">{label}</a></p></div>'
 WHY = lambda p: (
@@ -119,12 +132,12 @@ page("", "Invest in Jizzakh: sectors, sites and operating costs (independent gui
  "Independent guide to investing in Jizzakh region, Uzbekistan: regional figures, sectors, industrial sites, operating costs and contacts, with sources.",
 f'''<section class="top hero"><div class="intro"><h1>Invest in Jizzakh</h1>
   <p class="lead">Compare sectors, industrial sites and operating costs in Jizzakh region, Uzbekistan, with a source for every figure.</p>
-  <ul class="routes"><li><a href="sectors/">Explore sectors</a></li><li><a href="land/">Find an industrial site</a></li><li><a href="costs/">Compare operating costs</a></li></ul>
+  <ul class="routes"><li><a href="opportunities/">Explore opportunities</a></li><li><a href="land/">Find an industrial site</a></li><li><a href="costs/">Compare operating costs</a></li></ul>
   <p><a href="invest/#contacts">Contact investment representatives</a></p></div>
  <div class="plan">{choropleth("land/")}<p><a href="land/">Open zones and available land</a></p></div></section>
 <section class="white" id="numbers"><h2>Jizzakh in numbers</h2>{numbers()}<p><a href="why/#numbers">Definitions and notes</a></p></section>
 <section><h2>Why Jizzakh</h2>{WHY("")}<p><a href="why/#limits">Limits to check before you decide</a></p></section>
-<section class="white"><h2>Announced projects</h2><p class="meta">Announcements, not offers open to investors. Terms are not published.</p>{ANNOUNCED}</section>
+<section><h2>Projects listed for the region</h2><p class="meta">Announced projects, not offers open to investors. Six of them, chosen by us.</p>{otable(FEATURED, "opportunities/")}<p><a href="opportunities/">All projects and filters</a></p></section>
 <section class="figures two" aria-label="Investment targets">
  <div class="goal"><b>$6.3bn</b><p>Foreign investment the region aims to attract in 2027</p><p class="meta">{tag("Target")} {src("reg")}</p></div>
  <div class="goal"><b>80</b><p>Projects planned for 2027, worth about $455m, with 18,800 jobs. A separate list from the $6.3bn target.</p><p class="meta">{tag("Planned")} {src("reg")}</p></div></section>
@@ -184,6 +197,41 @@ f'''<section class="here"><div>
 <li><a href="https://uza.uz/en/posts/uzbekistan-china-cooperation-in-the-automotive-sector-is-expanding-video_751627" target="_blank" rel="noopener">UzA: cooperation with China in the automotive sector, with video (August 2025)</a></li>
 <li><a href="https://www.uzdaily.uz/en/byd-plant-in-uzbekistan-plans-to-raise-output-to-500000-cars/" target="_blank" rel="noopener">UzDaily: the BYD plant and its expansion plans, with video (October 2026)</a></li>
 <li><a href="https://kun.uz/news/2026/09/01/ozbekistonda-yigilgan-bydlar-sifati-xitoydagidekmi-zavod-ichidan-reportaj" target="_blank" rel="noopener">Kun.uz: inside the BYD plant, in Uzbek, labelled as paid content (September 2026)</a></li></ul></section>''', maps=True)
+
+# ---------- opportunities
+def options(pairs): return '<option value="">All</option>' + "".join(f'<option value="{v}">{t}</option>' for v,t in pairs)
+def select(name, label, pairs): return f'<label>{label}<select name="{name}">{options(pairs)}</select></label>'
+used = lambda key, table_: [(k, v[0]) for k,v in OPP[table_].items() if any(o[key] == k for o in OPP["items"])]
+CLASSES = [("Officially advertised investment project","An institution invites investors to this project."),("Confirmed investment opportunity seeking a partner","The owner has confirmed that a partner is wanted."),("Private-sector partnership opportunity","A company offers a partnership."),("Announced project","Named by a decree or public announcement. Openness to new partners is not stated."),("Under implementation","Work has been reported as under way."),("Independently identified market opportunity","Our own analysis, not a project."),("Preliminary research concept","An idea still to be tested.")]
+count = lambda name: sum(1 for o in OPP["items"] if name.startswith(o["class"]))
+page("opportunities", "Investment projects in Jizzakh: announced and under implementation", "Projects listed for Jizzakh region by decree PQ-35 and recent announcements, with sector, district, cost and source. Not offers to invest.",
+head("Opportunities", "Projects named for Jizzakh in a presidential decree or a recent announcement. None is confirmed as open to new investors: ask before you plan around one.") +
+f'''<section class="white"><p>Decree PQ-35 of 30 January 2026 lists 99 projects for 2026 and 2027, worth about $2.56 billion, with 25,142 planned jobs. We show a selection of the larger or more specific ones, plus newer announcements. {src("pq35")}</p>
+<form id="filters" class="filters" hidden><label>Search<input type="search" name="q"></label>
+{select("sector","Sector",used("sector","sectors"))}{select("district","District",used("district","districts"))}
+{select("size","Cost",[("small","Under USD 10 million"),("mid","USD 10 to 50 million"),("large","Over USD 50 million"),("none","Not stated")])}
+{select("class","Classification",[("Announced","Announced project"),("Under implementation","Under implementation")])}
+<label>Sort by<select name="sort"><option value="">Listed order</option><option value="cost">Highest cost</option><option value="jobs">Most jobs</option></select></label>
+<button type="reset">Reset filters</button></form><p id="count" role="status"></p>
+{otable(OPP["items"], "", True)}</section>
+<section id="classes"><h2>How we classify</h2>{table(["Class","Meaning","Records"],[[n,m,str(count(n))] for n,m in CLASSES])}
+<p class="meta">We have no source for infrastructure at these sites or for partnership terms, so there are no filters for them. Each record rests on a single source.</p></section>''')
+
+MISSING = ["Whether a new partner is wanted, and on what terms","Market size, demand, imports, exports and buyers","Existing competitors and raw material supply","Land, electricity, water and gas requirements","Eligibility for incentives","Environmental permits and commercial risks"]
+for o in OPP["items"]:
+    rows = [["Identifier", o["id"]], ["Classification", tag(o["class"])], ["Sector", sec_of(o)], ["District", dis_of(o)]]
+    if o["mahalla"]: rows.append(["Mahalla (neighbourhood)", o["mahalla"][0]])
+    rows.append(["Cost, USD million", money(o["cost"])])
+    if o["capacity"]: rows.append(["Planned capacity", o["capacity"][0]])
+    rows.append(["Planned jobs", f'{o["jobs"]:,}' if o["jobs"] is not None else "Not stated"])
+    if o["date"]: rows.append([o["date_label"], o["date"]])
+    rows.append(["Source", src(o["src"])]); rows.append(["Last checked", "1 January 2027"])
+    note = f'<p>{e(o["note"][0])}</p>' if o["note"] else ""
+    warn = '<p class="warn">The decree gives a planned start date. We have not checked what has happened since.</p>' if o["src"] == "pq35" else ""
+    page("opportunities/" + o["id"].lower(), o["title"][0], "Project brief with classification, district, cost and source. Not an offer to invest.",
+    head(e(o["title"][0]), "A project brief from public sources. It is not an offer to invest.") +
+    f'''<section class="white"><p><a href="../">All projects</a> <button type="button" class="printbtn" hidden>Print or save as PDF</button></p>{note}{warn}{table(["Item","Detail"], rows)}</section>
+<section><h2>Not stated in the source</h2><ul>{"".join(f"<li>{x}</li>" for x in MISSING)}</ul><p><a href="../../invest/#contacts">Ask the investment contacts</a></p></section>''')
 
 # ---------- sectors
 def sector(i, name, why, buyers, check, nxt):

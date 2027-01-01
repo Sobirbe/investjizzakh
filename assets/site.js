@@ -18,8 +18,15 @@ btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',hd.classList.t
 dd.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)shut(d)}));
 document.addEventListener('click',e=>{if(!e.target.closest('nav details'))shut();if(e.target.closest('nav a')){shut();hd.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=dd.find(x=>x.open);if(d){shut();d.querySelector('summary').focus()}else if(hd.classList.contains('open')){hd.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
-const f=document.getElementById('filters');
-if(f){f.hidden=false;const items=[...$('.firms li')],count=document.getElementById('count');
+$('.printbtn').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>print())});
+const f=document.getElementById('filters'),body=document.querySelector('.opps tbody');
+if(f&&body){f.hidden=false;const all=[...body.rows],count=document.getElementById('count');
+ const run=()=>{const v=k=>f.elements[k].value,q=v('q').trim().toLowerCase(),key=v('sort');let n=0;
+  const order=key?[...all].sort((a,b)=>b.dataset[key]-a.dataset[key]):all;
+  order.forEach(r=>{const ok=['sector','district','size','class'].every(k=>!v(k)||r.dataset[k]===v(k))&&(!q||r.textContent.toLowerCase().includes(q));r.hidden=!ok;n+=ok;body.appendChild(r)});
+  count.textContent=T.count.replace('{n}',n).replace('{t}',all.length)+(n?'':T.none)};
+ f.addEventListener('input',run);f.addEventListener('reset',()=>setTimeout(run));f.addEventListener('submit',e=>e.preventDefault());run()}
+else if(f){f.hidden=false;const items=[...$('.firms li')],count=document.getElementById('count');
  const rows=[...$('.coords li')].map(li=>({li,i:+li.dataset.i,span:li.firstElementChild,full:li.firstElementChild.textContent}));
  const sync=shown=>rows.forEach(r=>{const names=shown.filter(x=>x.dataset.point===String(r.i)).map(x=>x.dataset.short),all=items.filter(x=>x.dataset.point===String(r.i)).length;
   r.li.hidden=!names.length;const sep=r.full.includes('：')?'：':': ',text=names.length===all?r.full:r.full.split(sep)[0]+sep+names.join(', ');r.span.textContent=text;
