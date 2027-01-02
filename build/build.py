@@ -9,10 +9,10 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("imports","Import substitution"),("suppliers","Supplier directory"),("feasibility","Feasibility briefs"),("market","Building materials market"),("car-parts","Car parts market"),("electrical","Electrical equipment market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("imports","Import substitution"),("suppliers","Supplier directory"),("exports","Exports"),("feasibility","Feasibility briefs"),("market","Building materials market"),("car-parts","Car parts market"),("electrical","Electrical equipment market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/pq35/","All 99 decree projects"),("opportunities/#classes","How we classify")]),
- ("Sectors", ("sectors","imports","suppliers","feasibility","market","car-parts","electrical"), [("imports/","Import substitution"),("suppliers/","Supplier directory"),("feasibility/","Feasibility briefs"),("market/","Building materials market"),("car-parts/","Car parts market"),("electrical/","Electrical equipment market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
+ ("Sectors", ("sectors","imports","suppliers","exports","feasibility","market","car-parts","electrical"), [("imports/","Import substitution"),("suppliers/","Supplier directory"),("exports/","Exports"),("feasibility/","Feasibility briefs"),("market/","Building materials market"),("car-parts/","Car parts market"),("electrical/","Electrical equipment market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land","map","districts"), [("map/","Investment map"),("districts/","District profiles"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#industry","Relief by industry"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
@@ -97,7 +97,7 @@ def page(slug, title, desc, body, maps=False):
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
-<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market","car-parts","electrical","imports","feasibility","suppliers") or slug.startswith("opportunities/") else ""}>
+<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market","car-parts","electrical","imports","feasibility","suppliers","exports") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
 <button type="button" class="menubtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
@@ -417,7 +417,7 @@ irows = [[f'{e(x["name"][0])}<div class="pid">HS {x["hs"]}</div>', f'{x["usd_m_2
 majority = sum(x["china_2025"] > x["usd_m_2025"] / 2 for x in IMP)
 page("imports", "Import substitution: what Uzbekistan buys abroad", "Imports of 30 manufactured products in 2021 and 2025, with China and Russia shares and related producers and plans in Jizzakh.",
 head("Import substitution", "What Uzbekistan bought abroad in 30 groups of manufactured goods, and what is already made or planned in Jizzakh. A large import is a question to study, not a proven opening.") +
-f'''<section class="white"><p>China supplied more than half of the imports in {majority} of the 30 groups in 2025. Cement shows how fast a market can close: imports fell from $128 million in 2021 to $7 million in 2025, and national capacity is now well above demand. {src("imp25", "imp21", "impcn", "impru", "getm", "jinting", "goc", "bwool", "bcluster")}</p><p><a href="../feasibility/">Three feasibility briefs</a></p><p><a href="../suppliers/">Supplier directory</a></p></section>
+f'''<section class="white"><p>China supplied more than half of the imports in {majority} of the 30 groups in 2025. Cement shows how fast a market can close: imports fell from $128 million in 2021 to $7 million in 2025, and national capacity is now well above demand. {src("imp25", "imp21", "impcn", "impru", "getm", "jinting", "goc", "bwool", "bcluster")}</p><p><a href="../feasibility/">Three feasibility briefs</a></p><p><a href="../suppliers/">Supplier directory</a></p><p><a href="../exports/">Exports from Jizzakh</a></p></section>
 <section><h2>30 product groups</h2>{table(["Product", "Imports 2025, USD million", "Imports 2021, USD million", "Change", "From China", "From Russia", "Producer in Jizzakh", "Decree plans"], irows)}</section>
 <section class="white"><h2>Before you use these figures</h2><ul><li>These are national imports, not demand in Jizzakh.</li><li>We have not established domestic output or willing buyers for each group. Check both before planning a plant.</li><li>Each group is a broad customs heading. A plant would make only some of the items in it.</li><li>The customs classification changed in 2022, so a few groups may not compare exactly with 2021.</li><li>"None found" means we found no producer, not that none exists. Decree plans are not proof that a plant operates.</li></ul><p><a href="../market/">Building materials market</a> · <a href="../electrical/">Electrical equipment market</a> · <a href="../car-parts/">Car parts market</a></p></section>''')
 
@@ -444,6 +444,21 @@ def supl(k):
     return f'<ul class="suppliers">{out}</ul>'
 page("suppliers", U["h"], U["lead"], head(U["h"], U["lead"]) +
 f'''<section class="white"><p>{U["note"]}</p></section><section><h2>{U["own"]}</h2>{supl("own")}</section><section class="white"><h2>{U["dir"]}</h2>{supl("dir")}</section>''')
+
+# ---------- exports
+EX = load("exports.json"); X = {k: v[0] for k, v in EX["text"].items()}
+pc = lambda v: f"{v / EX['total'] * 100:.1f}"
+crows = [[c["name"][0], f"{c['v'] / 1000:,.1f}", pc(c["v"])] for c in EX["countries"]]
+rest = EX["total"] - sum(c["v"] for c in EX["countries"])
+crows.append([X["other"], f"{rest / 1000:,.1f}", pc(rest)])
+grows = [[g["name"][0], f"{g['v']:,.1f}", f"{g['v'] / 182.9 * 100:.1f}"] for g in EX["goods"]]
+xrows = [[f'<a href="../districts/{k}/">{dname(k)}</a>' if k != "unknown" else X["unk"], f"{v / 1000:,.1f}", pc(v)] for k, v in sorted(EX["districts"].items(), key=lambda kv: (kv[0] == "unknown", -kv[1]))]
+page("exports", X["h"], X["lead"], head(X["h"], X["lead"]) +
+f'''<section class="white"><dl class="kf"><div><dt>{X["total"]}</dt><dd>{X["tv"]}</dd></div><div><dt>{X["growth"]}</dt><dd>+42.4%</dd></div><div><dt>{X["imp"]}</dt><dd>{X["iv"]}</dd></div></dl><p class="meta">{src("trade9m")}</p></section>
+<section><h2>{X["dh"]}</h2><p>{X["top"]}</p>{table([X["country"], X["usd"], X["share"]], crows, plot="cols")}</section>
+<section class="white"><h2>{X["gh"]}</h2><p class="warn">{X["gwarn"]}</p>{table([X["group"], X["usd"], X["share"]], grows)}</section>
+<section><h2>{X["rh"]}</h2><p>{X["rnote"]}</p>{table([X["district"], X["usd"], X["share"]], xrows)}</section>
+<section class="white"><h2>{X["nh"]}</h2><ul><li>{X["n1"]}</li><li>{X["n2"]}</li><li>{X["n3"]}</li></ul></section>''')
 
 page("sectors", "Priority sectors for investment in Jizzakh", "Auto and EV parts, agro-processing, electrical equipment and renewables in Jizzakh: why here, existing producers, what to check.",
 head("Sectors", "Three sectors we suggest looking at first, one emerging field, and two more in brief. This is our analytical view, not an official list.") +
