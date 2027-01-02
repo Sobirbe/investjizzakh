@@ -37,3 +37,5 @@ python3 build/validate.py
 Publishing: push to `main`; GitHub Pages deploys it. Check the "pages build and deployment" run under Actions, then open the site.
 
 Source links are checked on the 1st of each month by the "Check source links" workflow. It reports failures and changes nothing.
+
+The car parts PDF (`assets/car-parts-brief.pdf`) is made by `python3 build/brief.py`. Its figures are typed into that script: when you change the car parts page, change them there too and run it again.

@@ -384,16 +384,34 @@
   "search extract only"
  ],
  "c8708": [
-  "https://corplox.net/trade/uz/hs/87/8708",
-  "Corplox, code 8708",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=0&cmdCode=8708,870829,870830,870840,870850,870870,870880,870894,870899",
+  "UN Comtrade, car parts by product",
   "2025",
-  "1 January 2027"
+  "2 January 2027"
+ ],
+ "c9401": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=0&cmdCode=9401,940120",
+  "UN Comtrade, seats",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8708p": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=156,410&cmdCode=8708",
+  "UN Comtrade, China and South Korea",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8708y": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2024&partnerCode=0&cmdCode=8708",
+  "UN Comtrade, car parts total",
+  "2024",
+  "2 January 2027"
  ],
  "c8507": [
-  "https://corplox.net/trade/uz/hs/85/8507",
-  "Corplox, code 8507",
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&cmdCode=850760",
+  "UN Comtrade, lithium-ion batteries by supplier",
   "2025",
-  "1 January 2027"
+  "2 January 2027"
  ],
  "admgrp": [
   "https://adm.uz/en/about-us/about/",

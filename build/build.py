@@ -384,7 +384,8 @@ f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan i
 
 page("car-parts", "Car parts market: demand, imports and supply in Uzbekistan", "Which car parts Uzbekistan imports, which are already made in Jizzakh, and what to ask BYD and ADM before planning a plant.",
 head("Car parts market", "Imports are largest in gearboxes, body parts, brakes and steering. Plastic trim, seats and body panels already have makers in Jizzakh.") +
-f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan imported $1.54 billion of car parts in 2025, up from $1.26 billion in 2024. China supplied 37% and South Korea 30%. {src('c8708')}</p>
+f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan imported $1.54 billion of car parts in 2025, up from $1.26 billion in 2024. China supplied 37% and South Korea 30%. {src('c8708','c8708y','c8708p')}</p>
+<p><a href="../../assets/car-parts-brief.pdf">Download the two-page brief (PDF, in English)</a></p>
 {table(["Product","Imports in 2025, USD million"],[
 ["Gearboxes and parts","439.9"],
 ["Other parts and accessories","242.8"],
@@ -394,7 +395,7 @@ f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan i
 ["Wheels and parts","107.5"],
 ["Drive axles","106.9"],
 ["Suspension","70.3"]], plot="cols")}
-<p class="meta">Customs group 8708, the eight largest product groups. Engines, tyres, batteries, glass and seats are counted in other groups. The product groups add up to slightly more than the published total.</p></section>
+<p class="meta">Customs group 8708, the eight largest product groups. Engines, tyres, batteries, glass and seats are counted in other groups. The other product groups make up the remaining $124 million. Imports of all seats, not only car seats, were $110 million in 2025, including $14.7 million of motor vehicle seats. {src('c9401')}</p></section>
 <section id="local"><h2>Already made in the Jizzakh zone</h2><p>These six companies belong to or work with the ADM group. Their plants were designed mainly around ADM's own models. {src('admgrp')}</p>
 {table(["Company","Product","Stated capacity"],[
 ["ADM Stamping","Body panels","120,000 sets a year"],
@@ -407,7 +408,7 @@ f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan i
 {table(["Product","Demand","Supply already here","Our reading","Source"],[
 ["Gearboxes, steering and drive axles","$665 million imported in 2025","ADM imports its gearboxes. We found no maker in Jizzakh","The largest gap and the hardest to enter. Realistic for a company that already supplies a carmaker.",src('c8708','autos')],
 ["Brakes, shock absorbers and suspension","$210 million of brakes and suspension imported in 2025","ADM imports shock absorbers and suspension parts. Shock absorbers are on the list of planned local production","Worth studying first. These parts wear out, so repair shops could buy them as well as carmakers.",src('c8708','autos','reg')],
-["Lithium-ion batteries","$423 million imported in 2025, for all uses","We found no maker in Jizzakh","Do not read this as car demand. The figure also covers other uses, such as power storage.",src('c8507')],
+["Lithium-ion batteries","$423 million imported in 2025, for all uses","We found no maker in Jizzakh","Do not read this as car demand. China supplied almost all of it. The figure also covers other uses, such as power storage.",src('c8507')],
 ["Body panels","$192 million of body parts imported in 2025","ADM Stamping can press 120,000 sets a year. ADM made 41,764 cars in ten months of 2026","Avoid, unless another carmaker orders from you.",src('c8708','admgrp','car10')],
 ["Plastic trim, seats and rubber seals","Needed by both carmakers; no volumes published","Three makers already supply these parts in the Jizzakh zone","Crowded if you sell only to ADM. Ask BYD which of these it still imports.",src('admgrp')]])}</section>
 <section id="buyers"><h2>Who could buy</h2>
@@ -430,8 +431,7 @@ f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan i
 <section class="white" id="gaps"><h2>What we could not find</h2><ul>
 <li>The list of parts that BYD and ADM want to buy locally, with volumes.</li>
 <li>Purchasing contacts and minimum order sizes at either factory.</li>
-<li>The customs duty on each part, confirmed in the official tariff. Check it by customs code.</li>
-<li>Reliable import figures for car seats. The two values in our source contradict each other.</li></ul>
+<li>The customs duty on each part, confirmed in the official tariff. Check it by customs code.</li></ul>
 <p><a href="../invest/#enquiry">Write an enquiry</a></p></section>''')
 
 page("electrical", "Electrical equipment market: demand, imports and supply in Uzbekistan", "What electrical equipment Uzbekistan imports, which products must be bought locally, and where a new plant in Jizzakh could fit.",
