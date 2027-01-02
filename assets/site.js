@@ -53,7 +53,7 @@ if(form){form.hidden=false;const st=document.getElementById('status');
 const $=(s,r=document)=>[...r.querySelectorAll(s)],lang=document.documentElement.lang,ui=$('#ui li').map(x=>x.textContent);
 const [hide,sortBy,original,details,availBtn,totalBtn,totalTitle,tapHint]=ui,comma=lang==='ru'||lang==='uz';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-const num=t=>{t=t.replace(/[≈$%\s]/g,'');t=comma?t.replace(',','.'):t.replace(/,/g,'');return /^-?\d/.test(t)?parseFloat(t):NaN};
+const num=t=>{t=t.replace(/[≈$%+\s]/g,'');t=comma?t.replace(',','.'):t.replace(/,/g,'');return /^-?\d/.test(t)?parseFloat(t):NaN};
 const sb=document.querySelector('.srcbtn');
 if(sb&&!document.body.classList.contains('keepsrc')&&document.querySelector('main a.src')){const show=sb.textContent;
  // hide the brackets, commas and stray full stops left around a hidden source link
