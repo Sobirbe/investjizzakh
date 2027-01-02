@@ -137,7 +137,7 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Tax Code articles 471 and 473: no change reported in the sources read; not checked in the signed text.
 - Uzbek capital "I" made consistent across the site.
 
-## Electrical equipment market page (built, awaiting approval)
+## Electrical equipment market page (merged and live)
 - /electrical/ in four languages, from a research brief supplied by the owner; figures re-checked against sources.
 - Opened and confirmed: Corplox trade pages (codes 8504, 8536, 8537, 8544, 8501, 8418, 8450), PP-304 local content rules, Chirchiq transformer output, copper Regulation 1735.
 - Search extracts only: public purchases and 25%/70% energy rule (UzDaily), 164 projects (Trend), NURA Electric and the 5,000 MVA plant (Frank.uz), EV chargers in Jizzakh (Spot.uz), regional output (UzDaily), Midea (president.uz).
