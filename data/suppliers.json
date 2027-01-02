@@ -1,0 +1,270 @@
+{
+ "text": {
+  "h": [
+   "Supplier directory",
+   "Каталог поставщиков",
+   "Yetkazib beruvçilar katalogi",
+   "供应商名录"
+  ],
+  "lead": [
+   "Public business contacts of some producers in or linked to Jizzakh. This is a starting list, not a full register or a recommendation.",
+   "Открытые деловые контакты некоторых производителей из Джизака или связанных с ним. Это начальный список, а не полный реестр и не рекомендация.",
+   "Jizzaxdagi yoki u bilan boğliq ayrim işlab çiqaruvçilarning oçiq işbilarmonlik aloqalari. Bu boşlanğiç röyxat, töliq reyestr yoki tavsiya emas.",
+   "吉扎克本地或与之相关的部分生产企业的公开商务联系方式。这只是一份起步名单，并非完整名录，也不构成推荐。"
+  ],
+  "own": [
+   "Contacts the company publishes",
+   "Контакты, опубликованные самой компанией",
+   "Korxonaning özi eʼlon qilgan aloqalar",
+   "企业自行公布的联系方式"
+  ],
+  "dir": [
+   "Directory listings: confirm first",
+   "Из справочников: сначала проверьте",
+   "Maʼlumotnomalardan: avval tekşiring",
+   "来自黄页名录：请先核实"
+  ],
+  "note": [
+   "We have not called or messaged these companies. Check product, capacity, certificates and current contacts before you rely on them.",
+   "Мы не звонили и не писали этим компаниям. Перед работой проверьте продукцию, мощности, сертификаты и актуальность контактов.",
+   "Biz bu korxonalarga qöngiroq qilmadik va yozmadik. Ulardan foydalanişdan oldin mahsulot, quvvat, sertifikat va aloqalarni tekşiring.",
+   "我们未曾致电或发信给这些企业。使用前请核实其产品、产能、证书及当前联系方式。"
+  ],
+  "web": [
+   "Website",
+   "Сайт",
+   "Sayt",
+   "网站"
+  ]
+ },
+ "own": [
+  {
+   "name": "JAZ Battery",
+   "what": [
+    "Lead-acid starter and stationary batteries",
+    "Свинцово-кислотные стартерные и стационарные аккумуляторы",
+    "Qörğoşin-kislotali starter va statsionar akkumulyatorlar",
+    "铅酸起动电池和固定式电池"
+   ],
+   "c": [
+    [
+     "tel:+998952801030",
+     "+998 95 280-10-30"
+    ],
+    [
+     "mailto:info@jaz.uz",
+     "info@jaz.uz"
+    ],
+    [
+     "https://jaz.uz/",
+     "jaz.uz"
+    ],
+    [
+     "https://t.me/jazbattery",
+     "Telegram"
+    ],
+    [
+     "https://instagram.com/jazbattery",
+     "Instagram"
+    ]
+   ],
+   "src": [
+    "s_jaz"
+   ]
+  },
+  {
+   "name": "Kalina Luks Servis",
+   "what": [
+    "Polyethylene pipes, corrugated pipes and drip irrigation",
+    "Полиэтиленовые и гофрированные трубы, капельное орошение",
+    "Polietilen va gofrali quvurlar, tomçilatib suğoriş",
+    "聚乙烯管、波纹管和滴灌系统"
+   ],
+   "c": [
+    [
+     "tel:+998905157555",
+     "+998 90 515-75-55"
+    ],
+    [
+     "tel:+998936500770",
+     "+998 93 650-07-70"
+    ],
+    [
+     "mailto:kalinalyuks@mail.ru",
+     "kalinalyuks@mail.ru"
+    ],
+    [
+     "https://kalinals.uz/",
+     "kalinals.uz"
+    ]
+   ],
+   "note": [
+    "A directory lists Pipe Plast Plyus at the same address with the same two numbers.",
+    "В справочнике по тому же адресу и с теми же двумя номерами значится Pipe Plast Plyus.",
+    "Maʼlumotnomada Pipe Plast Plyus ham şu manzil va şu ikki raqam bilan körsatilgan.",
+    "有名录显示 Pipe Plast Plyus 使用同一地址和这两个号码。"
+   ],
+   "src": [
+    "s_kal",
+    "s_ppp"
+   ]
+  },
+  {
+   "name": "Jizzakh Textile",
+   "what": [
+    "Combed cotton yarn and knitted fabric",
+    "Гребенная хлопковая пряжа и трикотажное полотно",
+    "Qayta taralgan paxta ipi va trikotaj mato",
+    "精梳棉纱和针织面料"
+   ],
+   "c": [
+    [
+     "tel:+998722267822",
+     "+998 72 226-78-22"
+    ],
+    [
+     "mailto:jizzakhtextile@gmail.com",
+     "jizzakhtextile@gmail.com"
+    ],
+    [
+     "https://www.jizzakhtextile.uz/",
+     "jizzakhtextile.uz"
+    ]
+   ],
+   "src": [
+    "s_jtx"
+   ]
+  },
+  {
+   "name": "ADM Jizzakh",
+   "what": [
+    "Car assembly, with group companies making body and plastic parts",
+    "Сборка автомобилей; компании группы делают кузовные и пластиковые детали",
+    "Avtomobil yiğiş; guruh korxonalari kuzov va plastik detallar işlab çiqaradi",
+    "整车组装；集团企业生产车身件和塑料件"
+   ],
+   "c": [
+    [
+     "tel:+998551522222",
+     "+998 55 152-22-22"
+    ],
+    [
+     "mailto:info@adm.uz",
+     "info@adm.uz"
+    ],
+    [
+     "https://adm.uz/",
+     "adm.uz"
+    ]
+   ],
+   "src": [
+    "s_admc",
+    "s_admg"
+   ]
+  },
+  {
+   "name": "Basalt Wool",
+   "what": [
+    "Basalt wool insulation",
+    "Теплоизоляция из базальтовой ваты",
+    "Bazalt paxtasidan issiqlik izolyatsiyasi",
+    "岩棉保温材料"
+   ],
+   "c": [
+    [
+     "tel:+998781222221",
+     "+998 78 122-22-21"
+    ],
+    [
+     "mailto:sales@basaltwool.uz",
+     "sales@basaltwool.uz"
+    ],
+    [
+     "https://basaltwool.uz/",
+     "basaltwool.uz"
+    ]
+   ],
+   "note": [
+    "The website gives a Tashkent office address.",
+    "На сайте указан адрес офиса в Ташкенте.",
+    "Saytda Toşkentdagi ofis manzili körsatilgan.",
+    "网站所列办公地址在塔什干。"
+   ],
+   "src": [
+    "s_bw"
+   ]
+  }
+ ],
+ "dir": [
+  {
+   "name": "Jizzax Plastmassa",
+   "what": [
+    "Polyethylene film, polymer pipes and fittings",
+    "Полиэтиленовая плёнка, полимерные трубы и фитинги",
+    "Polietilen plyonka, polimer quvurlar va fitinglar",
+    "聚乙烯薄膜、聚合物管材和管件"
+   ],
+   "c": [
+    [
+     "mailto:jizplast@mail.ru",
+     "jizplast@mail.ru"
+    ],
+    [
+     "https://jizplast.uz/",
+     "jizplast.uz"
+    ]
+   ],
+   "note": [
+    "The website did not open on 2 January 2027.",
+    "Сайт не открылся 2 января 2027 года.",
+    "Sayt 2027-yil 2-yanvarda oçilmadi.",
+    "该网站在2027年1月2日无法打开。"
+   ],
+   "src": [
+    "s_plm"
+   ]
+  },
+  {
+   "name": "Jizzax Kenteks",
+   "what": [
+    "Cotton and blended yarn",
+    "Хлопковая и смесовая пряжа",
+    "Paxta va aralaş tolali ip",
+    "棉纱和混纺纱"
+   ],
+   "c": [
+    [
+     "tel:+998982612833",
+     "+998 98 261-28-33"
+    ]
+   ],
+   "src": [
+    "s_ken"
+   ]
+  },
+  {
+   "name": "Jizzakh Metallurgical Plant",
+   "what": [
+    "Metal fittings and metal products",
+    "Металлическая арматура и металлоизделия",
+    "Metall armatura va metall buyumlar",
+    "金属配件和金属制品"
+   ],
+   "c": [
+    [
+     "https://jmz.uz/",
+     "jmz.uz"
+    ]
+   ],
+   "note": [
+    "The website did not open on 2 January 2027, and the listing also mentions LED screens. Confirm what the plant makes.",
+    "Сайт не открылся 2 января 2027 года, а в карточке упоминаются и LED-экраны. Уточните, что выпускает завод.",
+    "Sayt 2027-yil 2-yanvarda oçilmadi, maʼlumotnomada LED ekranlar ham tilga olingan. Zavod nima işlab çiqarişini aniqlang.",
+    "该网站在2027年1月2日无法打开，名录中还提到LED显示屏。请确认该厂的实际产品。"
+   ],
+   "src": [
+    "s_jmz"
+   ]
+  }
+ ]
+}

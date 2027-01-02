@@ -163,3 +163,6 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - 13 profile pages plus index; map can colour districts by population, investment, jobs, projects or land, with district card, names, reset and larger view.
 - Population: stat.uz dataset 246, 1 January 2021 and 2026. Map background tiles not testable in the build sandbox.
 - Not established: district wages, skills, utility capacity.
+
+## Supplier directory (2 January 2027)
+Preview on invest-2.0, not merged. data/suppliers.json; */suppliers/. Contacts not called or messaged. jizplast.uz and jmz.uz did not open.
