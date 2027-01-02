@@ -1003,7 +1003,6 @@
 "NURA Electric opened a $50 million complex in Tashkent region in September 2026. We found no maker in Jizzakh": "NURA Electric открыла комплекс за 50 млн долларов в Ташкентской области в сентябре 2026 года. Производителя в Джизаке мы не нашли",
 "The largest and fastest-growing group. Check first which panels local makers cannot supply.": "Самая крупная и быстрорастущая группа. Сначала узнайте, какие щиты местные заводы не делают.",
 "$263 million imported in 2025. Public projects must use at least 70% local cable": "В 2025 году импортировано на 263 млн долларов. В бюджетных проектах не менее 70% кабеля должно быть местным",
-"41 cable projects worth $2.5 billion are planned nationwide. We found no maker in Jizzakh": "По стране планируют 41 кабельный проект на 2,5 млрд долларов. Производителя в Джизаке мы не нашли",
 "Demand is protected, but many rivals are coming. Secure copper and buyers first.": "Спрос защищён, но конкурентов будет много. Сначала обеспечьте медь и покупателей.",
 "$176 million imported in 2025. The 70% local rule also applies": "В 2025 году импортировано на 176 млн долларов. Правило 70% тоже действует",
 "The Chirchiq plant made 4,400 MVA in 2025. A new plant for 5,000 MVA a year was agreed in November 2026": "Завод в Чирчике выпустил 4 400 МВА в 2025 году. В ноябре 2026 года согласован новый завод на 5 000 МВА в год",
@@ -1113,5 +1112,8 @@
 "UN Comtrade, supplier China": "UN Comtrade, поставщик — Китай",
 "<0>UN Comtrade, supplier China</0>": "<0>UN Comtrade, поставщик — Китай</0>",
 "UN Comtrade, supplier Russia": "UN Comtrade, поставщик — Россия",
-"<0>UN Comtrade, supplier Russia</0>": "<0>UN Comtrade, поставщик — Россия</0>"
+"<0>UN Comtrade, supplier Russia</0>": "<0>UN Comtrade, поставщик — Россия</0>",
+"Basalt Wool; Basalt Uzbekistan cluster": "Basalt Wool; кластер Basalt Uzbekistan",
+"Car wiring and optical cable makers": "Производители автопроводки и оптического кабеля",
+"41 cable projects worth $2.5 billion are planned nationwide. In Jizzakh we found makers of car wiring and optical cable, but none of power cable": "По стране планируют 41 кабельный проект на 2,5 млрд долларов. В Джизаке мы нашли производителей автопроводки и оптического кабеля, но не силового"
 }

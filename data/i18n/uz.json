@@ -1003,7 +1003,6 @@
 "NURA Electric opened a $50 million complex in Tashkent region in September 2026. We found no maker in Jizzakh": "NURA Electric 2026-yil sentabrda Toşkent viloyatida 50 mln dollarlik majmua oçdi. Jizzaxda işlab çiqaruvçi topmadik",
 "The largest and fastest-growing group. Check first which panels local makers cannot supply.": "Eng yirik va eng tez ösayotgan guruh. Avval mahalliy zavodlar qaysi şçitlarni yetkazib bera olmasligini aniqlang.",
 "$263 million imported in 2025. Public projects must use at least 70% local cable": "2025-yilda 263 mln dollarlik import. Budjet loyihalarida kabelning kamida 70% i mahalliy böliş kerak",
-"41 cable projects worth $2.5 billion are planned nationwide. We found no maker in Jizzakh": "Mamlakat böyiça 2,5 mlrd dollarlik 41 ta kabel loyihasi rejalaştirilgan. Jizzaxda işlab çiqaruvçi topmadik",
 "Demand is protected, but many rivals are coming. Secure copper and buyers first.": "Talab himoyalangan, ammo raqobatçilar köpayadi. Avval mis va xaridorlarni taʼminlang.",
 "$176 million imported in 2025. The 70% local rule also applies": "2025-yilda 176 mln dollarlik import. 70% qoidasi bunga ham tegişli",
 "The Chirchiq plant made 4,400 MVA in 2025. A new plant for 5,000 MVA a year was agreed in November 2026": "Çirçiq zavodi 2025-yilda 4 400 MVA işlab çiqardi. 2026-yil noyabrda yiliga 5 000 MVA quvvatli yangi zavod kelişildi",
@@ -1113,5 +1112,8 @@
 "UN Comtrade, supplier China": "UN Comtrade, yetkazib beruvçi — Xitoy",
 "<0>UN Comtrade, supplier China</0>": "<0>UN Comtrade, yetkazib beruvçi — Xitoy</0>",
 "UN Comtrade, supplier Russia": "UN Comtrade, yetkazib beruvçi — Rossiya",
-"<0>UN Comtrade, supplier Russia</0>": "<0>UN Comtrade, yetkazib beruvçi — Rossiya</0>"
+"<0>UN Comtrade, supplier Russia</0>": "<0>UN Comtrade, yetkazib beruvçi — Rossiya</0>",
+"Basalt Wool; Basalt Uzbekistan cluster": "Basalt Wool; Basalt Uzbekistan klasteri",
+"Car wiring and optical cable makers": "Avtomobil simi va optik kabel işlab çiqaruvçilar",
+"41 cable projects worth $2.5 billion are planned nationwide. In Jizzakh we found makers of car wiring and optical cable, but none of power cable": "Mamlakat böyiça 2,5 mlrd dollarlik 41 ta kabel loyihasi rejalaştirilgan. Jizzaxda avtomobil simi va optik kabel işlab çiqaruvçilarni topdik, kuç kabelini emas"
 }

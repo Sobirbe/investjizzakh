@@ -1,0 +1,525 @@
+{
+ "common": {
+  "h": [
+   "Feasibility briefs",
+   "Обзоры перспективности проектов",
+   "Loyihalarning dastlabki tahlili",
+   "可行性简报"
+  ],
+  "lead": [
+   "A first look at three products from the import list. These are not full feasibility studies and not investment advice.",
+   "Первичный взгляд на три товара из списка импорта. Это не полноценные ТЭО и не инвестиционная рекомендация.",
+   "Import röyxatidagi uç mahsulotga dastlabki nazar. Bu töliq texnik-iqtisodiy asoslaş ham, investitsiya maslahati ham emas.",
+   "对进口清单中三类产品的初步研判。本简报不是完整的可行性研究，也不构成投资建议。"
+  ],
+  "desc": [
+   "First-look briefs on cable, car brakes and suspension, and basalt wool insulation in Jizzakh.",
+   "Краткие обзоры по кабелю, тормозам и подвеске и базальтовой вате в Джизаке.",
+   "Jizzaxda kabel, tormoz va osma tizimi hamda bazalt paxtasi böyiça qisqa tahlillar.",
+   "吉扎克电缆、汽车制动与悬架、玄武岩棉的简要研判。"
+  ],
+  "product": [
+   "Product",
+   "Товар",
+   "Mahsulot",
+   "产品"
+  ],
+  "imp": [
+   "Imports 2025, USD million",
+   "Импорт 2025, млн долл.",
+   "Import 2025, mln dollar",
+   "2025年进口（百万美元）"
+  ],
+  "view": [
+   "Our first view",
+   "Наш первичный вывод",
+   "Dastlabki xulosamiz",
+   "初步看法"
+  ],
+  "know": [
+   "What we found",
+   "Что мы нашли",
+   "Nimani aniqladik",
+   "已查明的情况"
+  ],
+  "item": [
+   "Item",
+   "Показатель",
+   "Körsatkiç",
+   "项目"
+  ],
+  "detail": [
+   "Detail",
+   "Сведения",
+   "Maʼlumot",
+   "内容"
+  ],
+  "source": [
+   "Source",
+   "Источник",
+   "Manba",
+   "来源"
+  ],
+  "unk": [
+   "What we do not know",
+   "Чего мы не знаем",
+   "Nimani bilmaymiz",
+   "尚不清楚的事项"
+  ],
+  "chk": [
+   "Check before spending money",
+   "Проверьте до вложения денег",
+   "Pul sarflaşdan oldin tekşiring",
+   "投入资金前应核实"
+  ],
+  "all": [
+   "All briefs",
+   "Все обзоры",
+   "Barça tahlillar",
+   "全部简报"
+  ],
+  "ask": [
+   "Ask about this product",
+   "Задать вопрос по этому товару",
+   "Bu mahsulot haqida soʼrov yuboriş",
+   "咨询该产品"
+  ],
+  "link": [
+   "Three feasibility briefs",
+   "Три обзора перспективности",
+   "Uçta dastlabki tahlil",
+   "三份可行性简报"
+  ]
+ },
+ "briefs": [
+  {
+   "slug": "cable",
+   "title": [
+    "Cable and wire",
+    "Кабели и провода",
+    "Kabel va simlar",
+    "电线电缆"
+   ],
+   "imp": "263.0",
+   "verdict": [
+    "Study only a narrow product, such as low-voltage cable, and only with copper supply and buyers secured. Public demand is protected, but other cable plants are planned.",
+    "Изучать только узкий сегмент, например низковольтный кабель, и только при гарантированных поставках меди и покупателях. Спрос по госзаказу защищён, но планируются и другие кабельные заводы.",
+    "Faqat tor yönaliş, masalan past kuçlaniş kabelini organiş tavsiya etiladi — mis taʼminoti va xaridorlar kafolatlangandagina. Davlat buyurtmasi himoyalangan, ammo boşqa kabel zavodlari ham rejalaştirilgan.",
+    "仅建议研究细分产品（如低压电缆），且须先落实铜供应和买家。政府采购需求受保护，但全国还有其他电缆项目在规划中。"
+   ],
+   "rows": [
+    [
+     [
+      "Imports by type",
+      "Импорт по видам",
+      "Turlar böyiça import",
+      "分类进口"
+     ],
+     [
+      "Over 1,000 volts: $103.8 million. Up to 1,000 volts without connectors: $99.4 million. Vehicle wiring sets: $22.3 million. Other cable and wire: $37.5 million.",
+      "Свыше 1000 вольт: $103,8 млн. До 1000 вольт без соединителей: $99,4 млн. Жгуты проводов для транспорта: $22,3 млн. Прочие кабели и провода: $37,5 млн.",
+      "1000 voltdan yuqori: 103,8 mln dollar. 1000 voltgaça, ulagiçsiz: 99,4 mln dollar. Transport simlari töplami: 22,3 mln dollar. Boşqa kabel va simlar: 37,5 mln dollar.",
+      "1000伏以上：1.038亿美元；1000伏及以下（不带接头）：9940万美元；车用线束：2230万美元；其他电线电缆：3750万美元。"
+     ],
+     [
+      "fzc"
+     ]
+    ],
+    [
+     [
+      "Protected demand",
+      "Защищённый спрос",
+      "Himoyalangan talab",
+      "受保护的需求"
+     ],
+     [
+      "Publicly funded projects must buy at least 70% of cable from local makers.",
+      "Проекты за бюджетный счёт обязаны закупать не менее 70% кабеля у местных производителей.",
+      "Davlat mablağʼidagi loyihalar kabelning kamida 70 foizini mahalliy ishlab çiqaruvçilardan olişi şart.",
+      "公共资金项目的电缆至少70%须向本地厂商采购。"
+     ],
+     [
+      "pp304"
+     ]
+    ],
+    [
+     [
+      "Already in Jizzakh",
+      "Уже есть в Джизаке",
+      "Jizzaxda mavjud",
+      "吉扎克现有企业"
+     ],
+     [
+      "Jinting Automobile Electric makes wiring for cars. A joint venture for optical cable was set up in the free economic zone; its current output is not confirmed. We found no maker of power cable.",
+      "Jinting Automobile Electric выпускает автомобильную электропроводку. В СЭЗ создано совместное предприятие по оптическому кабелю; его нынешний выпуск не подтверждён. Производителя силового кабеля мы не нашли.",
+      "Jinting Automobile Electric avtomobil simlarini işlab çiqaradi. Erkin iqtisodiy zonada optik kabel boyiça qöşma korxona tuzilgan; hozirgi işlab çiqariş hajmi tasdiqlanmagan. Kuç kabeli işlab çiqaruvçini topmadik.",
+      "Jinting Automobile Electric生产汽车线束。自由经济区内设有光缆合资企业，其目前产量未经证实。未发现电力电缆生产商。"
+     ],
+     [
+      "jinting",
+      "goc"
+     ]
+    ],
+    [
+     [
+      "Competitors elsewhere",
+      "Конкуренты в других регионах",
+      "Boşqa hududlardagi raqobatçilar",
+      "其他地区的竞争者"
+     ],
+     [
+      "Enco Group is building a $60 million high-voltage cable plant in Tashkent region, with up to 25,000 tonnes a year. Nationally, 41 cable projects are planned.",
+      "Enco Group строит в Ташкентской области завод высоковольтного кабеля за $60 млн мощностью до 25 000 тонн в год. По стране запланирован 41 кабельный проект.",
+      "Enco Group Toşkent viloyatida yiliga 25 000 tonnagaça quvvatli, 60 mln dollarlik yuqori kuçlaniş kabeli zavodini qurmoqda. Mamlakat böyiça 41 ta kabel loyihasi rejalaştirilgan.",
+      "Enco Group正在塔什干州建设投资6000万美元的高压电缆厂，年产能最高2.5万吨。全国规划了41个电缆项目。"
+     ],
+     [
+      "enco",
+      "el164"
+     ]
+    ],
+    [
+     [
+      "Copper",
+      "Медь",
+      "Mis",
+      "铜"
+     ],
+     [
+      "The Almalyk plant's copper production capacity is reported at 300,000 tonnes a year. Who may buy it, and on what terms, is not confirmed.",
+      "Мощности Алмалыкского комбината по меди, как сообщается, составляют 300 000 тонн в год. Кто и на каких условиях может её покупать, не подтверждено.",
+      "Olmaliq kombinatining mis işlab çiqariş quvvati yiliga 300 000 tonna deb xabar qilingan. Uni kim va qanday şartlarda sotib oliși tasdiqlanmagan.",
+      "据报道，阿尔马雷克联合企业的铜产能为每年30万吨。谁可以采购、按何种条件采购尚未证实。"
+     ],
+     [
+      "cop",
+      "cureg"
+     ]
+    ]
+   ],
+   "unk": [
+    [
+     "Which cable types local plants already make enough of.",
+     "Каких видов кабеля местные заводы уже выпускают достаточно.",
+     "Qaysi kabel turlarini mahalliy zavodlar yetarli işlab çiqarayotgani.",
+     "哪些电缆品种本地工厂已能满足需求。"
+    ],
+    [
+     "Investment cost, operating cost and return. We give no estimate.",
+     "Объём инвестиций, эксплуатационные расходы и доходность. Мы их не оцениваем.",
+     "Investitsiya va ekspluatatsiya xarajatlari hamda daromadlilik. Biz baho bermaymiz.",
+     "投资额、运营成本和回报。我们不作估算。"
+    ],
+    [
+     "A serviced plot with enough power and water.",
+     "Участок с подведёнными сетями и достаточным электро- и водоснабжением.",
+     "Elektr va suv bilan yetarli taʼminlangan yer uçastkasi.",
+     "水电供应充足、配套齐全的地块。"
+    ]
+   ],
+   "chk": [
+    [
+     "A written copper supply offer.",
+     "Письменное предложение о поставке меди.",
+     "Mis yetkazib beriş böyiça yozma taklif.",
+     "铜供应的书面报价。"
+    ],
+    [
+     "Buyers for a named cable type, with volumes.",
+     "Покупателей на конкретный тип кабеля и их объёмы.",
+     "Aniq kabel turi böyiça xaridorlar va hajmlar.",
+     "特定电缆品种的买家及采购量。"
+    ],
+    [
+     "Whether your output would count as local under the 70% rule.",
+     "Будет ли ваша продукция считаться местной по правилу 70%.",
+     "Mahsulotingiz 70 foizlik qoida böyiça mahalliy hisoblanişi.",
+     "您的产品在70%规则下是否认定为本地产品。"
+    ]
+   ]
+  },
+  {
+   "slug": "brakes-suspension",
+   "title": [
+    "Car brakes and suspension",
+    "Тормоза и подвеска автомобилей",
+    "Avtomobil tormozi va osma tizimi",
+    "汽车制动与悬架"
+   ],
+   "imp": "210.1",
+   "verdict": [
+    "Worth studying, starting with carmakers' needs. For brake parts, check what the listed local company makes. For shock absorbers, a Jizzakh project is already planned, so find out who runs it.",
+    "Стоит изучить, начиная с потребностей автозаводов. По тормозным деталям выясните, что выпускает указанная в справочнике местная компания. По амортизаторам в Джизаке уже запланирован проект — узнайте, кто его ведёт.",
+    "Avtozavodlar ehtiyojidan boşlab organişga arziydi. Tormoz qismlari böyiça maʼlumotnomadagi mahalliy korxona nima işlab çiqarişini aniqlang. Amortizatorlar böyiça Jizzaxda loyiha allaqaçon rejalaştirilgan — uni kim yuritayotganini biling.",
+    "值得研究，应从整车厂需求入手。制动部件方面，请核实名录中的本地企业实际生产什么；减震器方面，吉扎克已有规划项目，请查明由谁实施。"
+   ],
+   "rows": [
+    [
+     [
+      "Imports",
+      "Импорт",
+      "Import",
+      "进口"
+     ],
+     [
+      "Brakes and brake parts: $139.8 million. Suspension, including shock absorbers: $70.3 million.",
+      "Тормоза и их части: $139,8 млн. Подвеска, включая амортизаторы: $70,3 млн.",
+      "Tormoz va uning qismlari: 139,8 mln dollar. Osma tizimi, amortizatorlar bilan: 70,3 mln dollar.",
+      "制动器及零件：1.398亿美元；悬架系统（含减震器）：7030万美元。"
+     ],
+     [
+      "fzc"
+     ]
+    ],
+    [
+     [
+      "Carmakers in Jizzakh",
+      "Автозаводы в Джизаке",
+      "Jizzaxdagi avtozavodlar",
+      "吉扎克整车厂"
+     ],
+     [
+      "ADM reported in March 2026 that it still imported shock absorbers and suspension parts. BYD is raising local content to at least 40%.",
+      "В марте 2026 года ADM всё ещё импортировал амортизаторы и детали подвески. BYD повышает локализацию не менее чем до 40%.",
+      "2026-yil mart oyida ADM amortizator va osma tizimi qismlarini hali import qilayotgan edi. BYD mahalliylaştiriş darajasini kamida 40 foizga yetkazmoqda.",
+      "2026年3月ADM仍在进口减震器和悬架部件。BYD正将本地化率提高到至少40%。"
+     ],
+     [
+      "autos",
+      "byd"
+     ]
+    ],
+    [
+     [
+      "Brake pads",
+      "Тормозные колодки",
+      "Tormoz kolodkalari",
+      "刹车片"
+     ],
+     [
+      "A business directory lists Avto Pad Systems, a brake pad company, in the Jizzakh industrial zone. We have not confirmed that it operates.",
+      "В бизнес-справочнике в промзоне Джизака значится компания по тормозным колодкам Avto Pad Systems. Её работу мы не подтвердили.",
+      "Biznes maʼlumotnomasida Jizzax sanoat zonasida Avto Pad Systems tormoz kolodkalari korxonasi körsatilgan. Uning işlayotganini tasdiqlamadik.",
+      "企业名录显示吉扎克工业区有一家刹车片企业Avto Pad Systems，其是否在运营尚未证实。"
+     ],
+     [
+      "avtopad"
+     ]
+    ],
+    [
+     [
+      "Shock absorbers",
+      "Амортизаторы",
+      "Amortizatorlar",
+      "减震器"
+     ],
+     [
+      "Production is planned in Jizzakh city.",
+      "В городе Джизаке запланировано производство.",
+      "Jizzax şahrida işlab çiqariş rejalaştirilgan.",
+      "计划在吉扎克市生产。"
+     ],
+     [
+      "reg"
+     ]
+    ],
+    [
+     [
+      "Price competition",
+      "Ценовая конкуренция",
+      "Narx raqobati",
+      "价格竞争"
+     ],
+     [
+      "Makers of electric and hybrid cars pay no customs duty on listed imported parts until 1 January 2030.",
+      "Производители электромобилей и гибридов до 1 января 2030 года не платят пошлину на ввозимые детали из перечня.",
+      "Elektr va gibrid avtomobil işlab çiqaruvçilari 2030-yil 1-yanvargaça röyxatdagi import qismlar uçun boj tölamaydi.",
+      "电动和混合动力汽车制造商进口清单内零部件，在2030年1月1日前免缴关税。"
+     ],
+     [
+      "evlaw"
+     ]
+    ]
+   ],
+   "unk": [
+    [
+     "How much of these imports goes to assembly and how much to repair.",
+     "Какая часть импорта идёт на сборку, а какая — на ремонт.",
+     "Importning qança qismi yiğʼişga, qançasi taʼmirga ketişi.",
+     "进口中用于整车装配和维修市场的比例。"
+    ],
+    [
+     "Carmakers' volumes, prices and approval requirements.",
+     "Объёмы, цены и требования автозаводов к поставщикам.",
+     "Avtozavodlar hajmi, narxlari va yetkazib beruvçiga talablari.",
+     "整车厂的采购量、价格和供应商认证要求。"
+    ],
+    [
+     "Investment cost, operating cost and return. We give no estimate.",
+     "Объём инвестиций, эксплуатационные расходы и доходность. Мы их не оцениваем.",
+     "Investitsiya va ekspluatatsiya xarajatlari hamda daromadlilik. Biz baho bermaymiz.",
+     "投资额、运营成本和回报。我们不作估算。"
+    ],
+    [
+     "A serviced plot with enough power and water.",
+     "Участок с подведёнными сетями и достаточным электро- и водоснабжением.",
+     "Elektr va suv bilan yetarli taʼminlangan yer uçastkasi.",
+     "水电供应充足、配套齐全的地块。"
+    ]
+   ],
+   "chk": [
+    [
+     "A written part list and yearly volumes from a carmaker.",
+     "Письменный перечень деталей и годовые объёмы от автозавода.",
+     "Avtozavoddan qismlar röyxati va yillik hajm yozma şaklda.",
+     "整车厂书面提供的零件清单和年需求量。"
+    ],
+    [
+     "What Avto Pad Systems makes today.",
+     "Что сегодня выпускает Avto Pad Systems.",
+     "Avto Pad Systems bugun nima işlab çiqarayotgani.",
+     "Avto Pad Systems目前生产什么。"
+    ],
+    [
+     "Who leads the planned shock absorber project, and whether they want a partner.",
+     "Кто ведёт запланированный проект амортизаторов и нужен ли ему партнёр.",
+     "Rejalaştirilgan amortizator loyihasini kim yuritadi va unga hamkor kerakmi.",
+     "规划中的减震器项目由谁牵头、是否寻求合作伙伴。"
+    ]
+   ]
+  },
+  {
+   "slug": "basalt-wool",
+   "title": [
+    "Basalt wool insulation",
+    "Теплоизоляция из базальтовой ваты",
+    "Bazalt paxtasidan issiqlik izolyatsiyasi",
+    "玄武岩棉保温材料"
+   ],
+   "imp": "6.8",
+   "verdict": [
+    "Do not plan a new plant to replace imports. Imports are small and Jizzakh already has producers. A case would need export buyers or the purchase of an existing plant.",
+    "Не планируйте новый завод ради замещения импорта: импорт мал, а производители в Джизаке уже есть. Проект имеет смысл только при наличии экспортных покупателей или при покупке действующего завода.",
+    "Importni almaştiriş uçun yangi zavod rejalaştirmang: import kiçik, Jizzaxda esa işlab çiqaruvçilar bor. Loyiha faqat eksport xaridorlari bölsa yoki mavjud zavod sotib olinsa asosli boladi.",
+    "不建议为替代进口而新建工厂：进口规模很小，吉扎克已有生产商。只有落实出口买家或收购现有工厂，项目才可能成立。"
+   ],
+   "rows": [
+    [
+     [
+      "Imports",
+      "Импорт",
+      "Import",
+      "进口"
+     ],
+     [
+      "Mineral wool in bulk, sheets or rolls: $6.8 million, about 6,400 tonnes.",
+      "Минеральная вата россыпью, в плитах или рулонах: $6,8 млн, около 6400 тонн.",
+      "Sočiluvçan, plita yoki rulon körinişidagi mineral paxta: 6,8 mln dollar, taxminan 6400 tonna.",
+      "散状、板状或卷状矿物棉：680万美元，约6400吨。"
+     ],
+     [
+      "fzc"
+     ]
+    ],
+    [
+     [
+      "Planned capacity",
+      "Планируемая мощность",
+      "Rejalaştirilgan quvvat",
+      "规划产能"
+     ],
+     [
+      "Decree project JZ-M27 in Forish: 20,000 tonnes a year, about three times those imports. We have not verified whether it operates.",
+      "Проект JZ-M27 по постановлению в Фарише: 20 000 тонн в год, примерно втрое больше этого импорта. Работает ли он, мы не проверяли.",
+      "Forişdagi qarordagi JZ-M27 loyihasi: yiliga 20 000 tonna, şu importdan taxminan uç baravar köp. U işlayotganini tekşirmadik.",
+      "决议项目JZ-M27（法里什区）：年产2万吨，约为上述进口量的三倍。是否投产未经核实。"
+     ],
+     [
+      "pq35"
+     ]
+    ],
+    [
+     [
+      "Producers already in Forish",
+      "Производители в Фарише",
+      "Forişdagi işlab çiqaruvçilar",
+      "法里什区现有生产商"
+     ],
+     [
+      "Basalt Wool makes insulation boards. The Basalt Uzbekistan cluster reported processing 177,000 tonnes of basalt a year into 42 products, including boards.",
+      "Basalt Wool выпускает теплоизоляционные плиты. Кластер Basalt Uzbekistan сообщал о переработке 177 000 тонн базальта в год в 42 вида продукции, включая плиты.",
+      "Basalt Wool issiqlik izolyatsiyasi plitalarini işlab çiqaradi. Basalt Uzbekistan klasteri yiliga 177 000 tonna bazaltni plitalar bilan birga 42 turdagi mahsulotga qayta işlaşini maʼlum qilgan.",
+      "Basalt Wool生产保温板。Basalt Uzbekistan集群称每年将17.7万吨玄武岩加工成包括保温板在内的42种产品。"
+     ],
+     [
+      "bwool",
+      "bcluster"
+     ]
+    ],
+    [
+     [
+      "A warning sign",
+      "Тревожный сигнал",
+      "Ogohlantiruvçi belgi",
+      "风险信号"
+     ],
+     [
+      "A basalt products plant in Forish was put up for auction over debts in 2026.",
+      "В 2026 году завод базальтовых изделий в Фарише выставили на торги за долги.",
+      "2026-yilda Forişdagi bazalt mahsulotlari zavodi qarzlar sababli auksionga qöyildi.",
+      "2026年，法里什区一家玄武岩制品厂因债务被拍卖。"
+     ],
+     [
+      "bas"
+     ]
+    ]
+   ],
+   "unk": [
+    [
+     "How much wool local plants make and sell, and at what price.",
+     "Сколько ваты производят и продают местные заводы и по какой цене.",
+     "Mahalliy zavodlar qancha paxta işlab çiqarib sotayotgani va narxi.",
+     "本地工厂的产量、销量和价格。"
+    ],
+    [
+     "The result of the auction.",
+     "Результат торгов.",
+     "Auksion natijasi.",
+     "拍卖结果。"
+    ],
+    [
+     "Investment cost, operating cost and return. We give no estimate.",
+     "Объём инвестиций, эксплуатационные расходы и доходность. Мы их не оцениваем.",
+     "Investitsiya va ekspluatatsiya xarajatlari hamda daromadlilik. Biz baho bermaymiz.",
+     "投资额、运营成本和回报。我们不作估算。"
+    ],
+    [
+     "A serviced plot with enough power and water.",
+     "Участок с подведёнными сетями и достаточным электро- и водоснабжением.",
+     "Elektr va suv bilan yetarli taʼminlangan yer uçastkasi.",
+     "水电供应充足、配套齐全的地块。"
+    ]
+   ],
+   "chk": [
+    [
+     "Why the auctioned plant failed.",
+     "Почему прогорел выставленный на торги завод.",
+     "Auksionga qöyilgan zavod nega muvaffaqiyatsiz bölgani.",
+     "被拍卖工厂经营失败的原因。"
+    ],
+    [
+     "Export buyers and delivery cost, since wool is bulky.",
+     "Экспортных покупателей и стоимость доставки: вата объёмна.",
+     "Eksport xaridorlari va yetkazib beriş narxi, çunki paxta katta hajmli.",
+     "出口买家及运费（岩棉体积大）。"
+    ],
+    [
+     "Whether project JZ-M27 has started.",
+     "Запущен ли проект JZ-M27.",
+     "JZ-M27 loyihasi boşlanganmi.",
+     "JZ-M27项目是否已启动。"
+    ]
+   ]
+  }
+ ]
+}

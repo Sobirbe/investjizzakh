@@ -598,5 +598,53 @@
   "UN Comtrade, supplier Russia",
   "2025",
   "2 January 2027"
+ ],
+ "fzc": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=0&includeDesc=true&cmdCode=854411,854419,854420,854430,854442,854449,854460,870830,870880,680610",
+  "UN Comtrade, detailed product lines",
+  "2025",
+  "2 January 2027"
+ ],
+ "jinting": [
+  "https://uza.uz/en/posts/jizzaxda-avtomobilsozlikni-kengaytirishga-684-million-dollar-sarmoya-kiritiladi_927152",
+  "UzA (in Uzbek)",
+  "23 Oct 2026",
+  "2 January 2027"
+ ],
+ "goc": [
+  "https://en.trend.az/business/it/3311819.html",
+  "Trend",
+  "6 Oct 2020",
+  "2 January 2027"
+ ],
+ "enco": [
+  "https://daryo.uz/en/2026/02/13/cable-plant-in-uzbekistan-to-export-140mn-annually/",
+  "Daryo",
+  "13 Feb 2026",
+  "2 January 2027"
+ ],
+ "cop": [
+  "https://www.spot.uz/en/2026/11/09/electric-tech-leap",
+  "Spot.uz",
+  "9 Nov 2026",
+  "2 January 2027"
+ ],
+ "avtopad": [
+  "https://www.goldenpages.uz/en/company/?Id=84084",
+  "Golden Pages directory",
+  "undated",
+  "2 January 2027"
+ ],
+ "bwool": [
+  "https://basaltwool.uz/production/",
+  "Basalt Wool company website",
+  "undated",
+  "2 January 2027"
+ ],
+ "bcluster": [
+  "https://www.uzdaily.uz/ru/farishskoe-predpriiatie-prevratilos-v-klaster/",
+  "UzDaily (in Russian)",
+  "8 Apr 2024",
+  "2 January 2027"
  ]
 }

@@ -153,3 +153,8 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 ## Import substitution page (merged and live)
 - `imports/`: 30 HS headings, imports 2021 and 2025, China and Russia shares, related producers and decree plans. Data in `data/imports.json` (UN Comtrade public preview, accessed 2 January 2027).
 - Not done: domestic output and buyers by group; other supplier countries; narrower HS lines inside each group.
+
+## Feasibility briefs (preview, branch invest-2.0, not merged)
+- Cable and wire, car brakes and suspension, basalt wool insulation; four languages; data in data/feasibility.json.
+- Fixes producer gaps on the import and electrical pages (basalt wool makers, car wiring and optical cable makers).
+- Not established: costs, returns, domestic output, buyers, current operation of Avto Pad Systems and the optical cable venture.

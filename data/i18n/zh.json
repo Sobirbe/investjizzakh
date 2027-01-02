@@ -1003,7 +1003,6 @@
 "NURA Electric opened a $50 million complex in Tashkent region in September 2026. We found no maker in Jizzakh": "NURA Electric 于2026年9月在塔什干州启用5000万美元的综合体；我们未在吉扎克找到生产商",
 "The largest and fastest-growing group. Check first which panels local makers cannot supply.": "规模最大、增长最快。先了解本地厂家无法供应哪些柜型。",
 "$263 million imported in 2025. Public projects must use at least 70% local cable": "2025年进口2.63亿美元；财政项目电缆本地化率须不低于70%",
-"41 cable projects worth $2.5 billion are planned nationwide. We found no maker in Jizzakh": "全国规划41个电缆项目，总额25亿美元；我们未在吉扎克找到生产商",
 "Demand is protected, but many rivals are coming. Secure copper and buyers first.": "需求有保障，但竞争者众多。先落实铜料和买家。",
 "$176 million imported in 2025. The 70% local rule also applies": "2025年进口1.76亿美元；同样适用70%本地化规定",
 "The Chirchiq plant made 4,400 MVA in 2025. A new plant for 5,000 MVA a year was agreed in November 2026": "奇尔奇克工厂2025年产量4,400 MVA；2026年11月签约新建年产5,000 MVA工厂",
@@ -1113,5 +1112,8 @@
 "UN Comtrade, supplier China": "UN Comtrade，供应国：中国",
 "<0>UN Comtrade, supplier China</0>": "<0>UN Comtrade，供应国：中国</0>",
 "UN Comtrade, supplier Russia": "UN Comtrade，供应国：俄罗斯",
-"<0>UN Comtrade, supplier Russia</0>": "<0>UN Comtrade，供应国：俄罗斯</0>"
+"<0>UN Comtrade, supplier Russia</0>": "<0>UN Comtrade，供应国：俄罗斯</0>",
+"Basalt Wool; Basalt Uzbekistan cluster": "Basalt Wool；Basalt Uzbekistan集群",
+"Car wiring and optical cable makers": "汽车线束和光缆生产商",
+"41 cable projects worth $2.5 billion are planned nationwide. In Jizzakh we found makers of car wiring and optical cable, but none of power cable": "全国规划41个电缆项目，总额25亿美元；在吉扎克发现了汽车线束和光缆生产商，但没有电力电缆生产商"
 }

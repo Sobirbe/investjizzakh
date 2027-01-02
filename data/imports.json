@@ -29,7 +29,7 @@
    "usd_m_2025": 11.48,
    "china_2025": 3.09,
    "russia_2025": 2.33,
-   "producer": null,
+   "producer": "basalt",
    "decree": [
     "JZ-M27"
    ]
@@ -128,7 +128,7 @@
    "usd_m_2025": 262.97,
    "china_2025": 128.04,
    "russia_2025": 76.98,
-   "producer": null,
+   "producer": "cable",
    "decree": []
   },
   {
