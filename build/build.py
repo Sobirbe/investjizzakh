@@ -13,7 +13,7 @@ PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportuni
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/pq35/","All 99 decree projects"),("opportunities/#classes","How we classify")]),
  ("Sectors", ("sectors","imports","feasibility","market","car-parts","electrical"), [("imports/","Import substitution"),("feasibility/","Feasibility briefs"),("market/","Building materials market"),("car-parts/","Car parts market"),("electrical/","Electrical equipment market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
- ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
+ ("Map and land", ("land","map","districts"), [("map/","Investment map"),("districts/","District profiles"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#industry","Relief by industry"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
  ("About", ("sources",), [("sources/#about","About this guide"),("sources/","Sources and method")])]
@@ -39,7 +39,7 @@ def choropleth(link=""):
         tot = z["total"] + (zone["E"]["total"] if zid == "B" else 0)
         marks += f'<a class="{cls}" data-z="{zid}" data-free="{z["free"]}" data-total="{tot:.1f}" href="{link}#zone-{zid}" aria-label="{e(z["name"])}: {ha(z["free"])} of {ha(z["total"])} hectares reported as available"><path d="{v["d"]}"/></a>'
         labels += f'<text class="nm" x="{x - (30 if zid == "D" else 0)}" y="{y-(68 if zid == "D" else 34)}">{name}</text><text class="big" data-z="{zid}" x="{x}" y="{y+8}">{ha(z["free"])}</text><text x="{x}" y="{y+42}">{letters}</text>'
-    names = {'1708201': 'Arnasoy', '1708204': 'Bakhmal', '1708209': 'Gallaorol', '1708212': 'Sharaf Rashidov', '1708215': 'Dustlik', '1708218': 'Zomin', '1708220': 'Zarbdor', '1708223': 'Mirzachul', '1708225': 'Zafarabad', '1708228': 'Pakhtakor', '1708235': 'Forish', '1708237': 'Yangiabad'}
+    names = {'1708201': 'Arnasoy', '1708204': 'Bakhmal', '1708209': 'Gallaorol', '1708212': 'Sharaf Rashidov', '1708215': 'Dustlik', '1708218': 'Zomin', '1708220': 'Zarbdor', '1708223': 'Mirzachul', '1708225': 'Zafarobod', '1708228': 'Pakhtakor', '1708235': 'Forish', '1708237': 'Yangiobod'}
     for k, name in names.items():
         if k not in shade:
             x, y = G["districts"][k]["at"]
@@ -324,7 +324,25 @@ f'''<section class="white"><div class="charts">{bars("Real growth, %", [g-100 fo
 <p class="meta">Per-person values are our calculation, using population at the start of 2025. Navoi is a mining region, so its values are unusually high. A lower wage can mean lower labour costs and also lower productivity. The population series differs from the census-based figure on the home page. {src("sgrp","sgrowth","swage","sinv","sexp","spop")}</p></section>''')
 
 # ---------- investment map
-DIST = {"1708401":"Jizzakh city","1708201":"Arnasoy","1708204":"Bakhmal","1708209":"Gallaorol","1708212":"Sharaf Rashidov","1708215":"Dustlik","1708218":"Zomin","1708220":"Zarbdor","1708223":"Mirzachul","1708225":"Zafarabad","1708228":"Pakhtakor","1708235":"Forish","1708237":"Yangiabad"}
+DT = {k: v[0] for k, v in load("districts_text.json").items()}
+DSTAT = load("district_stats.json")
+DECR0 = load("decree.json")
+ZD = {"A":"gallaorol","B":"zomin","D":"rash","E":"zomin"}
+def dstats(k):
+    xs = [x for x in DECR0["items"] if x["district"] == k]; s = DSTAT[k]; zs = [z for z in Z if ZD.get(z["id"]) == k]
+    return {"items": xs, "zones": zs, "code": s["code"], "name": DECR0["districts"][k][0], "pop": s["pop2026"], "chg": (s["pop2026"]/s["pop2021"]-1)*100,
+            "n": len(xs), "inv": sum(x["cost_usd_k"] for x in xs)/1000, "jobs": sum(x["jobs"] for x in xs), "land": sum(z["free"] for z in zs) if zs else None}
+def dtitle(k): return DECR0["districts"][k][0] + ("" if k == "city" else " district")
+def drowsof(d): return [[DT["pop"], f'{d["pop"]:,.1f}'], [DT["chg"], f'{d["chg"]:+.0f}%'], [DT["n"], str(d["n"])], [DT["inv"], f'{d["inv"]:,.1f}'], [DT["jobs"], f'{d["jobs"]:,}'], [DT["land"], DT["nozone"] if d["land"] is None else f'{d["land"]:,.1f}']]
+def dcards():
+    out = ""
+    for k in DECR0["districts"]:
+        d = dstats(k)
+        dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in drowsof(d))
+        land = "" if d["land"] is None else d["land"]
+        out += f'<li data-k="{d["code"]}" data-pop="{d["pop"]}" data-n="{d["n"]}" data-inv="{d["inv"]:.1f}" data-jobs="{d["jobs"]}" data-land="{land}"><h3>{dtitle(k)}</h3><dl>{dl}</dl><p><a class="btn" href="../districts/{k}/">{DT["open"]}</a></p></li>'
+    return f'<ul id="dcards" hidden>{out}</ul>'
+DIST = {"1708401":"Jizzakh city","1708201":"Arnasoy","1708204":"Bakhmal","1708209":"Gallaorol","1708212":"Sharaf Rashidov","1708215":"Dustlik","1708218":"Zomin","1708220":"Zarbdor","1708223":"Mirzachul","1708225":"Zafarobod","1708228":"Pakhtakor","1708235":"Forish","1708237":"Yangiobod"}
 OKEY = {"city":"1708401","rash":"1708212","zomin":"1708218","forish":"1708235","gallaorol":"1708209","zarbdor":"1708220","dustlik":"1708215","arnasoy":"1708201","mirza":"1708223","pakhta":"1708228"}
 PDIST = {0:"1708401",1:"1708225",2:"1708235",3:"1708209",4:"1708212"}
 ISEC = {"Automotive":"auto","Building materials and glass":"mat","Energy and utilities":"energy"}
@@ -356,12 +374,33 @@ f'''<section class="white imap"><form id="mapf"><label>Search<input type="search
 <label>District<select name="district">{options(DIST.items(), "All districts")}</select></label>
 <label>Sector<select name="sector">{options(SNAME.items(), "All sectors")}</select></label>
 <label>Status<select name="status">{options([(x,x) for x in STATUSES], "Any status")}</select></label>
+<label>{DT["colour"]}<select name="metric"><option value="">{DT["c0"]}</option><option value="pop">{DT["cpop"]}</option><option value="inv">{DT["cinv"]}</option><option value="jobs">{DT["jobs"]}</option><option value="n">{DT["n"]}</option><option value="land">{DT["cland"]}</option></select></label>
 <fieldset><legend>Layers</legend><label><input type="checkbox" name="bounds" checked><span>District boundaries</span></label><label><input type="checkbox" name="zone" checked><i class="mk zone"></i><span>Industrial zones</span></label><label><input type="checkbox" name="inv" checked><i class="mk inv"></i><span>Investors</span></label><label><input type="checkbox" name="opp" checked><i class="mk opp"></i><span>Listed projects</span></label></fieldset></form>
-<div class="mapcols"><div><div id="imap" role="region" aria-label="Investment map"><p>The map needs JavaScript. Everything on it is in the list.</p></div>
+<div class="mapcols"><div><p class="maptools"><button type="button" id="mreset">{DT["reset"]}</button><button type="button" id="mbig" aria-pressed="false">{DT["big"]}</button><span id="msmall" hidden>{DT["small"]}</span></p><div id="imap" role="region" aria-label="Investment map"><p>The map needs JavaScript. Everything on it is in the list.</p></div>
+<ul id="mlegend" class="scale" hidden></ul><div id="dcard" role="status"><p>{DT["tap"]}</p></div>{dcards()}
 <p class="meta">Markers show a district or town, not a plot. District lines are not official: © OpenStreetMap contributors (ODbL), HDX, pdlpad. Roads, railways and airports appear on the background map. Power, water and gas networks are not mapped here.</p></div>
 <div><p class="meta" id="mapn" role="status"></p><span id="showon" hidden>Show on map</span><ul class="mlist">{mapitems()}</ul></div></div></section>''', maps=True)
 out = R/"en"/"map"/"index.html"
 out.write_text(out.read_text(encoding="utf-8").replace('<script id="pts"', f'<script id="geo" type="application/json">{(R/"data"/"districts.geo.json").read_text()}</script><script id="pts"').replace('</body>', f'<script src="../../assets/map.js?v={ver("map.js")}"></script></body>'), encoding="utf-8")
+
+# ---------- district profiles
+order = sorted(DECR0["districts"], key=lambda k: -dstats(k)["pop"])
+page("districts", DT["h"], DT["lead"], head(DT["h"], DT["lead"]) +
+f'''<section class="white">{table(["District", DT["pop"], DT["n"], DT["inv"], DT["jobs"], DT["land"]], [[f'<a href="{k}/">{dname(k)}</a>', f'{d["pop"]:,.1f}', str(d["n"]), f'{d["inv"]:,.1f}', f'{d["jobs"]:,}', DT["nozone"] if d["land"] is None else f'{d["land"]:,.1f}'] for k in order for d in [dstats(k)]])}
+<p class="meta">{DT["note"]}</p><p class="meta">{src("spop", "pq35")}</p><p><a href="../map/">{DT["onmap"]}</a></p></section>''')
+for k in DECR0["districts"]:
+    d = dstats(k)
+    plist = table(["Project", "Cost, USD million", "Planned jobs", "Decree date"], [[(f'<a href="../../opportunities/{x["id"].lower()}/">{e(x["title"][0])}</a>' if x["id"] in BRIEF else e(x["title"][0])) + f'<div class="pid">{x["id"]} · {e(x["mahalla"][0])}</div>', usd(x["cost_usd_k"]) if x["cost_usd_k"] else "Not stated", f'{x["jobs"]:,}', x["date"]] for x in sorted(d["items"], key=lambda x: -x["cost_usd_k"])])
+    zt = table(["Zone", "Total, ha", "Reported available, ha"], [[f'<a href="../../land/#zone-{z["id"]}">{e(z["name"])}</a>', ha(z["total"]), ha(z["free"])] for z in d["zones"]]) + f'<p class="meta">{src("brochure")}</p>' if d["zones"] else f'<p>{DT["znone"]}</p>'
+    here = [x for x in I if x["point"] is not None and PDIST.get(x["point"]) == d["code"]]
+    inv = "<ul>" + "".join(f'<li><b>{e(x["name"])}</b><p>{x["what"]}</p><p class="meta">{src(x["src"])}</p></li>' for x in here) + "</ul>" if here else f'<p>{DT["invnone"]}</p>'
+    page("districts/" + k, dtitle(k), DT["lead"], head(dtitle(k), DT["lead"]) +
+    f'''<section class="white"><p><a href="../">{DT["all"]}</a></p><p><a href="../../map/?district={d["code"]}">{DT["onmap"]}</a></p><h2>{DT["key"]}</h2><dl class="kf">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in drowsof(d))}</dl><p class="meta">{DT["note"]}</p><p class="meta">{src("spop", "pq35")}</p></section>
+<section><h2>{DT["zones"]}</h2>{zt}</section>
+<section class="white"><h2>{DT["invs"]}</h2>{inv}</section>
+<section><h2>{DT["plist"]}</h2>{plist}</section>
+<section class="white"><h2>{DT["unk"]}</h2><ul><li>{DT["u1"]}</li><li>{DT["u2"]}</li><li>{DT["u3"]}</li></ul><p><a class="btn" href="../../invest/#enquiry">Send an enquiry</a></p></section>''')
+
 
 # ---------- sectors
 def sector(i, name, why, buyers, check, nxt):

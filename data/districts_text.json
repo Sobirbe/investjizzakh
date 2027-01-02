@@ -1,0 +1,194 @@
+{
+ "h": [
+  "District profiles",
+  "Профили районов",
+  "Tumanlar profili",
+  "各区概况"
+ ],
+ "lead": [
+  "Jizzakh city and the 12 districts: people, planned projects, industrial land and listed investors.",
+  "Город Джизак и 12 районов: население, запланированные проекты, промышленные земли и инвесторы.",
+  "Jizzax şahri va 12 tuman: aholi, rejalaştirilgan loyihalar, sanoat yerlari va investorlar.",
+  "吉扎克市和12个区：人口、规划项目、工业用地和投资者。"
+ ],
+ "pop": [
+  "Population, thousand",
+  "Население, тыс. чел.",
+  "Aholi, ming kişi",
+  "人口（千人）"
+ ],
+ "chg": [
+  "Population change since 2021",
+  "Изменение населения с 2021 года",
+  "2021-yildan beri aholi özgarişi",
+  "2021年以来人口变化"
+ ],
+ "n": [
+  "Decree projects",
+  "Проекты по постановлению",
+  "Qarordagi loyihalar",
+  "决议项目数"
+ ],
+ "inv": [
+  "Planned investment, USD million",
+  "Плановые инвестиции, млн долл.",
+  "Rejadagi investitsiya, mln dollar",
+  "计划投资（百万美元）"
+ ],
+ "jobs": [
+  "Planned jobs",
+  "Плановые рабочие места",
+  "Rejadagi iş örinlari",
+  "计划就业岗位"
+ ],
+ "land": [
+  "Industrial land reported as available, ha",
+  "Свободные промышленные земли по отчётам, га",
+  "Bosh sanoat yeri (hisobotlarga köra), ga",
+  "报告的可用工业用地（公顷）"
+ ],
+ "nozone": [
+  "No zone placed here",
+  "Зон здесь не отмечено",
+  "Bu yerda zona belgilanmagan",
+  "此处未标注园区"
+ ],
+ "key": [
+  "Key figures",
+  "Основные показатели",
+  "Asosiy körsatkiçlar",
+  "主要指标"
+ ],
+ "note": [
+  "Population is for 1 January 2026. Project figures are plans in decree PQ-35, not results or offers to invest.",
+  "Население — на 1 января 2026 года. Данные о проектах — это планы из постановления ПҚ-35, а не результаты и не предложения инвестировать.",
+  "Aholi soni 2026-yil 1-yanvar holatiga. Loyiha raqamlari PQ-35 qaroridagi rejalar, natija yoki taklif emas.",
+  "人口为2026年1月1日数据。项目数据是PQ-35号决议中的计划，并非实际成果或招商要约。"
+ ],
+ "plist": [
+  "Decree projects here",
+  "Проекты по постановлению в этом районе",
+  "Bu hududdagi qaror loyihalari",
+  "本区决议项目"
+ ],
+ "zones": [
+  "Industrial zones",
+  "Промышленные зоны",
+  "Sanoat zonalari",
+  "工业园区"
+ ],
+ "znone": [
+  "No industrial zone is placed in this district in our data. The sites of the Jizzakh free economic zone are not verified.",
+  "В наших данных в этом районе нет промышленной зоны. Расположение участков Джизакской СЭЗ не проверено.",
+  "Maʼlumotlarimizda bu hududda sanoat zonasi yöq. Jizzax erkin iqtisodiy zonasi uçastkalarining joylaşuvi tekşirilmagan.",
+  "本站数据中本区没有工业园区。吉扎克自由经济区各片区的位置尚未核实。"
+ ],
+ "invs": [
+  "Investors listed here",
+  "Инвесторы в этом районе",
+  "Bu hududdagi investorlar",
+  "本区已列投资者"
+ ],
+ "invnone": [
+  "None of the investors on this site is placed here. This does not mean there are none.",
+  "Никто из инвесторов на этом сайте здесь не отмечен. Это не значит, что их нет.",
+  "Saytdagi investorlardan birortasi bu yerda belgilanmagan. Bu ular yöq degani emas.",
+  "本站所列投资者均未标注在本区，但这不代表本区没有投资者。"
+ ],
+ "unk": [
+  "What we do not know",
+  "Чего мы не знаем",
+  "Nimani bilmaymiz",
+  "尚不清楚的事项"
+ ],
+ "u1": [
+  "Spare power, water and gas capacity.",
+  "Свободные мощности по электричеству, воде и газу.",
+  "Elektr, suv va gaz böyiça bosh quvvat.",
+  "电、水、气的富余容量。"
+ ],
+ "u2": [
+  "Wages and workforce skills in this district.",
+  "Зарплаты и квалификация кадров в этом районе.",
+  "Bu hududda iş haqi va kadrlar malakasi.",
+  "本区工资水平和劳动力技能。"
+ ],
+ "u3": [
+  "Whether any of these projects has been completed or seeks a partner.",
+  "Завершены ли эти проекты и ищут ли они партнёров.",
+  "Loyihalar tugallanganmi va hamkor qidirayaptimi.",
+  "这些项目是否已完成、是否寻求合作伙伴。"
+ ],
+ "all": [
+  "All districts",
+  "Все районы",
+  "Barça tumanlar",
+  "全部区市"
+ ],
+ "onmap": [
+  "Show on the map",
+  "Показать на карте",
+  "Xaritada körsatiş",
+  "在地图上查看"
+ ],
+ "open": [
+  "Open profile",
+  "Открыть профиль",
+  "Profilni oçiş",
+  "查看概况"
+ ],
+ "colour": [
+  "Colour districts by",
+  "Раскрасить районы по",
+  "Tumanlarni böyaş",
+  "区域着色依据"
+ ],
+ "c0": [
+  "No colour",
+  "Без раскраски",
+  "Böyaşsiz",
+  "不着色"
+ ],
+ "cpop": [
+  "Population",
+  "Население",
+  "Aholi",
+  "人口"
+ ],
+ "cinv": [
+  "Planned investment",
+  "Плановые инвестиции",
+  "Rejadagi investitsiya",
+  "计划投资"
+ ],
+ "cland": [
+  "Available land",
+  "Свободные земли",
+  "Bosh yerlar",
+  "可用土地"
+ ],
+ "reset": [
+  "Reset view",
+  "Вся область",
+  "Butun viloyat",
+  "显示全区域"
+ ],
+ "big": [
+  "Larger map",
+  "Увеличить карту",
+  "Xaritani kattalaştiriş",
+  "放大地图"
+ ],
+ "small": [
+  "Smaller map",
+  "Уменьшить карту",
+  "Xaritani kiçraytiriş",
+  "缩小地图"
+ ],
+ "tap": [
+  "Tap a district to see its figures.",
+  "Нажмите на район, чтобы увидеть показатели.",
+  "Körsatkiçlarni köriş uçun tumanni bosing.",
+  "点击区域查看数据。"
+ ]
+}
