@@ -154,12 +154,12 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - `imports/`: 30 HS headings, imports 2021 and 2025, China and Russia shares, related producers and decree plans. Data in `data/imports.json` (UN Comtrade public preview, accessed 2 January 2027).
 - Not done: domestic output and buyers by group; other supplier countries; narrower HS lines inside each group.
 
-## Feasibility briefs (preview, branch invest-2.0, not merged)
+## Feasibility briefs (merged and live)
 - Cable and wire, car brakes and suspension, basalt wool insulation; four languages; data in data/feasibility.json.
 - Fixes producer gaps on the import and electrical pages (basalt wool makers, car wiring and optical cable makers).
 - Not established: costs, returns, domestic output, buyers, current operation of Avto Pad Systems and the optical cable venture.
 
-## District profiles and interactive map (preview, branch invest-2.0, not merged)
+## District profiles and interactive map (merged and live)
 - 13 profile pages plus index; map can colour districts by population, investment, jobs, projects or land, with district card, names, reset and larger view.
 - Population: stat.uz dataset 246, 1 January 2021 and 2026. Map background tiles not testable in the build sandbox.
 - Not established: district wages, skills, utility capacity.
