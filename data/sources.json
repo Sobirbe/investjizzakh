@@ -574,5 +574,29 @@
   "lex.uz, repealed Regulation 1735 (in Russian)",
   "25 Jul 2022",
   "2 January 2027"
+ ],
+ "imp25": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=0&cmdCode=2523,6806,6907,7005,3917,3208,7308,8544,8504,8536,8537,8501,8507,8418,8450,8415,8516,9405,9403,8708,4011,8413,8481,8424,3004,3105,3920,4819,9619,3402",
+  "UN Comtrade, 30 product groups",
+  "2025",
+  "2 January 2027"
+ ],
+ "imp21": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2021&partnerCode=0&cmdCode=2523,6806,6907,7005,3917,3208,7308,8544,8504,8536,8537,8501,8507,8418,8450,8415,8516,9405,9403,8708,4011,8413,8481,8424,3004,3105,3920,4819,9619,3402",
+  "UN Comtrade, 30 product groups",
+  "2021",
+  "2 January 2027"
+ ],
+ "impcn": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=156&cmdCode=2523,6806,6907,7005,3917,3208,7308,8544,8504,8536,8537,8501,8507,8418,8450,8415,8516,9405,9403,8708,4011,8413,8481,8424,3004,3105,3920,4819,9619,3402",
+  "UN Comtrade, supplier China",
+  "2025",
+  "2 January 2027"
+ ],
+ "impru": [
+  "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=860&flowCode=M&partner2Code=0&customsCode=C00&motCode=0&period=2025&partnerCode=643&cmdCode=2523,6806,6907,7005,3917,3208,7308,8544,8504,8536,8537,8501,8507,8418,8450,8415,8516,9405,9403,8708,4011,8413,8481,8424,3004,3105,3920,4819,9619,3402",
+  "UN Comtrade, supplier Russia",
+  "2025",
+  "2 January 2027"
  ]
 }

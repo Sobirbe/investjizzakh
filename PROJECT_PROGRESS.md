@@ -145,7 +145,11 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Left out: duty rates, solar panel imports, Jizzakh Battery capacity, older zone plants, NEGU/HET purchases, solar and wind order estimates.
 - Check next: what Decree UP-274 of 23 December 2026 changed in PP-304; current copper purchase rules.
 
-## All PQ-35 projects (branch invest-2.0, preview, not merged)
+## All PQ-35 projects (merged and live)
 - data/decree.json: all 99 rows of PQ-35 annex 1, copied from lex.uz on 2 January 2027. District counts and sums match the decree subtotals; total cost differs by USD 2,000 (rounding). The 24 existing pq35 records match on district, cost, jobs and date.
 - Page opportunities/pq35/ in four languages. Titles in en, ru, zh are our translations; uz is transliterated from the decree.
 - Not done: report search for the 75 projects without a brief; capacity columns are stored but not shown.
+
+## Import substitution page (branch invest-2.0, preview, not merged)
+- `imports/`: 30 HS headings, imports 2021 and 2025, China and Russia shares, related producers and decree plans. Data in `data/imports.json` (UN Comtrade public preview, accessed 2 January 2027).
+- Not done: domestic output and buyers by group; other supplier countries; narrower HS lines inside each group.

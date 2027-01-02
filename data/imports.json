@@ -1,0 +1,490 @@
+{
+ "items": [
+  {
+   "hs": "2523",
+   "name": [
+    "Cement",
+    "Цемент",
+    "Sement",
+    "水泥"
+   ],
+   "usd_m_2021": 128.33,
+   "usd_m_2025": 6.93,
+   "china_2025": 0.22,
+   "russia_2025": 0.82,
+   "producer": "huaxin",
+   "decree": [
+    "JZ-M30"
+   ]
+  },
+  {
+   "hs": "6806",
+   "name": [
+    "Mineral and rock wool",
+    "Минеральная и каменная вата",
+    "Mineral va toş paxtasi",
+    "矿物棉和岩棉"
+   ],
+   "usd_m_2021": 13.19,
+   "usd_m_2025": 11.48,
+   "china_2025": 3.09,
+   "russia_2025": 2.33,
+   "producer": null,
+   "decree": [
+    "JZ-M27"
+   ]
+  },
+  {
+   "hs": "6907",
+   "name": [
+    "Ceramic tiles",
+    "Керамическая плитка",
+    "Keramik plitka",
+    "瓷砖"
+   ],
+   "usd_m_2021": 30.54,
+   "usd_m_2025": 48.57,
+   "china_2025": 29.12,
+   "russia_2025": 5.12,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "7005",
+   "name": [
+    "Float glass",
+    "Листовое флоат-стекло",
+    "Float oyna",
+    "浮法玻璃"
+   ],
+   "usd_m_2021": 31.25,
+   "usd_m_2025": 30.57,
+   "china_2025": 5.45,
+   "russia_2025": 6.34,
+   "producer": "mingyuan",
+   "decree": []
+  },
+  {
+   "hs": "3917",
+   "name": [
+    "Plastic pipes and fittings",
+    "Пластиковые трубы и фитинги",
+    "Plastik quvurlar va fitinglar",
+    "塑料管及管件"
+   ],
+   "usd_m_2021": 47.6,
+   "usd_m_2025": 72.97,
+   "china_2025": 22.26,
+   "russia_2025": 21.5,
+   "producer": null,
+   "decree": [
+    "JZ-S15",
+    "JZ-S60"
+   ]
+  },
+  {
+   "hs": "3208",
+   "name": [
+    "Solvent-based paints",
+    "Краски на растворителях",
+    "Erituvçi asosidagi böyoqlar",
+    "溶剂型涂料"
+   ],
+   "usd_m_2021": 38.08,
+   "usd_m_2025": 71.08,
+   "china_2025": 9.74,
+   "russia_2025": 22.81,
+   "producer": "kcc",
+   "decree": [
+    "JZ-S5"
+   ]
+  },
+  {
+   "hs": "7308",
+   "name": [
+    "Steel structures",
+    "Металлоконструкции",
+    "Pölat konstruksiyalar",
+    "钢结构件"
+   ],
+   "usd_m_2021": 124.67,
+   "usd_m_2025": 291.25,
+   "china_2025": 158.79,
+   "russia_2025": 52.24,
+   "producer": null,
+   "decree": [
+    "JZ-S54"
+   ]
+  },
+  {
+   "hs": "8544",
+   "name": [
+    "Insulated wire and cable",
+    "Провода и кабели",
+    "Izolyatsiyalangan sim va kabel",
+    "绝缘电线电缆"
+   ],
+   "usd_m_2021": 62.43,
+   "usd_m_2025": 262.97,
+   "china_2025": 128.04,
+   "russia_2025": 76.98,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8504",
+   "name": [
+    "Transformers and power converters",
+    "Трансформаторы и преобразователи",
+    "Transformatorlar va özgartirgiçlar",
+    "变压器和变流器"
+   ],
+   "usd_m_2021": 138.8,
+   "usd_m_2025": 397.99,
+   "china_2025": 341.41,
+   "russia_2025": 9.97,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8536",
+   "name": [
+    "Switches, sockets and breakers",
+    "Выключатели, розетки и автоматы",
+    "Viklyuçatel, rozetka va avtomatlar",
+    "开关、插座和断路器"
+   ],
+   "usd_m_2021": 66.58,
+   "usd_m_2025": 117.3,
+   "china_2025": 59.95,
+   "russia_2025": 7.09,
+   "producer": null,
+   "decree": [
+    "JZ-S53"
+   ]
+  },
+  {
+   "hs": "8537",
+   "name": [
+    "Control panels and switchboards",
+    "Щиты и пульты управления",
+    "Boşqaruv şitlari va pultlari",
+    "配电盘和控制柜"
+   ],
+   "usd_m_2021": 93.49,
+   "usd_m_2025": 290.06,
+   "china_2025": 107.72,
+   "russia_2025": 57.68,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8501",
+   "name": [
+    "Electric motors and generators",
+    "Электродвигатели и генераторы",
+    "Elektr dvigatel va generatorlar",
+    "电动机和发电机"
+   ],
+   "usd_m_2021": 61.12,
+   "usd_m_2025": 163.14,
+   "china_2025": 84.09,
+   "russia_2025": 8.34,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8507",
+   "name": [
+    "Batteries and accumulators",
+    "Аккумуляторы",
+    "Akkumulyatorlar",
+    "蓄电池"
+   ],
+   "usd_m_2021": 28.85,
+   "usd_m_2025": 465.76,
+   "china_2025": 443.68,
+   "russia_2025": 1.83,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8418",
+   "name": [
+    "Refrigerators and freezers",
+    "Холодильники и морозильники",
+    "Muzlatgiçlar",
+    "冰箱和冷柜"
+   ],
+   "usd_m_2021": 136.6,
+   "usd_m_2025": 173.61,
+   "china_2025": 72.44,
+   "russia_2025": 32.91,
+   "producer": "zomin",
+   "decree": [
+    "JZ-M22"
+   ]
+  },
+  {
+   "hs": "8450",
+   "name": [
+    "Washing machines",
+    "Стиральные машины",
+    "Kir yuviş maşinalari",
+    "洗衣机"
+   ],
+   "usd_m_2021": 40.99,
+   "usd_m_2025": 79.47,
+   "china_2025": 55.08,
+   "russia_2025": 2.07,
+   "producer": "zomin",
+   "decree": [
+    "JZ-M22"
+   ]
+  },
+  {
+   "hs": "8415",
+   "name": [
+    "Air conditioners",
+    "Кондиционеры",
+    "Konditsionerlar",
+    "空调"
+   ],
+   "usd_m_2021": 89.31,
+   "usd_m_2025": 143.36,
+   "china_2025": 101.07,
+   "russia_2025": 2.38,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8516",
+   "name": [
+    "Electric heaters and small appliances",
+    "Электронагреватели и мелкая техника",
+    "Elektr isitgiç va mayda texnika",
+    "电热器具和小家电"
+   ],
+   "usd_m_2021": 48.52,
+   "usd_m_2025": 82.5,
+   "china_2025": 62.29,
+   "russia_2025": 5.55,
+   "producer": null,
+   "decree": [
+    "JZ-M22"
+   ]
+  },
+  {
+   "hs": "9405",
+   "name": [
+    "Lamps and light fittings",
+    "Лампы и светильники",
+    "Çiroq va yoritgiçlar",
+    "灯具及照明装置"
+   ],
+   "usd_m_2021": 35.0,
+   "usd_m_2025": 80.0,
+   "china_2025": 51.65,
+   "russia_2025": 2.78,
+   "producer": null,
+   "decree": [
+    "JZ-S45"
+   ]
+  },
+  {
+   "hs": "9403",
+   "name": [
+    "Furniture",
+    "Мебель",
+    "Mebel",
+    "家具"
+   ],
+   "usd_m_2021": 40.18,
+   "usd_m_2025": 85.68,
+   "china_2025": 27.25,
+   "russia_2025": 12.67,
+   "producer": null,
+   "decree": [
+    "JZ-M18",
+    "JZ-S48"
+   ]
+  },
+  {
+   "hs": "8708",
+   "name": [
+    "Car parts",
+    "Автокомпоненты",
+    "Avtomobil ehtiyot qismlari",
+    "汽车零部件"
+   ],
+   "usd_m_2021": 916.66,
+   "usd_m_2025": 1541.09,
+   "china_2025": 574.28,
+   "russia_2025": 27.67,
+   "producer": "adm",
+   "decree": [
+    "JZ-S51"
+   ]
+  },
+  {
+   "hs": "4011",
+   "name": [
+    "New tyres",
+    "Новые шины",
+    "Yangi şinalar",
+    "新轮胎"
+   ],
+   "usd_m_2021": 187.15,
+   "usd_m_2025": 389.44,
+   "china_2025": 299.66,
+   "russia_2025": 16.91,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8413",
+   "name": [
+    "Pumps for liquids",
+    "Жидкостные насосы",
+    "Suyuqlik nasoslari",
+    "液体泵"
+   ],
+   "usd_m_2021": 121.32,
+   "usd_m_2025": 264.18,
+   "china_2025": 126.1,
+   "russia_2025": 18.29,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8481",
+   "name": [
+    "Taps and valves",
+    "Краны и клапаны",
+    "Jömrak va klapanlar",
+    "阀门和龙头"
+   ],
+   "usd_m_2021": 124.4,
+   "usd_m_2025": 220.49,
+   "china_2025": 104.65,
+   "russia_2025": 19.69,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "8424",
+   "name": [
+    "Spraying and irrigation equipment",
+    "Распылительное и оросительное оборудование",
+    "Purkaş va suğoriş uskunalari",
+    "喷洒和灌溉设备"
+   ],
+   "usd_m_2021": 189.36,
+   "usd_m_2025": 71.92,
+   "china_2025": 29.84,
+   "russia_2025": 5.67,
+   "producer": null,
+   "decree": [
+    "JZ-S6",
+    "JZ-S25"
+   ]
+  },
+  {
+   "hs": "3004",
+   "name": [
+    "Packaged medicines",
+    "Расфасованные лекарства",
+    "Qadoqlangan dori vositalari",
+    "零售包装药品"
+   ],
+   "usd_m_2021": 1206.03,
+   "usd_m_2025": 1723.07,
+   "china_2025": 108.67,
+   "russia_2025": 167.16,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "3105",
+   "name": [
+    "Compound fertilisers",
+    "Комплексные удобрения",
+    "Kompleks ögitlar",
+    "复合肥料"
+   ],
+   "usd_m_2021": 22.8,
+   "usd_m_2025": 68.79,
+   "china_2025": 1.79,
+   "russia_2025": 30.71,
+   "producer": null,
+   "decree": [
+    "JZ-S13",
+    "JZ-S30",
+    "JZ-S34"
+   ]
+  },
+  {
+   "hs": "3920",
+   "name": [
+    "Plastic film and sheets",
+    "Пластиковые плёнки и листы",
+    "Plastik plyonka va listlar",
+    "塑料薄膜和板材"
+   ],
+   "usd_m_2021": 73.54,
+   "usd_m_2025": 114.62,
+   "china_2025": 62.73,
+   "russia_2025": 19.36,
+   "producer": null,
+   "decree": [
+    "JZ-M21",
+    "JZ-S47"
+   ]
+  },
+  {
+   "hs": "4819",
+   "name": [
+    "Cartons and paper packaging",
+    "Картонная и бумажная тара",
+    "Karton va qoğoz qadoqlar",
+    "纸箱和纸包装"
+   ],
+   "usd_m_2021": 18.87,
+   "usd_m_2025": 27.54,
+   "china_2025": 3.23,
+   "russia_2025": 2.49,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "9619",
+   "name": [
+    "Nappies and sanitary products",
+    "Подгузники и гигиенические изделия",
+    "Tagliklar va gigiyena buyumlari",
+    "尿布和卫生用品"
+   ],
+   "usd_m_2021": 70.56,
+   "usd_m_2025": 83.81,
+   "china_2025": 8.71,
+   "russia_2025": 38.65,
+   "producer": null,
+   "decree": []
+  },
+  {
+   "hs": "3402",
+   "name": [
+    "Detergents and cleaning products",
+    "Моющие и чистящие средства",
+    "Yuviş va tozalaş vositalari",
+    "洗涤和清洁用品"
+   ],
+   "usd_m_2021": 66.44,
+   "usd_m_2025": 111.93,
+   "china_2025": 30.46,
+   "russia_2025": 26.73,
+   "producer": null,
+   "decree": []
+  }
+ ]
+}
