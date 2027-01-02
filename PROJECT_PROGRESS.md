@@ -150,6 +150,6 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Page opportunities/pq35/ in four languages. Titles in en, ru, zh are our translations; uz is transliterated from the decree.
 - Not done: report search for the 75 projects without a brief; capacity columns are stored but not shown.
 
-## Import substitution page (branch invest-2.0, preview, not merged)
+## Import substitution page (merged and live)
 - `imports/`: 30 HS headings, imports 2021 and 2025, China and Russia shares, related producers and decree plans. Data in `data/imports.json` (UN Comtrade public preview, accessed 2 January 2027).
 - Not done: domestic output and buyers by group; other supplier countries; narrower HS lines inside each group.
