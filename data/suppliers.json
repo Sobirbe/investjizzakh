@@ -136,6 +136,38 @@
    ]
   },
   {
+   "name": "Jizzakh Toshtepa Textile (JTT)",
+   "what": [
+    "Knitted fabric, dyeing and ready-made knitwear",
+    "Трикотажное полотно, крашение и готовые трикотажные изделия",
+    "Trikotaj mato, boyaş va tayyor trikotaj mahsulotlari",
+    "针织面料、染整及针织成衣"
+   ],
+   "c": [
+    [
+     "tel:+998939404452",
+     "+998 93 940-44-52"
+    ],
+    [
+     "mailto:info@jtt.uz",
+     "info@jtt.uz"
+    ],
+    [
+     "https://jtt.uz/en",
+     "jtt.uz"
+    ]
+   ],
+   "note": [
+    "The same number takes Telegram and WhatsApp messages.",
+    "По этому же номеру принимают сообщения в Telegram и WhatsApp.",
+    "Şu raqamga Telegram va WhatsApp orqali ham yozişingiz mumkin.",
+    "该号码也可用于 Telegram 和 WhatsApp 联系。"
+   ],
+   "src": [
+    "s_jtt"
+   ]
+  },
+  {
    "name": "ADM Jizzakh",
    "what": [
     "Car assembly, with group companies making body and plastic parts",
@@ -206,6 +238,10 @@
    ],
    "c": [
     [
+     "tel:+998722232674",
+     "+998 72 223-26-74"
+    ],
+    [
      "mailto:jizplast@mail.ru",
      "jizplast@mail.ru"
     ],
@@ -221,7 +257,8 @@
     "该网站在2027年1月2日无法打开。"
    ],
    "src": [
-    "s_plm"
+    "s_plm",
+    "s_ypf"
    ]
   },
   {
@@ -264,6 +301,126 @@
    ],
    "src": [
     "s_jmz"
+   ]
+  },
+  {
+   "name": "Jizzax Polimer Plast (JPP)",
+   "what": [
+    "Polyethylene pipes and film",
+    "Полиэтиленовые трубы и плёнка",
+    "Polietilen quvurlar va plyonka",
+    "聚乙烯管材和薄膜"
+   ],
+   "c": [
+    [
+     "tel:+998722232945",
+     "+998 72 223-29-45"
+    ],
+    [
+     "tel:+998933055005",
+     "+998 93 305-50-05"
+    ]
+   ],
+   "src": [
+    "s_ypf"
+   ]
+  },
+  {
+   "name": "Deya (Bonu Shirinliklari)",
+   "what": [
+    "Flour confectionery",
+    "Мучные кондитерские изделия",
+    "Unli qandolat mahsulotlari",
+    "面制糕点糖果"
+   ],
+   "c": [
+    [
+     "tel:+998722223837",
+     "+998 72 222-38-37"
+    ],
+    [
+     "http://deya.uz/",
+     "deya.uz"
+    ]
+   ],
+   "src": [
+    "s_deya"
+   ]
+  },
+  {
+   "name": "Euroasia Gilamlari",
+   "what": [
+    "Carpets",
+    "Ковры",
+    "Gilamlar",
+    "地毯"
+   ],
+   "c": [
+    [
+     "tel:+998722232994",
+     "+998 72 223-29-94"
+    ],
+    [
+     "tel:+998995747777",
+     "+998 99 574-77-77"
+    ]
+   ],
+   "src": [
+    "s_euro",
+    "s_eurob"
+   ]
+  },
+  {
+   "name": "Naril Textile Invest",
+   "what": [
+    "Textiles",
+    "Текстиль",
+    "Töqimaçilik mahsulotlari",
+    "纺织品"
+   ],
+   "c": [
+    [
+     "tel:+998958301777",
+     "+998 95 830-17-77"
+    ]
+   ],
+   "note": [
+    "The listing does not say what it makes.",
+    "В карточке не указано, что именно выпускает компания.",
+    "Maʼlumotnomada korxona aynan nima işlab çiqarişi körsatilmagan.",
+    "名录未说明其具体产品。"
+   ],
+   "src": [
+    "s_naril"
+   ]
+  },
+  {
+   "name": "Dal Teknik Zomincement and Lime",
+   "what": [
+    "Cement and lime",
+    "Цемент и известь",
+    "Sement va ohak",
+    "水泥和石灰"
+   ],
+   "c": [
+    [
+     "mailto:info@zomincement.uz",
+     "info@zomincement.uz"
+    ],
+    [
+     "https://zomincement.uz/",
+     "zomincement.uz"
+    ]
+   ],
+   "note": [
+    "Listings differ on its address and activity. Confirm both.",
+    "Справочники расходятся в адресе и виде деятельности. Уточните и то и другое.",
+    "Maʼlumotnomalarda manzil va faoliyat turi turliça. Ikkalasini ham aniqlang.",
+    "各名录所列地址和业务不一致，请一并核实。"
+   ],
+   "src": [
+    "s_dal",
+    "s_dalg"
    ]
   }
  ]

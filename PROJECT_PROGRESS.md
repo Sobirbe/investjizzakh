@@ -165,4 +165,4 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Not established: district wages, skills, utility capacity.
 
 ## Supplier directory (2 January 2027)
-Preview on invest-2.0, not merged. data/suppliers.json; */suppliers/. Contacts not called or messaged. jizplast.uz and jmz.uz did not open.
+Merged and live. data/suppliers.json (6 own-page, 8 directory); */suppliers/. Contacts not called or messaged. jizplast.uz and jmz.uz did not open.
