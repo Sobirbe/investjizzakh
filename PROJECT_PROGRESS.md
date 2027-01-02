@@ -144,3 +144,8 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 - Corrected from the brief: Regulation 1735 on copper sales was repealed on 25 July 2022; the Zomin appliance plant is reported as operating at 4 million units a year, not planned at 1 million.
 - Left out: duty rates, solar panel imports, Jizzakh Battery capacity, older zone plants, NEGU/HET purchases, solar and wind order estimates.
 - Check next: what Decree UP-274 of 23 December 2026 changed in PP-304; current copper purchase rules.
+
+## All PQ-35 projects (branch invest-2.0, preview, not merged)
+- data/decree.json: all 99 rows of PQ-35 annex 1, copied from lex.uz on 2 January 2027. District counts and sums match the decree subtotals; total cost differs by USD 2,000 (rounding). The 24 existing pq35 records match on district, cost, jobs and date.
+- Page opportunities/pq35/ in four languages. Titles in en, ru, zh are our translations; uz is transliterated from the decree.
+- Not done: report search for the 75 projects without a brief; capacity columns are stored but not shown.

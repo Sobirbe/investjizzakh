@@ -21,7 +21,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=dd.fi
 $('.printbtn').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>print())});
 const f=document.getElementById('filters'),body=document.querySelector('.opps tbody');
 if(f&&body){f.hidden=false;const all=[...body.rows],count=document.getElementById('count');
- const run=()=>{const v=k=>f.elements[k].value,q=v('q').trim().toLowerCase(),key=v('sort');let n=0;
+ const run=()=>{const v=k=>f.elements[k]?.value||'',q=v('q').trim().toLowerCase(),key=v('sort');let n=0;
   const order=key?[...all].sort((a,b)=>b.dataset[key]-a.dataset[key]):all;
   order.forEach(r=>{const ok=['sector','district','size','class'].every(k=>!v(k)||r.dataset[k]===v(k))&&(!q||r.textContent.toLowerCase().includes(q));r.hidden=!ok;n+=ok;body.appendChild(r)});
   count.textContent=T.count.replace('{n}',n).replace('{t}',all.length)+(n?'':T.none)};

@@ -1,0 +1,2559 @@
+{
+ "districts": {
+  "city": [
+   "Jizzakh city",
+   "г. Джизак",
+   "Jizzax şahri",
+   "吉扎克市"
+  ],
+  "rash": [
+   "Sharaf Rashidov",
+   "Шараф-Рашидовский",
+   "Şarof Raşidov",
+   "沙拉夫·拉希多夫区"
+  ],
+  "zomin": [
+   "Zomin",
+   "Зааминский",
+   "Zomin",
+   "佐明区"
+  ],
+  "forish": [
+   "Forish",
+   "Фаришский",
+   "Foriş",
+   "法里什区"
+  ],
+  "gallaorol": [
+   "Gallaorol",
+   "Галляаральский",
+   "Ğallaorol",
+   "加拉奥罗尔区"
+  ],
+  "zarbdor": [
+   "Zarbdor",
+   "Зарбдарский",
+   "Zarbdor",
+   "扎尔布多尔区"
+  ],
+  "dustlik": [
+   "Dustlik",
+   "Дустликский",
+   "Döstlik",
+   "多斯特利克区"
+  ],
+  "arnasoy": [
+   "Arnasoy",
+   "Арнасайский",
+   "Arnasoy",
+   "阿尔纳赛区"
+  ],
+  "mirza": [
+   "Mirzachul",
+   "Мирзачульский",
+   "Mirzaçöl",
+   "米尔扎丘尔区"
+  ],
+  "pakhta": [
+   "Pakhtakor",
+   "Пахтакорский",
+   "Paxtakor",
+   "帕赫塔科尔区"
+  ],
+  "bakhmal": [
+   "Bakhmal",
+   "Бахмальский",
+   "Baxmal",
+   "巴赫马尔区"
+  ],
+  "yangiobod": [
+   "Yangiobod",
+   "Янгиабадский",
+   "Yangiobod",
+   "扬吉奥巴德区"
+  ],
+  "zafarobod": [
+   "Zafarobod",
+   "Зафарабадский",
+   "Zafarobod",
+   "扎法拉巴德区"
+  ]
+ },
+ "items": [
+  {
+   "id": "JZ-M1",
+   "district": "bakhmal",
+   "mahalla": [
+    "Tongotar",
+    "Тонготар",
+    "Tongotar",
+    "Tongotar"
+   ],
+   "title": [
+    "Tomato paste production",
+    "Производство томатной пасты",
+    "Tomat pastasi işlab çiqarişni taşkil etiş",
+    "番茄酱生产"
+   ],
+   "title_decree": "Томат пастаси ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 2000.0,
+   "capacity_bn_som": 40.0,
+   "cost_usd_k": 1000.0,
+   "own_usd_k": 1000.0,
+   "foreign_usd_k": 0,
+   "jobs": 25,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-M2",
+   "district": "bakhmal",
+   "mahalla": [
+    "Uzunbuloq",
+    "Узунбулок",
+    "Uzunbuloq",
+    "Uzunbuloq"
+   ],
+   "title": [
+    "Expansion of saffron growing and processing",
+    "Расширение выращивания и переработки шафрана",
+    "Zafaron ösimligi yetiştirişni va qayta işlar loyihasini kengaytiriş",
+    "扩大番红花种植与加工"
+   ],
+   "title_decree": "Зафарон ўсимлиги етиштиришни ва қайта ишлар лойиҳасини кенгайтириш",
+   "unit_decree": "кг",
+   "capacity": 100.0,
+   "capacity_bn_som": 15.0,
+   "cost_usd_k": 22000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 22000.0,
+   "jobs": 30,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M3",
+   "district": "bakhmal",
+   "mahalla": [
+    "Tongotar",
+    "Тонготар",
+    "Tongotar",
+    "Tongotar"
+   ],
+   "title": [
+    "Tomato paste production",
+    "Производство томатной пасты",
+    "Tomat pastasi işlab çiqarişni taşkil etiş",
+    "番茄酱生产"
+   ],
+   "title_decree": "Томат пастаси ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 850.0,
+   "capacity_bn_som": 18.5,
+   "cost_usd_k": 1000.0,
+   "own_usd_k": 1000.0,
+   "foreign_usd_k": 0,
+   "jobs": 25,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M4",
+   "district": "bakhmal",
+   "mahalla": [
+    "Fayzobod",
+    "Файзобод",
+    "Fayzobod",
+    "Fayzobod"
+   ],
+   "title": [
+    "Fruit and vegetable processing",
+    "Переработка плодоовощной продукции",
+    "Meva-sabzavot mahsulotlari qayta işlaşni taşkil qiliş",
+    "果蔬加工"
+   ],
+   "title_decree": "Мева-сабзавот маҳсулотлари қайта ишлашни ташкил қилиш",
+   "unit_decree": "тонна",
+   "capacity": 1400.0,
+   "capacity_bn_som": 25.5,
+   "cost_usd_k": 7058.0,
+   "own_usd_k": 7058.0,
+   "foreign_usd_k": 0,
+   "jobs": 85,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M5",
+   "district": "bakhmal",
+   "mahalla": [
+    "Fayzobod",
+    "Файзобод",
+    "Fayzobod",
+    "Fayzobod"
+   ],
+   "title": [
+    "Fruit and vegetable processing",
+    "Переработка плодоовощной продукции",
+    "Meva-sabzavot mahsulotlari qayta işlaşni taşkil qiliş",
+    "果蔬加工"
+   ],
+   "title_decree": "Мева-сабзавот маҳсулотлари қайта ишлашни ташкил қилиш",
+   "unit_decree": "тонна",
+   "capacity": 1000.0,
+   "capacity_bn_som": 9.5,
+   "cost_usd_k": 2200.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 2200.0,
+   "jobs": 20,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M6",
+   "district": "bakhmal",
+   "mahalla": [
+    "Uzunbuloq",
+    "Узунбулок",
+    "Uzunbuloq",
+    "Uzunbuloq"
+   ],
+   "title": [
+    "Saffron flower essential oil production",
+    "Производство эфирного масла из цветков шафрана",
+    "Zafaron gulidan efir moyi işlab çiqarişni taşkil qiliş",
+    "番红花精油生产"
+   ],
+   "title_decree": "Зафарон гулидан эфир мойи ишлаб чиқаришни ташкил қилиш",
+   "unit_decree": "кг",
+   "capacity": 200.0,
+   "capacity_bn_som": 5.5,
+   "cost_usd_k": 2041.0,
+   "own_usd_k": 41.0,
+   "foreign_usd_k": 2000.0,
+   "jobs": 25,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M7",
+   "district": "bakhmal",
+   "mahalla": [
+    "Tongotar",
+    "Тонготар",
+    "Tongotar",
+    "Tongotar"
+   ],
+   "title": [
+    "Tomato paste production",
+    "Производство томатной пасты",
+    "Tomat pastasi işlab çiqarişni taşkil qiliş",
+    "番茄酱生产"
+   ],
+   "title_decree": "Томат пастаси ишлаб чиқаришни ташкил қилиш",
+   "unit_decree": "тонна",
+   "capacity": 1200.0,
+   "capacity_bn_som": 16.0,
+   "cost_usd_k": 5083.0,
+   "own_usd_k": 83.0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 80,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M8",
+   "district": "bakhmal",
+   "mahalla": [
+    "Fayzobod",
+    "Файзобод",
+    "Fayzobod",
+    "Fayzobod"
+   ],
+   "title": [
+    "Fruit and vegetable processing",
+    "Переработка плодоовощной продукции",
+    "Meva-sabzavot mahsulotlari qayta işlaşni taşkil qiliş",
+    "果蔬加工"
+   ],
+   "title_decree": "Мева-сабзавот маҳсулотлари қайта ишлашни ташкил қилиш",
+   "unit_decree": "тонна",
+   "capacity": 1600.0,
+   "capacity_bn_som": 15.0,
+   "cost_usd_k": 3883.0,
+   "own_usd_k": 83.0,
+   "foreign_usd_k": 3800.0,
+   "jobs": 150,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M9",
+   "district": "gallaorol",
+   "mahalla": [
+    "Xonimqo‘rg‘on",
+    "Хонимкургон",
+    "Xonimqörğon",
+    "Xonimqo‘rg‘on"
+   ],
+   "title": [
+    "Sugar beet growing and sugar production",
+    "Выращивание сахарной свёклы и производство сахара",
+    "Qand lavlagi yetiştiriş va şakar işlab çiqarişni taşkil etiş",
+    "甜菜种植与制糖"
+   ],
+   "title_decree": "Қанд лавлаги етиштириш ва шакар ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 200.0,
+   "capacity_bn_som": 1800.0,
+   "cost_usd_k": 150000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 150000.0,
+   "jobs": 200,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M10",
+   "district": "gallaorol",
+   "mahalla": [
+    "Uzunbuloq",
+    "Узунбулок",
+    "Uzunbuloq",
+    "Uzunbuloq"
+   ],
+   "title": [
+    "Basalt processing",
+    "Переработка базальта",
+    "Bazaltni qayta işlaşni taşkil etiş",
+    "玄武岩加工"
+   ],
+   "title_decree": "Базальтни қайта ишлашни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 20.0,
+   "capacity_bn_som": 18.0,
+   "cost_usd_k": 5000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 100,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-M11",
+   "district": "gallaorol",
+   "mahalla": [
+    "G‘o‘bdin",
+    "Губдин",
+    "Ğöbdin",
+    "G‘o‘bdin"
+   ],
+   "title": [
+    "Parent-stock breeding poultry farm (grades I–II)",
+    "Племенное птицеводческое хозяйство родительского стада (I–II порядка)",
+    "Parrandaçilik I-II-tartibli reproduktor ota-ona galasi naslçilik korxonasini taşkil etiş",
+    "父母代种禽场（I–II级）"
+   ],
+   "title_decree": "Паррандачилик I-II-тартибли репродуктор ота-она галаси наслчилик корхонасини ташкил этиш",
+   "unit_decree": "минг бош",
+   "capacity": 100.0,
+   "capacity_bn_som": 45.0,
+   "cost_usd_k": 7000.0,
+   "own_usd_k": 7000.0,
+   "foreign_usd_k": 0,
+   "jobs": 80,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M12",
+   "district": "gallaorol",
+   "mahalla": [
+    "Qo‘ytosh",
+    "Куйтош",
+    "Qöytoş",
+    "Qo‘ytosh"
+   ],
+   "title": [
+    "Tungsten mining and processing",
+    "Добыча и переработка вольфрама",
+    "Volfram qazib oliş va qayta işlaş loyihasi",
+    "钨矿开采与加工"
+   ],
+   "title_decree": "Вольфрам қазиб олиш ва қайта ишлаш лойиҳаси",
+   "unit_decree": "минг тонна",
+   "capacity": 30.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 20000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 20000.0,
+   "jobs": 100,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M13",
+   "district": "gallaorol",
+   "mahalla": [
+    "Ko‘kbuloq",
+    "Кукбулок",
+    "Kökbuloq",
+    "Ko‘kbuloq"
+   ],
+   "title": [
+    "Flour production",
+    "Производство муки",
+    "Un mahsulotini işlab çiqariş",
+    "面粉生产"
+   ],
+   "title_decree": "Ун маҳсулотини ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 200.0,
+   "capacity_bn_som": 5.0,
+   "cost_usd_k": 500.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 500.0,
+   "jobs": 15,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-M14",
+   "district": "gallaorol",
+   "mahalla": [
+    "Uzunbuloq",
+    "Узунбулок",
+    "Uzunbuloq",
+    "Uzunbuloq"
+   ],
+   "title": [
+    "Mining of non-ferrous metal ores",
+    "Добыча руд цветных металлов",
+    "Boşqa rangli metall rudalarini qazib oliş",
+    "有色金属矿开采"
+   ],
+   "title_decree": "Бошқа рангли металл рудаларини қазиб олиш",
+   "unit_decree": "кг",
+   "capacity": 930.0,
+   "capacity_bn_som": 1023.0,
+   "cost_usd_k": 120000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 120000.0,
+   "jobs": 150,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M15",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Biotechnology: maize sugar syrup and farm drones",
+    "Биотехнологии: сахарный сироп из кукурузы и сельскохозяйственные дроны",
+    "Biologik texnologiyalar, makkajöxoridan şakar siropini oliş, qişloq xöjaligi dronlarini işlab çiqarişni taşkil etiş",
+    "生物技术：玉米糖浆与农业无人机"
+   ],
+   "title_decree": "Биологик технологиялар, маккажўхоридан шакар сиропини олиш, қишлоқ хўжалиги дронларини ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 5.0,
+   "capacity_bn_som": 792.0,
+   "cost_usd_k": 400000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 400000.0,
+   "jobs": 90,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M16",
+   "district": "zomin",
+   "mahalla": [
+    "Chilonzor, Chorvador",
+    "Чилонзор, Чорвадор",
+    "Çilonzor, Çorvador",
+    "Chilonzor, Chorvador"
+   ],
+   "title": [
+    "Breeding poultry parent stock",
+    "Развитие племенного птицеводства родительского стада",
+    "Naslli ota-onalik parrandaçilikni rivojlantiriş",
+    "父母代种禽养殖"
+   ],
+   "title_decree": "Наслли ота-оналик паррандачиликни ривожлантириш",
+   "unit_decree": "минг бош",
+   "capacity": 100.0,
+   "capacity_bn_som": 45.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 100,
+   "date": "Feb 2027"
+  },
+  {
+   "id": "JZ-M17",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Protein and ethanol from wheat",
+    "Производство белка и этанола из пшеницы",
+    "Buğdoydan oqsil va etanol işlab çiqarişni taşkil etiş",
+    "以小麦生产蛋白质和乙醇"
+   ],
+   "title_decree": "Буғдойдан оқсил ва этанол ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 50.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 66000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 66000.0,
+   "jobs": 300,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M18",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Furniture production",
+    "Производство мебели",
+    "Mebel mahsulotlari işlab çiqarişni taşkil etiş",
+    "家具生产"
+   ],
+   "title_decree": "Мебель маҳсулотлари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг дона",
+   "capacity": 5.0,
+   "capacity_bn_som": 10.0,
+   "cost_usd_k": 10000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 10000.0,
+   "jobs": 120,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-M19",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Reinforced concrete products and large bridge and overpass beams",
+    "Железобетонные изделия и крупногабаритные мостовые конструкции",
+    "Temir beton mahsulotlari hamda yirik ölçamli köprik yöl ötkazgiçlar işlab çiqarişni taşkil etiş",
+    "钢筋混凝土制品及大型桥梁构件"
+   ],
+   "title_decree": "Темир бетон маҳсулотлари ҳамда йирик ўлчамли кўприк йўл ўтказгичлар ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "млн куб",
+   "capacity": 10.0,
+   "capacity_bn_som": 30.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 210,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M20",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Wind turbine manufacturing",
+    "Производство ветряных турбин",
+    "Şamol parragi işlab çiqarişni taşkil etiş",
+    "风力发电机叶轮生产"
+   ],
+   "title_decree": "Шамол парраги ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "дона",
+   "capacity": 3000.0,
+   "capacity_bn_som": 80.0,
+   "cost_usd_k": 60000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 60000.0,
+   "jobs": 120,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M21",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Film and adhesive for glass products",
+    "Производство плёнки и клея для стекольной продукции",
+    "Oyna mahsulotlari uçun plyonka hamda yelim işlab çiqarişni taşkil etiş",
+    "玻璃制品用薄膜和胶粘剂生产"
+   ],
+   "title_decree": "Ойна маҳсулотлари учун плёнка ҳамда елим ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 4000.0,
+   "capacity_bn_som": 28.0,
+   "cost_usd_k": 6000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 6000.0,
+   "jobs": 80,
+   "date": "Jul 2026"
+  },
+  {
+   "id": "JZ-M22",
+   "district": "zomin",
+   "mahalla": [
+    "G‘allakor",
+    "Галлакор",
+    "Ğallakor",
+    "G‘allakor"
+   ],
+   "title": [
+    "Household appliances and components (second stage)",
+    "Бытовая техника и комплектующие (2-й этап)",
+    "Keng turdagi maişiy texnika vositalari hamda butlovçi qismlarni işlab çiqarişni taşkil etiş (2-bosqiç)",
+    "家电及零部件（二期）"
+   ],
+   "title_decree": "Кенг турдаги маиший техника воситалари ҳамда бутловчи қисмларни ишлаб чиқаришни ташкил этиш (2-босқич)",
+   "unit_decree": "млн дона",
+   "capacity": 1.0,
+   "capacity_bn_som": 300.0,
+   "cost_usd_k": 19835.0,
+   "own_usd_k": 19835.0,
+   "foreign_usd_k": 0,
+   "jobs": 1000,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M23",
+   "district": "zomin",
+   "mahalla": [
+    "Chilonzor",
+    "Чилонзор",
+    "Çilonzor",
+    "Chilonzor"
+   ],
+   "title": [
+    "Dairy products",
+    "Производство молочной продукции",
+    "Sut mahsulotlarini işlab çiqarişni yölga qöyiş",
+    "乳制品生产"
+   ],
+   "title_decree": "Сут маҳсулотларини ишлаб чиқаришни йўлга қўйиш",
+   "unit_decree": "минг тонна",
+   "capacity": 20.0,
+   "capacity_bn_som": 198.0,
+   "cost_usd_k": 12.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 12.0,
+   "jobs": 100,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M24",
+   "district": "zomin",
+   "mahalla": [
+    "Obi-hayot",
+    "Оби-хаёт",
+    "Obi-hayot",
+    "Obi-hayot"
+   ],
+   "title": [
+    "Wine from grape processing",
+    "Производство вина из винограда",
+    "Uzumni qayta işlaş orqali vino mahsuloti işlab çiqariş",
+    "葡萄酒生产"
+   ],
+   "title_decree": "Узумни қайта ишлаш орқали вино маҳсулоти ишлаб чиқариш",
+   "unit_decree": "минг литр",
+   "capacity": 10.0,
+   "capacity_bn_som": 125.0,
+   "cost_usd_k": 4959.0,
+   "own_usd_k": 4959.0,
+   "foreign_usd_k": 0,
+   "jobs": 50,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-M25",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Lakeshore recreation and tourism complex",
+    "Прибрежный комплекс отдыха и туризма",
+    "Qirğoq böylarida dam oliş va turizm kompleksini barpo etiş",
+    "湖滨休闲旅游综合体"
+   ],
+   "title_decree": "Қирғоқ бўйларида дам олиш ва туризм комплексини барпо этиш",
+   "unit_decree": "ўрин",
+   "capacity": 416.0,
+   "capacity_bn_som": 20.0,
+   "cost_usd_k": 80000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 80000.0,
+   "jobs": 250,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-M26",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Calcium hydroxide production",
+    "Производство гидроксида кальция",
+    "Gidroksid kalsiy işlab çiqarişni taşkil etiş",
+    "氢氧化钙生产"
+   ],
+   "title_decree": "Гидроксид кальций ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 100.0,
+   "capacity_bn_som": 42.0,
+   "cost_usd_k": 24000.0,
+   "own_usd_k": 4000.0,
+   "foreign_usd_k": 20000.0,
+   "jobs": 1100,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M27",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Wool insulation from basalt stone",
+    "Производство базальтовой ваты",
+    "Bazalt toşidan vata işlab çiqarişni taşkil etiş",
+    "玄武岩棉生产"
+   ],
+   "title_decree": "Базальт тошидан вата ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 20.0,
+   "capacity_bn_som": 200.0,
+   "cost_usd_k": 70000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 70000.0,
+   "jobs": 150,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M28",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Building materials from basalt stone",
+    "Стройматериалы из базальта",
+    "Bazalt toşidan turli xil quriliş materiallari işlab çiqarişni taşkil etiş",
+    "玄武岩建筑材料生产"
+   ],
+   "title_decree": "Базальт тошидан турли хил қурилиш материаллари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 15.0,
+   "capacity_bn_som": 90.0,
+   "cost_usd_k": 30000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 20,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M29",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Calcium hydroxide production",
+    "Производство гидроксида кальция",
+    "Gidroksid kalsiy işlab çiqarişni taşkil etiş",
+    "氢氧化钙生产"
+   ],
+   "title_decree": "Гидроксид кальций ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 300.0,
+   "capacity_bn_som": 150.0,
+   "cost_usd_k": 40273.0,
+   "own_usd_k": 15273.0,
+   "foreign_usd_k": 25000.0,
+   "jobs": 80,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M30",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Cement production",
+    "Производство цемента",
+    "Sement işlab çiqarişni taşkil etiş",
+    "水泥生产"
+   ],
+   "title_decree": "Цемент ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "млн тонна",
+   "capacity": 1.0,
+   "capacity_bn_som": 450.0,
+   "cost_usd_k": 63430.0,
+   "own_usd_k": 3430.0,
+   "foreign_usd_k": 60000.0,
+   "jobs": 200,
+   "date": "Aug 2026"
+  },
+  {
+   "id": "JZ-M31",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "Expansion of lime production",
+    "Расширение производства извести",
+    "Oxak işlab çiqariş loyihasini kengaytiriş",
+    "扩大石灰生产"
+   ],
+   "title_decree": "Охак ишлаб чиқариш лойиҳасини кенгайтириш",
+   "unit_decree": "минг тонна",
+   "capacity": 1.0,
+   "capacity_bn_som": 10.0,
+   "cost_usd_k": 1000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 1000.0,
+   "jobs": 15,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M32",
+   "district": "forish",
+   "mahalla": [
+    "Egizbuloq",
+    "Эгизбулок",
+    "Egizbuloq",
+    "Egizbuloq"
+   ],
+   "title": [
+    "500 MW solar power station",
+    "Солнечная электростанция мощностью 500 МВт",
+    "Quvvati 500 MVt bölgan quyoş fotoelektr stantsiyasini quriş",
+    "500兆瓦光伏电站"
+   ],
+   "title_decree": "Қуввати 500 МВт бўлган қуёш фотоэлектр станциясини қуриш",
+   "unit_decree": "млрд кВт",
+   "capacity": 1.1,
+   "capacity_bn_som": 350.0,
+   "cost_usd_k": 150000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 150000.0,
+   "jobs": 120,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-M33",
+   "district": "yangiobod",
+   "mahalla": [
+    "Havotog‘",
+    "Хавотог",
+    "Havotoğ",
+    "Havotog‘"
+   ],
+   "title": [
+    "Ferula growing and export",
+    "Выращивание и экспорт ферулы",
+    "Kavrak ösimligini yetiştiriş va eksportni amalga oşiriş",
+    "阿魏种植与出口"
+   ],
+   "title_decree": "Каврак ўсимлигини етиштириш ва экспортни амалга ошириш",
+   "unit_decree": "тонна",
+   "capacity": 3000.0,
+   "capacity_bn_som": 37.5,
+   "cost_usd_k": 20000.0,
+   "own_usd_k": 10000.0,
+   "foreign_usd_k": 10000.0,
+   "jobs": 50,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M34",
+   "district": "yangiobod",
+   "mahalla": [
+    "Yangiobod",
+    "Янгиобод",
+    "Yangiobod",
+    "Yangiobod"
+   ],
+   "title": [
+    "Farm machinery services for cotton growing",
+    "Услуги сельхозтехники для хлопководства",
+    "Paxtaçilikda foydalaniş uçun qişloq xöjaligi texnika xizmatlarini yölga qöyiş",
+    "棉花种植农机服务"
+   ],
+   "title_decree": "Пахтачиликда фойдаланиш учун қишлоқ хўжалиги техника хизматларини йўлга қўйиш",
+   "unit_decree": "минг тонна",
+   "capacity": 30.0,
+   "capacity_bn_som": 120.5,
+   "cost_usd_k": 50000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 50000.0,
+   "jobs": 300,
+   "date": "Aug 2026"
+  },
+  {
+   "id": "JZ-M35",
+   "district": "yangiobod",
+   "mahalla": [
+    "Yangiobod",
+    "Янгиобод",
+    "Yangiobod",
+    "Yangiobod"
+   ],
+   "title": [
+    "Yarn production (second stage)",
+    "Производство пряжи (2-й этап)",
+    "Ip kalava işlab çiqariş (2-bosqiç)",
+    "纱线生产（二期）"
+   ],
+   "title_decree": "Ип калава ишлаб чиқариш (2-босқич)",
+   "unit_decree": "минг тонна",
+   "capacity": 200.0,
+   "capacity_bn_som": 6.5,
+   "cost_usd_k": 9917.0,
+   "own_usd_k": 9917.0,
+   "foreign_usd_k": 0,
+   "jobs": 150,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M36",
+   "district": "yangiobod",
+   "mahalla": [
+    "Havotog‘",
+    "Хавотог",
+    "Havotoğ",
+    "Havotog‘"
+   ],
+   "title": [
+    "Mineral water production",
+    "Производство минеральной воды",
+    "Maʼdanli suv işlab çiqariş",
+    "矿泉水生产"
+   ],
+   "title_decree": "Маъданли сув ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 3000.0,
+   "capacity_bn_som": 4.5,
+   "cost_usd_k": 37.0,
+   "own_usd_k": 37.0,
+   "foreign_usd_k": 0,
+   "jobs": 40,
+   "date": "Apr 2026"
+  },
+  {
+   "id": "JZ-M37",
+   "district": "yangiobod",
+   "mahalla": [
+    "Do‘stlik",
+    "Дустлик",
+    "Döstlik",
+    "Do‘stlik"
+   ],
+   "title": [
+    "Crushed stone production",
+    "Производство щебня",
+    "Çaqiq toş işlab çiqariş",
+    "碎石生产"
+   ],
+   "title_decree": "Чақиқ тош ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 15000.0,
+   "capacity_bn_som": 5.0,
+   "cost_usd_k": 826.0,
+   "own_usd_k": 826.0,
+   "foreign_usd_k": 0,
+   "jobs": 20,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-M38",
+   "district": "yangiobod",
+   "mahalla": [
+    "Yangiobod",
+    "Янгиобод",
+    "Yangiobod",
+    "Yangiobod"
+   ],
+   "title": [
+    "Knitwear production",
+    "Производство трикотажных изделий",
+    "Trikotaj mahsulotlari işlab çiqariş",
+    "针织品生产"
+   ],
+   "title_decree": "Трикотаж маҳсулотлари ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 1200.0,
+   "capacity_bn_som": 1.0,
+   "cost_usd_k": 165.0,
+   "own_usd_k": 165.0,
+   "foreign_usd_k": 0,
+   "jobs": 30,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-M39",
+   "district": "yangiobod",
+   "mahalla": [
+    "Yangiobod",
+    "Янгиобод",
+    "Yangiobod",
+    "Yangiobod"
+   ],
+   "title": [
+    "Quality building materials using modern technology",
+    "Качественные стройматериалы по современным технологиям",
+    "Zamonaviy texnologiyalar asosida sifatli quriliş materiallari işlab çiqariş",
+    "采用现代技术生产优质建筑材料"
+   ],
+   "title_decree": "Замонавий технологиялар асосида сифатли қурилиш материаллари ишлаб чиқариш",
+   "unit_decree": "минг дона",
+   "capacity": 10.0,
+   "capacity_bn_som": 1.0,
+   "cost_usd_k": 124.0,
+   "own_usd_k": 124.0,
+   "foreign_usd_k": 0,
+   "jobs": 15,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S1",
+   "district": "arnasoy",
+   "mahalla": [
+    "Baxtli",
+    "Бахтли",
+    "Baxtli",
+    "Baxtli"
+   ],
+   "title": [
+    "Farm produce growing and processing",
+    "Выращивание и переработка сельхозпродукции",
+    "Qişloq xöjaligi mahsulotlarini yetiştiriş va qayta işlaşni taşkil etiş",
+    "农产品种植与加工"
+   ],
+   "title_decree": "Қишлоқ хўжалиги маҳсулотларини етиштириш ва қайта ишлашни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 1500.0,
+   "capacity_bn_som": 9.8,
+   "cost_usd_k": 60000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 60000.0,
+   "jobs": 50,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S2",
+   "district": "arnasoy",
+   "mahalla": [
+    "Baxtli",
+    "Бахтли",
+    "Baxtli",
+    "Baxtli"
+   ],
+   "title": [
+    "Growing and packing vegetables and melons",
+    "Выращивание и упаковка овощей и бахчевых",
+    "Sabzavot va poliz ekinlari yetiştiriş va qadoqlaşni taşkil etiş",
+    "蔬菜瓜果种植与包装"
+   ],
+   "title_decree": "Сабзавот ва полиз экинлари етиштириш ва қадоқлашни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 400.0,
+   "capacity_bn_som": 3.2,
+   "cost_usd_k": 3000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 3000.0,
+   "jobs": 30,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S3",
+   "district": "arnasoy",
+   "mahalla": [
+    "Baxtli",
+    "Бахтли",
+    "Baxtli",
+    "Baxtli"
+   ],
+   "title": [
+    "Cotton harvester assembly",
+    "Сборка хлопкоуборочных комбайнов",
+    "Paxta terim kombaynlarini yiğişni taşkil etiş",
+    "采棉机组装"
+   ],
+   "title_decree": "Пахта терим комбайнларини йиғишни ташкил этиш",
+   "unit_decree": "дона",
+   "capacity": 500.0,
+   "capacity_bn_som": 50.0,
+   "cost_usd_k": 48000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 48000.0,
+   "jobs": 100,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S4",
+   "district": "arnasoy",
+   "mahalla": [
+    "O. Vodiy",
+    "О. Водий",
+    "O. Vodiy",
+    "O. Vodiy"
+   ],
+   "title": [
+    "Export-import foreign trade services",
+    "Услуги экспортно-импортной внешней торговли",
+    "Eksport-import taşqi savdo xizmatlarini taşkil etiş",
+    "进出口外贸服务"
+   ],
+   "title_decree": "Экспорт-импорт ташқи савдо хизматларини ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 15.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 50,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S5",
+   "district": "arnasoy",
+   "mahalla": [
+    "O. Vodiy",
+    "О. Водий",
+    "O. Vodiy",
+    "O. Vodiy"
+   ],
+   "title": [
+    "Paint production",
+    "Производство лакокрасочной продукции",
+    "Böyoq mahsulotlari işlab çiqarişni taşkil etiş",
+    "涂料生产"
+   ],
+   "title_decree": "Бўёқ маҳсулотлари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 500.0,
+   "capacity_bn_som": 35.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 100,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S6",
+   "district": "arnasoy",
+   "mahalla": [
+    "Baxtli",
+    "Бахтли",
+    "Baxtli",
+    "Baxtli"
+   ],
+   "title": [
+    "Drip irrigation equipment and installation",
+    "Производство и монтаж систем капельного орошения",
+    "Tomçilatib suğoriş texnologiyalarini işlab çiqariş va örnatişni taşkil etiş",
+    "滴灌技术设备生产与安装"
+   ],
+   "title_decree": "Томчилатиб суғориш технологияларини ишлаб чиқариш ва ўрнатишни ташкил этиш",
+   "unit_decree": "гектар",
+   "capacity": 10000.0,
+   "capacity_bn_som": 8.5,
+   "cost_usd_k": 30000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 100,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S7",
+   "district": "arnasoy",
+   "mahalla": [
+    "Baxtli",
+    "Бахтли",
+    "Baxtli",
+    "Baxtli"
+   ],
+   "title": [
+    "Cotton yarn production",
+    "Производство пряжи",
+    "Ip-kalava işlab çiqarişni taşkil etiş",
+    "纱线生产"
+   ],
+   "title_decree": "Ип-калава ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 1500.0,
+   "capacity_bn_som": 9.8,
+   "cost_usd_k": 30000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 120,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S8",
+   "district": "arnasoy",
+   "mahalla": [
+    "O. Vodiy",
+    "О. Водий",
+    "O. Vodiy",
+    "O. Vodiy"
+   ],
+   "title": [
+    "Milk and dairy processing",
+    "Переработка молока и молочной продукции",
+    "Sut va sut mahsulotlarini qayta işlab çiqariş",
+    "牛奶及乳制品加工"
+   ],
+   "title_decree": "Сут ва сут маҳсулотларини қайта ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 4500.0,
+   "capacity_bn_som": 12.5,
+   "cost_usd_k": 992.0,
+   "own_usd_k": 992.0,
+   "foreign_usd_k": 0,
+   "jobs": 15,
+   "date": "Aug 2026"
+  },
+  {
+   "id": "JZ-S9",
+   "district": "arnasoy",
+   "mahalla": [
+    "Baxtli",
+    "Бахтли",
+    "Baxtli",
+    "Baxtli"
+   ],
+   "title": [
+    "Sweet potato and vegetable growing and processing",
+    "Выращивание и переработка батата и овощей",
+    "Şirin kartoşka va sabzavot ekinlari yetiştiriş hamda qayta işlaşni taşkil etiş",
+    "红薯及蔬菜种植与加工"
+   ],
+   "title_decree": "Ширин картошка ва сабзавот экинлари етиштириш ҳамда қайта ишлашни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 500.0,
+   "capacity_bn_som": 6.8,
+   "cost_usd_k": 1200.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 1200.0,
+   "jobs": 40,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S10",
+   "district": "dustlik",
+   "mahalla": [
+    "G‘. G‘ulom",
+    "Г. Гулом",
+    "Ğ. Ğulom",
+    "G‘. G‘ulom"
+   ],
+   "title": [
+    "Locks, snap buttons and printed labels and stickers",
+    "Замки, кнопки, печать этикеток и стикеров",
+    "Har xil qulflar, ikki tomonlama tugmalar hamda yirik poligrafiya stiker, yozuvli, etiketkalar bosib çiqarişni taşkil etiş",
+    "锁具、纽扣及标签贴纸印刷"
+   ],
+   "title_decree": "Ҳар хил қулфлар, икки томонлама тугмалар ҳамда йирик полиграфия стикер, ёзувли, этикеткалар босиб чиқаришни ташкил этиш",
+   "unit_decree": "млн дона",
+   "capacity": 1.0,
+   "capacity_bn_som": 15.0,
+   "cost_usd_k": 15000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 15000.0,
+   "jobs": 40,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S11",
+   "district": "dustlik",
+   "mahalla": [
+    "Qahramon",
+    "Кахрамон",
+    "Qahramon",
+    "Qahramon"
+   ],
+   "title": [
+    "50 MW solar power station",
+    "Солнечная электростанция мощностью 50 МВт",
+    "Yillik quvvati 50 MVt quyoş fotoelektr stantsiyasi taşkil etiş",
+    "50兆瓦光伏电站"
+   ],
+   "title_decree": "Йиллик қуввати 50 МВт қуёш фотоэлектр станцияси ташкил этиш",
+   "unit_decree": "млн кВт",
+   "capacity": 81.5,
+   "capacity_bn_som": 48.9,
+   "cost_usd_k": 50000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 50000.0,
+   "jobs": 80,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S12",
+   "district": "dustlik",
+   "mahalla": [
+    "Sanoatchilar",
+    "Саноатчилар",
+    "Sanoatçilar",
+    "Sanoatchilar"
+   ],
+   "title": [
+    "Vegetable oil production",
+    "Производство растительных масел",
+    "Ösimlik yoğlarini işlab çiqariş",
+    "植物油生产"
+   ],
+   "title_decree": "Ўсимлик ёғларини ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 6000.0,
+   "capacity_bn_som": 50.0,
+   "cost_usd_k": 5025.0,
+   "own_usd_k": 25.0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 200,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S13",
+   "district": "dustlik",
+   "mahalla": [
+    "Sanoatchilar",
+    "Саноатчилар",
+    "Sanoatçilar",
+    "Sanoatchilar"
+   ],
+   "title": [
+    "Bio-ammophos fertiliser production",
+    "Производство биоаммофоса",
+    "Bioammofos işlab çiqariş",
+    "生物磷酸铵肥料生产"
+   ],
+   "title_decree": "Биоаммофос ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 40000.0,
+   "capacity_bn_som": 120.0,
+   "cost_usd_k": 5413.0,
+   "own_usd_k": 413.0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 120,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S14",
+   "district": "dustlik",
+   "mahalla": [
+    "Manas",
+    "Манас",
+    "Manas",
+    "Manas"
+   ],
+   "title": [
+    "Cotton processing",
+    "Переработка хлопка",
+    "Paxtani qayta işlaş",
+    "棉花加工"
+   ],
+   "title_decree": "Пахтани қайта ишлаш",
+   "unit_decree": "тонна",
+   "capacity": 15000.0,
+   "capacity_bn_som": 120.0,
+   "cost_usd_k": 5500.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 5500.0,
+   "jobs": 400,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S15",
+   "district": "dustlik",
+   "mahalla": [
+    "Manas",
+    "Манас",
+    "Manas",
+    "Manas"
+   ],
+   "title": [
+    "Flexible pipe production",
+    "Производство гибких труб",
+    "Egiluvçan quvurlar işlab çiqariş",
+    "柔性管生产"
+   ],
+   "title_decree": "Эгилувчан қувурлар ишлаб чиқариш",
+   "unit_decree": "тонна",
+   "capacity": 2000.0,
+   "capacity_bn_som": 40.0,
+   "cost_usd_k": 3000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 3000.0,
+   "jobs": 50,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S16",
+   "district": "zarbdor",
+   "mahalla": [
+    "Andijon",
+    "Андижон",
+    "Andijon",
+    "Andijon"
+   ],
+   "title": [
+    "Livestock complex",
+    "Животноводческий комплекс",
+    "Çorvaçilik kompleksini taşkil etiş",
+    "畜牧综合体"
+   ],
+   "title_decree": "Чорвачилик комплексини ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 100.0,
+   "capacity_bn_som": 10.5,
+   "cost_usd_k": 1000.0,
+   "own_usd_k": 1000.0,
+   "foreign_usd_k": 0,
+   "jobs": 20,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S17",
+   "district": "zarbdor",
+   "mahalla": [
+    "Sharq yulduzi",
+    "Шарк юлдузи",
+    "Şarq yulduzi",
+    "Sharq yulduzi"
+   ],
+   "title": [
+    "Breeding poultry development",
+    "Развитие племенного птицеводства",
+    "Naslli parrandaçilikni rivojlantiriş",
+    "种禽养殖发展"
+   ],
+   "title_decree": "Наслли паррандачиликни ривожлантириш",
+   "unit_decree": "млн бош",
+   "capacity": 2.0,
+   "capacity_bn_som": 20.0,
+   "cost_usd_k": 2000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 2000.0,
+   "jobs": 30,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S18",
+   "district": "zarbdor",
+   "mahalla": [
+    "Oqar",
+    "Окар",
+    "Oqar",
+    "Oqar"
+   ],
+   "title": [
+    "Cotton and textile cluster",
+    "Хлопково-текстильный кластер",
+    "Paxta töqimaçilik klasterini taşkil etiş",
+    "棉纺织产业集群"
+   ],
+   "title_decree": "Пахта тўқимачилик кластерини ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 8.0,
+   "capacity_bn_som": 200.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 10000,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S19",
+   "district": "zarbdor",
+   "mahalla": [
+    "Sharq yulduzi",
+    "Шарк юлдузи",
+    "Şarq yulduzi",
+    "Sharq yulduzi"
+   ],
+   "title": [
+    "Vegetable oil production",
+    "Производство растительного масла",
+    "Ösimlik yoği işlab çiqarişni taşkil etiş",
+    "植物油生产"
+   ],
+   "title_decree": "Ўсимлик ёғи ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 6.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 20000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 20000.0,
+   "jobs": 30,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S20",
+   "district": "zarbdor",
+   "mahalla": [
+    "Yoshlik",
+    "Ёшлик",
+    "Yoşlik",
+    "Yoshlik"
+   ],
+   "title": [
+    "Meat processing",
+    "Переработка мяса",
+    "Göştni qayta işlaşni taşkil qiliş",
+    "肉类加工"
+   ],
+   "title_decree": "Гўштни қайта ишлашни ташкил қилиш",
+   "unit_decree": "тонна",
+   "capacity": 1000.0,
+   "capacity_bn_som": 60.0,
+   "cost_usd_k": 10000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 10000.0,
+   "jobs": 120,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S21",
+   "district": "zarbdor",
+   "mahalla": [
+    "Yangiobod",
+    "Янгиобод",
+    "Yangiobod",
+    "Yangiobod"
+   ],
+   "title": [
+    "Expansion of a knitwear factory",
+    "Расширение трикотажного предприятия",
+    "Trikotaj mahsulotlari işlab çiqariş korxonasini kengaytiriş",
+    "扩建针织品工厂"
+   ],
+   "title_decree": "Трикотаж маҳсулотлари ишлаб чиқариш корхонасини кенгайтириш",
+   "unit_decree": "млн дона",
+   "capacity": 3.0,
+   "capacity_bn_som": 80.0,
+   "cost_usd_k": 3000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 3000.0,
+   "jobs": 350,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S22",
+   "district": "zarbdor",
+   "mahalla": [
+    "Oqar",
+    "Окар",
+    "Oqar",
+    "Oqar"
+   ],
+   "title": [
+    "Sorting and packing grain and pulses",
+    "Сортировка и упаковка зерновых и бобовых",
+    "Donli va dukkakli ekinlarni saralaş va qadoqlaşni taşkil qiliş",
+    "谷物与豆类分选包装"
+   ],
+   "title_decree": "Донли ва дуккакли экинларни саралаш ва қадоқлашни ташкил қилиш",
+   "unit_decree": "минг тонна",
+   "capacity": 5.0,
+   "capacity_bn_som": 10.0,
+   "cost_usd_k": 413.0,
+   "own_usd_k": 413.0,
+   "foreign_usd_k": 0,
+   "jobs": 15,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S23",
+   "district": "zafarobod",
+   "mahalla": [
+    "Chimqo‘rg‘on",
+    "Чимкургон",
+    "Çimqörğon",
+    "Chimqo‘rg‘on"
+   ],
+   "title": [
+    "Expansion of basalt product manufacturing",
+    "Расширение производства базальтовой продукции",
+    "Bazalt mahsulotlari işlab çiqarişni kengaytiriş",
+    "扩大玄武岩制品生产"
+   ],
+   "title_decree": "Базальт маҳсулотлари ишлаб чиқаришни кенгайтириш",
+   "unit_decree": "тонна",
+   "capacity": 95.0,
+   "capacity_bn_som": 3.0,
+   "cost_usd_k": 15000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 15000.0,
+   "jobs": 25,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S24",
+   "district": "zafarobod",
+   "mahalla": [
+    "Yorqin",
+    "Ёркин",
+    "Yorqin",
+    "Yorqin"
+   ],
+   "title": [
+    "Expansion of silk-fibre carpet production",
+    "Расширение производства шёлковых ковров",
+    "Ipak tolali gilam işlab çiqarişni kengaytiriş",
+    "扩大丝纤维地毯生产"
+   ],
+   "title_decree": "Ипак толали гилам ишлаб чиқаришни кенгайтириш",
+   "unit_decree": "минг м2",
+   "capacity": 1.0,
+   "capacity_bn_som": 6.5,
+   "cost_usd_k": 3000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 3000.0,
+   "jobs": 100,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S25",
+   "district": "zafarobod",
+   "mahalla": [
+    "Birlik",
+    "Бирлик",
+    "Birlik",
+    "Birlik"
+   ],
+   "title": [
+    "Drip and sprinkler irrigation equipment",
+    "Оборудование для капельного и дождевального орошения",
+    "Tomçilatiş va yomğirlatib suğoriş uskunalari işlab çiqarişni taşkil etiş",
+    "滴灌与喷灌设备生产"
+   ],
+   "title_decree": "Томчилатиш ва ёмғирлатиб суғориш ускуналари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "дона",
+   "capacity": 300.0,
+   "capacity_bn_som": 3.8,
+   "cost_usd_k": 10000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 10000.0,
+   "jobs": 10,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-S26",
+   "district": "zafarobod",
+   "mahalla": [
+    "Birlik",
+    "Бирлик",
+    "Birlik",
+    "Birlik"
+   ],
+   "title": [
+    "Cotton growing and processing into oil and yarn",
+    "Выращивание и переработка хлопка (масло и пряжа)",
+    "Paxta yetiştiriş va qayta işlaş (ösimlik yoği va kalava ip) işlab çiqariş",
+    "棉花种植及加工（植物油和纱线）"
+   ],
+   "title_decree": "Пахта етиштириш ва қайта ишлаш (ўсимлик ёғи ва калава ип) ишлаб чиқариш",
+   "unit_decree": "минг тонна",
+   "capacity": 8.0,
+   "capacity_bn_som": 79.2,
+   "cost_usd_k": 12000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 12000.0,
+   "jobs": 40,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S27",
+   "district": "zafarobod",
+   "mahalla": [
+    "Nurafshon",
+    "Нурафшон",
+    "Nurafşon",
+    "Nurafshon"
+   ],
+   "title": [
+    "Poultry farming, feed, slaughter and packing",
+    "Птицеводство, корма, убой и упаковка",
+    "Parranda yetiştiriş, ozuqa işlab çiqariş, söyiş va qadoqlaş",
+    "家禽养殖、饲料、屠宰与包装"
+   ],
+   "title_decree": "Парранда етиштириш, озуқа ишлаб чиқариш, сўйиш ва қадоқлаш",
+   "unit_decree": "минг тонна",
+   "capacity": 10.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 992.0,
+   "own_usd_k": 992.0,
+   "foreign_usd_k": 0,
+   "jobs": 40,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S28",
+   "district": "zafarobod",
+   "mahalla": [
+    "Pistalikent",
+    "Писталикент",
+    "Pistalikent",
+    "Pistalikent"
+   ],
+   "title": [
+    "Limestone quarrying and coal-fired lime production",
+    "Добыча известняка и производство извести на угле",
+    "Ohaktoş qazib oliş, kömir yoqilğisida ohak işlab çiqariş",
+    "石灰石开采及燃煤石灰生产"
+   ],
+   "title_decree": "Оҳактош қазиб олиш, кўмир ёқилғисида оҳак ишлаб чиқариш",
+   "unit_decree": "млн тонна",
+   "capacity": 1.0,
+   "capacity_bn_som": 595.0,
+   "cost_usd_k": 95500.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 95500.0,
+   "jobs": 300,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S29",
+   "district": "mirza",
+   "mahalla": [
+    "G‘alaba",
+    "Галаба",
+    "Ğalaba",
+    "G‘alaba"
+   ],
+   "title": [
+    "Denim, fabric dyeing and garments",
+    "Джинсовые изделия, крашение тканей и готовая одежда",
+    "Jinsi mahsulotlar, mato böyaş va tayyor tikuv mahsulotlarini işlab çiqarişni taşkil etiş",
+    "牛仔制品、面料印染与成衣"
+   ],
+   "title_decree": "Жинси маҳсулотлар, мато бўяш ва тайёр тикув маҳсулотларини ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 2.0,
+   "capacity_bn_som": 12.0,
+   "cost_usd_k": 22000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 22000.0,
+   "jobs": 100,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S30",
+   "district": "mirza",
+   "mahalla": [
+    "G‘alaba",
+    "Галаба",
+    "Ğalaba",
+    "G‘alaba"
+   ],
+   "title": [
+    "Potassium ammonium sulphate fertiliser",
+    "Производство удобрения сульфат аммония-калия",
+    "Ammoniy sulfat kaliy mineral öğiti işlab çiqarişni taşkil etiş",
+    "硫酸铵钾肥料生产"
+   ],
+   "title_decree": "Аммоний сульфат калий минерал ўғити ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 15.0,
+   "capacity_bn_som": 16.0,
+   "cost_usd_k": 30000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 50,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S31",
+   "district": "mirza",
+   "mahalla": [
+    "G‘alaba",
+    "Галаба",
+    "Ğalaba",
+    "G‘alaba"
+   ],
+   "title": [
+    "Expansion of alcohol production",
+    "Расширение производства спирта",
+    "Spirt işlab çiqarişni kengaytiriş",
+    "扩大酒精生产"
+   ],
+   "title_decree": "Спирт ишлаб чиқаришни кенгайтириш",
+   "unit_decree": "минг долл.",
+   "capacity": 90.0,
+   "capacity_bn_som": 27.0,
+   "cost_usd_k": 413.0,
+   "own_usd_k": 413.0,
+   "foreign_usd_k": 0,
+   "jobs": 60,
+   "date": "Mar 2026"
+  },
+  {
+   "id": "JZ-S32",
+   "district": "mirza",
+   "mahalla": [
+    "Mirzadala",
+    "Мирзадала",
+    "Mirzadala",
+    "Mirzadala"
+   ],
+   "title": [
+    "Aerated concrete with Chinese technology",
+    "Газобетон по китайской технологии",
+    "Xitoy texnologiyasi asosidagi gazbeton işlab çiqarişni taşkil etiş",
+    "采用中国技术生产加气混凝土"
+   ],
+   "title_decree": "Хитой технологияси асосидаги газбетон ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг куб",
+   "capacity": 100.0,
+   "capacity_bn_som": 40.0,
+   "cost_usd_k": 661.0,
+   "own_usd_k": 661.0,
+   "foreign_usd_k": 0,
+   "jobs": 40,
+   "date": "Apr 2026"
+  },
+  {
+   "id": "JZ-S33",
+   "district": "mirza",
+   "mahalla": [
+    "G‘alaba",
+    "Галаба",
+    "Ğalaba",
+    "G‘alaba"
+   ],
+   "title": [
+    "Farm produce processing",
+    "Переработка сельхозпродукции",
+    "Qişloq xöjaligi mahsulotlarini qayta işlaş",
+    "农产品加工"
+   ],
+   "title_decree": "Қишлоқ хўжалиги маҳсулотларини қайта ишлаш",
+   "unit_decree": "минг тонна",
+   "capacity": 10.0,
+   "capacity_bn_som": 40.0,
+   "cost_usd_k": 0.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 0,
+   "jobs": 50,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S34",
+   "district": "mirza",
+   "mahalla": [
+    "G‘alaba",
+    "Галаба",
+    "Ğalaba",
+    "G‘alaba"
+   ],
+   "title": [
+    "Potassium ammonium sulphate production",
+    "Производство сульфата аммония-калия",
+    "Ammoniy sulfat kaliy işlab çiqariş",
+    "硫酸铵钾生产"
+   ],
+   "title_decree": "Аммоний сульфат калий ишлаб чиқариш",
+   "unit_decree": "минг тонна",
+   "capacity": 15.0,
+   "capacity_bn_som": 30.0,
+   "cost_usd_k": 3000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 3000.0,
+   "jobs": 50,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-S35",
+   "district": "pakhta",
+   "mahalla": [
+    "Buyuk ipak yo‘li",
+    "Буюк ипак йули",
+    "Buyuk ipak yöli",
+    "Buyuk ipak yo‘li"
+   ],
+   "title": [
+    "Fodder crops and ready animal feed",
+    "Кормовые культуры и готовые корма для скота",
+    "Ozuqaviy ösimliklar yetiştiriş va çorva mollari uçun tayyor yem işlab çiqarişni taşkil etiş",
+    "饲料作物种植与成品饲料生产"
+   ],
+   "title_decree": "Озуқавий ўсимликлар етиштириш ва чорва моллари учун тайёр ем ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "тонна",
+   "capacity": 10000.0,
+   "capacity_bn_som": 20.0,
+   "cost_usd_k": 12000.0,
+   "own_usd_k": 2000.0,
+   "foreign_usd_k": 10000.0,
+   "jobs": 20,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S36",
+   "district": "pakhta",
+   "mahalla": [
+    "G‘alaba",
+    "Галаба",
+    "Ğalaba",
+    "G‘alaba"
+   ],
+   "title": [
+    "Liquid synthetic pigment dyes for textiles",
+    "Жидкие синтетические пигментные красители для тканей",
+    "Töqimaçilik sanoatida matolarni böyaş uçun işlatiladigan suyuqlik şaklida sintetik organik böyoqlar (pigment böyoqlari) işlab çiqarişni taşkil etiş",
+    "纺织印染用液体合成颜料"
+   ],
+   "title_decree": "Тўқимачилик саноатида матоларни бўяш учун ишлатиладиган суюқлик шаклида синтетик органик бўёқлар (пигмент бўёқлари) ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "дона",
+   "capacity": 1000000.0,
+   "capacity_bn_som": 50.0,
+   "cost_usd_k": 15000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 15000.0,
+   "jobs": 160,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S37",
+   "district": "pakhta",
+   "mahalla": [
+    "Samarqand",
+    "Самарканд",
+    "Samarqand",
+    "Samarqand"
+   ],
+   "title": [
+    "Fruit drying and flour production",
+    "Сушка фруктов и производство муки",
+    "Mevalarni quritiş hamda un işlab çiqarişni taşkil etiş",
+    "水果干制与面粉生产"
+   ],
+   "title_decree": "Меваларни қуритиш ҳамда ун ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 6.3,
+   "capacity_bn_som": 22.5,
+   "cost_usd_k": 5265.0,
+   "own_usd_k": 265.0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 30,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S38",
+   "district": "pakhta",
+   "mahalla": [
+    "Paxtakor",
+    "Пахтакор",
+    "Paxtakor",
+    "Paxtakor"
+   ],
+   "title": [
+    "Chinese cotton seed breeding and yarn production",
+    "Выведение семян китайского хлопка и производство пряжи",
+    "Xitoy paxta uruğini yaratiş va ip kalava işlab çiqarişni taşkil etiş",
+    "中国棉种培育与纱线生产"
+   ],
+   "title_decree": "Хитой пахта уруғини яратиш ва ип калава ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 10.0,
+   "capacity_bn_som": 50.0,
+   "cost_usd_k": 5331.0,
+   "own_usd_k": 331.0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 80,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S39",
+   "district": "pakhta",
+   "mahalla": [
+    "Bog‘ishamol",
+    "Богишамол",
+    "Boğişamol",
+    "Bog‘ishamol"
+   ],
+   "title": [
+    "Dual-function heaters and steel tube radiators",
+    "Двухфункциональные отопительные приборы и стальные трубчатые радиаторы",
+    "Bir vaqtning özida ikkita funktsiyani bajaradigan isitiş moslamasi va çelik quvurli radiator işlab çiqariş",
+    "双功能供暖设备及钢管散热器"
+   ],
+   "title_decree": "Бир вақтнинг ўзида иккита функцияни бажарадиган иситиш мосламаси ва челик қувурли радиатор ишлаб чиқариш",
+   "unit_decree": "минг тонна",
+   "capacity": 5.0,
+   "capacity_bn_som": 150.0,
+   "cost_usd_k": 2066.0,
+   "own_usd_k": 2066.0,
+   "foreign_usd_k": 0,
+   "jobs": 60,
+   "date": "Jul 2026"
+  },
+  {
+   "id": "JZ-S40",
+   "district": "pakhta",
+   "mahalla": [
+    "Paxtakor",
+    "Пахтакор",
+    "Paxtakor",
+    "Paxtakor"
+   ],
+   "title": [
+    "Silk cluster: raw silk and fabric",
+    "Шёлковый кластер: шёлк-сырец и ткани",
+    "Ipakçilik klasterini taşkil etiş (xom ipak va mato)",
+    "丝绸产业集群（生丝与面料）"
+   ],
+   "title_decree": "Ипакчилик кластерини ташкил этиш (хом ипак ва мато)",
+   "unit_decree": "тонна",
+   "capacity": 24.0,
+   "capacity_bn_som": 50.0,
+   "cost_usd_k": 5083.0,
+   "own_usd_k": 83.0,
+   "foreign_usd_k": 5000.0,
+   "jobs": 100,
+   "date": "Aug 2026"
+  },
+  {
+   "id": "JZ-S41",
+   "district": "rash",
+   "mahalla": [
+    "Fayziobod",
+    "Файзиобод",
+    "Fayziobod",
+    "Fayziobod"
+   ],
+   "title": [
+    "Tourism service centre",
+    "Центр туристических услуг",
+    "Turizm xizmati körsatiş markazini taşkil qiliş",
+    "旅游服务中心"
+   ],
+   "title_decree": "Туризм хизмати кўрсатиш марказини ташкил қилиш",
+   "unit_decree": "минг нафар",
+   "capacity": 70.0,
+   "capacity_bn_som": 28.0,
+   "cost_usd_k": 35000.0,
+   "own_usd_k": 5000.0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 50,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S42",
+   "district": "rash",
+   "mahalla": [
+    "Qulpisar",
+    "Кулписар",
+    "Qulpisar",
+    "Qulpisar"
+   ],
+   "title": [
+    "Limestone quarrying and crushed stone",
+    "Добыча известняка и производство щебня",
+    "Ohaktoş qazib oliş va undan şağal işlab çiqarişni taşkil etiş",
+    "石灰石开采及碎石生产"
+   ],
+   "title_decree": "Оҳактош қазиб олиш ва ундан шағал ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 30.0,
+   "capacity_bn_som": 7.0,
+   "cost_usd_k": 20000.0,
+   "own_usd_k": 2000.0,
+   "foreign_usd_k": 18000.0,
+   "jobs": 50,
+   "date": "Aug 2026"
+  },
+  {
+   "id": "JZ-S43",
+   "district": "rash",
+   "mahalla": [
+    "Tokchilik",
+    "Токчилик",
+    "Tokçilik",
+    "Tokchilik"
+   ],
+   "title": [
+    "Copper product processing",
+    "Переработка медной продукции",
+    "Mis mahsulotlarini qayta işlaşni taşkil etiş",
+    "铜制品加工"
+   ],
+   "title_decree": "Мис маҳсулотларини қайта ишлашни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 30.0,
+   "capacity_bn_som": 20.0,
+   "cost_usd_k": 20000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 20000.0,
+   "jobs": 40,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S44",
+   "district": "rash",
+   "mahalla": [
+    "Qulpisar",
+    "Кулписар",
+    "Qulpisar",
+    "Qulpisar"
+   ],
+   "title": [
+    "Food pigment production",
+    "Производство пищевых пигментов",
+    "Oziq-ovqat pigment işlab çiqarişni taşkil etiş",
+    "食用色素生产"
+   ],
+   "title_decree": "Озиқ-овқат пигмент ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 286.0,
+   "capacity_bn_som": 45.0,
+   "cost_usd_k": 30000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 20,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S45",
+   "district": "rash",
+   "mahalla": [
+    "Tokchilik",
+    "Токчилик",
+    "Tokçilik",
+    "Tokchilik"
+   ],
+   "title": [
+    "LED lamps",
+    "Светодиодные лампы",
+    "LED elektr lampalari işlab çiqarişni taşkil etiş",
+    "LED灯生产"
+   ],
+   "title_decree": "LED электр лампалари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг дона",
+   "capacity": 60.0,
+   "capacity_bn_som": 32.0,
+   "cost_usd_k": 31000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 31000.0,
+   "jobs": 100,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-S46",
+   "district": "rash",
+   "mahalla": [
+    "Tokchilik",
+    "Токчилик",
+    "Tokçilik",
+    "Tokchilik"
+   ],
+   "title": [
+    "Copper processing",
+    "Переработка меди",
+    "Misni qayta işlaş",
+    "铜加工"
+   ],
+   "title_decree": "Мисни қайта ишлаш",
+   "unit_decree": "минг тонна",
+   "capacity": 15.0,
+   "capacity_bn_som": 52.0,
+   "cost_usd_k": 30000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 200,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-S47",
+   "district": "rash",
+   "mahalla": [
+    "Tokchilik",
+    "Токчилик",
+    "Tokçilik",
+    "Tokchilik"
+   ],
+   "title": [
+    "Film products from recycled plastic bottles",
+    "Плёночная продукция из переработанных пластиковых бутылок",
+    "Çiqindi baklaşkasini qayta işlab sentifon mahsulotlari işlab çiqarişni taşkil etiş",
+    "以回收塑料瓶生产薄膜制品"
+   ],
+   "title_decree": "Чиқинди баклашкасини қайта ишлаб сентифон маҳсулотлари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 12.0,
+   "capacity_bn_som": 1.2,
+   "cost_usd_k": 58.0,
+   "own_usd_k": 58.0,
+   "foreign_usd_k": 0,
+   "jobs": 40,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S48",
+   "district": "rash",
+   "mahalla": [
+    "Yangiobod",
+    "Янгиобод",
+    "Yangiobod",
+    "Yangiobod"
+   ],
+   "title": [
+    "Office, kitchen and bedroom furniture",
+    "Офисная, кухонная и спальная мебель",
+    "Ofis, oşxona va yotoqxona mebellari işlab çiqarişni taşkil etiş",
+    "办公、厨房及卧室家具"
+   ],
+   "title_decree": "Офис, ошхона ва ётоқхона мебеллари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг дона",
+   "capacity": 3.0,
+   "capacity_bn_som": 7.0,
+   "cost_usd_k": 826.0,
+   "own_usd_k": 826.0,
+   "foreign_usd_k": 0,
+   "jobs": 30,
+   "date": "Jul 2026"
+  },
+  {
+   "id": "JZ-S49",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Caustic soda production",
+    "Производство каустической соды",
+    "Kaustik soda işlab çiqarişni taşkil etiş",
+    "烧碱生产"
+   ],
+   "title_decree": "Каустик сода ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 50.0,
+   "capacity_bn_som": 150.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 192,
+   "date": "Feb 2027"
+  },
+  {
+   "id": "JZ-S50",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Expansion of carpet production",
+    "Расширение производства ковров",
+    "Gilam işlab çiqarişni kengaytiriş",
+    "扩大地毯生产"
+   ],
+   "title_decree": "Гилам ишлаб чиқаришни кенгайтириш",
+   "unit_decree": "кв метр",
+   "capacity": 5100.0,
+   "capacity_bn_som": 18.6,
+   "cost_usd_k": 3500.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 3500.0,
+   "jobs": 50,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S51",
+   "district": "city",
+   "mahalla": [
+    "Nurliobod",
+    "Нурлиобод",
+    "Nurliobod",
+    "Nurliobod"
+   ],
+   "title": [
+    "Plastic parts for cars (expansion)",
+    "Пластиковые детали для автомобилей (расширение)",
+    "Avtomobillar uçun plastik detallar işlab çiqarişni kengaytiriş",
+    "汽车塑料零件（扩产）"
+   ],
+   "title_decree": "Автомобиллар учун пластик деталлар ишлаб чиқаришни кенгайтириш",
+   "unit_decree": "млн дона",
+   "capacity": 50.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 13400.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 13400.0,
+   "jobs": 60,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S52",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "New electric vehicle models and spare parts",
+    "Новые модели электромобилей и запчасти",
+    "Yangi rusumli elektromobillar va ehtiyot qismlar işlab çiqarişni taşkil etiş",
+    "新型电动汽车及零部件"
+   ],
+   "title_decree": "Янги русумли электромобиллар ва эҳтиёт қисмлар ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг дона",
+   "capacity": 15.0,
+   "capacity_bn_som": 3850.0,
+   "cost_usd_k": 40000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 875,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S53",
+   "district": "city",
+   "mahalla": [
+    "Nurliobod",
+    "Нурлиобод",
+    "Nurliobod",
+    "Nurliobod"
+   ],
+   "title": [
+    "Connectors for car electrical cables (expansion)",
+    "Соединители для автомобильных электрокабелей (расширение)",
+    "Avtomobillar elektr kabellari uçun turli ulaş moslama detallari işlab çiqarişni kengaytiriş",
+    "汽车电缆连接件（扩产）"
+   ],
+   "title_decree": "Автомобиллар электр кабеллари учун турли улаш мослама деталлари ишлаб чиқаришни кенгайтириш",
+   "unit_decree": "минг дона",
+   "capacity": 210.0,
+   "capacity_bn_som": 53.0,
+   "cost_usd_k": 11500.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 11500.0,
+   "jobs": 2500,
+   "date": "Oct 2026"
+  },
+  {
+   "id": "JZ-S54",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Metal profiles using modern technology",
+    "Металлопрофильная продукция по современным технологиям",
+    "Zamonaviy texnologiyalar asosida turli xil metall profil mahsulotlari işlab çiqarişni taşkil etiş",
+    "采用现代技术生产金属型材"
+   ],
+   "title_decree": "Замонавий технологиялар асосида турли хил металл профиль маҳсулотлари ишлаб чиқаришни ташкил этиш",
+   "unit_decree": "минг тонна",
+   "capacity": 300.0,
+   "capacity_bn_som": 61.9,
+   "cost_usd_k": 50000.0,
+   "own_usd_k": 10000.0,
+   "foreign_usd_k": 40000.0,
+   "jobs": 400,
+   "date": "Mar 2027"
+  },
+  {
+   "id": "JZ-S55",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Jewellery industry complex",
+    "Комплекс ювелирной промышленности",
+    "Zargarlik sanoati majmuasini taşkil etiş",
+    "珠宝产业园"
+   ],
+   "title_decree": "Заргарлик саноати мажмуасини ташкил этиш",
+   "unit_decree": null,
+   "capacity": null,
+   "capacity_bn_som": null,
+   "cost_usd_k": 10000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 10000.0,
+   "jobs": 300,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S56",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Light commercial vehicles under the DOST brand",
+    "Лёгкие коммерческие автомобили под брендом DOST",
+    "«DOST» milliy brendi ostida yengil tijorat avtomobillarni işlab çiqariş",
+    "DOST品牌轻型商用车"
+   ],
+   "title_decree": "«DOST» миллий бренди остида енгил тижорат автомобилларни ишлаб чиқариш",
+   "unit_decree": "минг дона",
+   "capacity": 15.0,
+   "capacity_bn_som": 2200.0,
+   "cost_usd_k": 30248.0,
+   "own_usd_k": 248.0,
+   "foreign_usd_k": 30000.0,
+   "jobs": 450,
+   "date": "Nov 2026"
+  },
+  {
+   "id": "JZ-S57",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Jewellery production",
+    "Производство ювелирных изделий",
+    "Zargarlik buyumlari işlab çiqariş",
+    "首饰生产"
+   ],
+   "title_decree": "Заргарлик буюмлари ишлаб чиқариш",
+   "unit_decree": "кг",
+   "capacity": 120.0,
+   "capacity_bn_som": 150.0,
+   "cost_usd_k": 4000.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 4000.0,
+   "jobs": 150,
+   "date": "Sep 2026"
+  },
+  {
+   "id": "JZ-S58",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Quality chocolate bars",
+    "Качественные шоколадные батончики",
+    "Sifatli baton şokoladlari işlab çiqiş",
+    "优质巧克力棒生产"
+   ],
+   "title_decree": "Сифатли батон шоколадлари ишлаб чиқиш",
+   "unit_decree": "минг тонна",
+   "capacity": 95.0,
+   "capacity_bn_som": 25.0,
+   "cost_usd_k": 0.0,
+   "own_usd_k": 0,
+   "foreign_usd_k": 0,
+   "jobs": 50,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S59",
+   "district": "city",
+   "mahalla": [
+    "Sangzor",
+    "Сангзор",
+    "Sangzor",
+    "Sangzor"
+   ],
+   "title": [
+    "Export-oriented silk cocoon production",
+    "Экспортное производство коконов шелкопряда",
+    "Eksportbop pilla mahsulotlar yetiştiriş",
+    "出口型蚕茧生产"
+   ],
+   "title_decree": "Экспортбоп пилла маҳсулотлар етиштириш",
+   "unit_decree": "минг тонна",
+   "capacity": 50.0,
+   "capacity_bn_som": 200.0,
+   "cost_usd_k": 2083.0,
+   "own_usd_k": 83.0,
+   "foreign_usd_k": 2000.0,
+   "jobs": 350,
+   "date": "Dec 2026"
+  },
+  {
+   "id": "JZ-S60",
+   "district": "city",
+   "mahalla": [
+    "Bunyodkor",
+    "Бунёдкор",
+    "Bunyodkor",
+    "Bunyodkor"
+   ],
+   "title": [
+    "Polypropylene pipes, fittings and other products",
+    "Трубы, фитинги и другие изделия из полипропилена",
+    "Quvurlar, fitinglar va turli xil polipropilen mahsulotlari işlab çiqariş",
+    "聚丙烯管材、管件及其他制品"
+   ],
+   "title_decree": "Қувурлар, фитинглар ва турли хил полипропилен маҳсулотлари ишлаб чиқариш",
+   "unit_decree": "млн пагон метр",
+   "capacity": 10.0,
+   "capacity_bn_som": 49.7,
+   "cost_usd_k": 2583.0,
+   "own_usd_k": 83.0,
+   "foreign_usd_k": 2500.0,
+   "jobs": 65,
+   "date": "Dec 2026"
+  }
+ ]
+}

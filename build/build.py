@@ -11,7 +11,7 @@ CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
 PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("market","Building materials market"),("car-parts","Car parts market"),("electrical","Electrical equipment market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
- ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
+ ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/pq35/","All 99 decree projects"),("opportunities/#classes","How we classify")]),
  ("Sectors", ("sectors","market","car-parts","electrical"), [("market/","Building materials market"),("car-parts/","Car parts market"),("electrical/","Electrical equipment market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#industry","Relief by industry"),("costs/#guarantees","Investor guarantees")]),
@@ -229,6 +229,7 @@ head("Opportunities", "Projects named for Jizzakh in a presidential decree or a 
 f'''<section id="stages"><h2>Where the projects stand</h2><div class="stages">{STAGES}</div><p class="warn">{LATE} of the {DECREE} decree projects were due to be commissioned by the end of 2026. We found no report that clearly confirms any of them is operating.</p></section>
 <section id="reports"><h2>What public reports say</h2><p>We searched news and official sites for all {len(OPP["items"])} projects on 1 January 2027 and found reports for {sum(1 for o in OPP["items"] if o["report"])}. Some may concern a different plant; the text says so. Nothing was found for the other {sum(1 for o in OPP["items"] if not o["report"])}.</p>{table(["Project","What was reported","Source"],[[f'<a href="{o["id"].lower()}/">{e(o["title"][0])}</a>', e(o["report"][0]), src(*o["report_src"])] for o in OPP["items"] if o["report"]])}</section>
 <section class="white"><h2>All listed projects</h2><p>Decree PQ-35 of 30 January 2026 lists 99 projects for 2026 and 2027, worth about $2.56 billion, with 25,142 planned jobs. We show a selection of the larger or more specific ones, plus newer announcements. {src("pq35")}</p>
+<p><a href="pq35/">See all 99 decree projects by district</a></p>
 <form id="filters" class="filters" hidden><label>Search<input type="search" name="q"></label>
 {select("sector","Sector",used("sector","sectors"))}{select("district","District",used("district","districts"))}
 {select("size","Cost",[("small","Under USD 10 million"),("mid","USD 10 to 50 million"),("large","Over USD 50 million"),("none","Not stated")])}
@@ -238,6 +239,39 @@ f'''<section id="stages"><h2>Where the projects stand</h2><div class="stages">{S
 {otable(OPP["items"], "", True)}</section>
 <section id="classes"><h2>How we classify</h2>{table(["Class","Meaning","Records"],[[n,m,str(count(n))] for n,m in CLASSES])}
 <p class="meta">We have no source for infrastructure at these sites or for partnership terms, so there are no filters for them. Each record rests on a single source.</p></section>''')
+
+# ---------- all decree projects
+DECR = load("decree.json")
+def usd(k): 
+    v = k / 1000
+    return f"{v:,.1f}".removesuffix(".0") if v >= 1 or v == 0 else f"{v:.3f}".rstrip("0")
+ITEMS = DECR["items"]
+BRIEF = {o["id"] for o in OPP["items"] if o["src"] == "pq35"}
+past = sum((int(x["date"][4:]), "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split().index(x["date"][:3])) < ASOF for x in ITEMS)
+total = lambda xs, key: sum(x[key] for x in xs)
+groups = sorted(((k, [x for x in ITEMS if x["district"] == k]) for k in DECR["districts"]), key=lambda g: -total(g[1], "cost_usd_k"))
+dname = lambda k: DECR["districts"][k][0]
+drows = [[dname(k), str(len(xs)), usd(total(xs, "cost_usd_k")), usd(total(xs, "foreign_usd_k")), f'{total(xs, "jobs"):,}'] for k, xs in groups]
+arows = ""
+for x in ITEMS:
+    name = e(x["title"][0])
+    if x["id"] in BRIEF: name = f'<a href="../{x["id"].lower()}/">{name}</a>'
+    arows += (f'<tr data-district="{x["district"]}" data-cost="{x["cost_usd_k"]:.0f}" data-jobs="{x["jobs"]}"><th scope="row">{name}<div class="pid">{x["id"]} · {e(x["mahalla"][0])}</div></th>'
+              f'<td data-l="District">{dname(x["district"])}</td><td data-l="Cost, USD million">{usd(x["cost_usd_k"]) if x["cost_usd_k"] else "Not stated"}</td>'
+              f'<td data-l="Foreign investment, USD million">{usd(x["foreign_usd_k"])}</td><td data-l="Planned jobs">{x["jobs"]:,}</td><td data-l="Decree date">{x["date"]}</td></tr>')
+big = max(ITEMS, key=lambda x: x["jobs"])
+page("opportunities/pq35", "All 99 Jizzakh projects in decree PQ-35", "Every project in Annex 1 of decree PQ-35 for Jizzakh region: district, cost, planned foreign investment, jobs and commissioning date.",
+head("All 99 decree projects", "Every project in Annex 1 of decree PQ-35 for 2026 and 2027. These are plans in a decree, not offers to invest.") +
+f'''<section class="white"><p><a href="../">All projects</a></p><p>The annex plans ${total(ITEMS, "cost_usd_k")/1e6:,.2f} billion of investment, of which ${total(ITEMS, "foreign_usd_k")/1e6:,.2f} billion is foreign, and {total(ITEMS, "jobs"):,} jobs. It does not name the investors. {src("pq35")}</p>
+<p class="warn">{past} of the 99 projects had a commissioning date before January 2027. We have searched for reports only on the {len(BRIEF)} projects that have a brief, and have not checked the other {99 - len(BRIEF)}.</p></section>
+<section><h2>By district</h2>{table(["District", "Projects", "Cost, USD million", "Foreign investment, USD million", "Planned jobs"], drows)}
+<p class="meta">One project, a cotton and textile cluster in Zarbdor, accounts for {big["jobs"]:,} of the planned jobs.</p></section>
+<section class="white"><h2>Project list</h2><form id="filters" class="filters" hidden><label>Search<input type="search" name="q"></label>
+{select("district", "District", [(k, dname(k)) for k, _ in groups])}
+<label>Sort by<select name="sort"><option value="">Decree order</option><option value="cost">Highest cost</option><option value="jobs">Most jobs</option></select></label>
+<button type="reset">Reset filters</button></form><p id="count" role="status"></p>
+<table class="data opps"><thead><tr><th scope="col">Project</th><th scope="col">District</th><th scope="col">Cost, USD million</th><th scope="col">Foreign investment, USD million</th><th scope="col">Planned jobs</th><th scope="col">Decree date</th></tr></thead><tbody>{arows}</tbody></table></section>
+<section><h2>Before you use these figures</h2><ul><li>Project names are translated from the Uzbek text of the decree. The translation is ours.</li><li>The decree shows no cost for two projects (JZ-S33 and JZ-S58), and some costs are very small for the jobs planned. We show them as printed.</li><li>JZ-M26 and JZ-M29, and JZ-S30 and JZ-S34, have similar names in the same mahalla. We cannot tell whether they are separate projects.</li><li>The district rows match the subtotals in the decree. The total cost is USD 2,000 higher than the printed total because of rounding.</li></ul></section>''')
 
 MISSING = ["Whether a new partner is wanted, and on what terms","Market size, demand, imports, exports and buyers","Existing competitors and raw material supply","Land, electricity, water and gas requirements","Eligibility for incentives","Environmental permits and commercial risks"]
 for o in OPP["items"]:
