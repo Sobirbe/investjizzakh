@@ -167,8 +167,7 @@ Open, needs research or institutions: status of the 31 projects, projects that s
 ## Supplier directory (2 January 2027)
 Merged and live. data/suppliers.json (6 own-page, 8 directory); */suppliers/. Contacts not called or messaged. jizplast.uz and jmz.uz did not open.
 
-## Exports page (preview on invest-2.0, not merged)
-- data/exports.json, page exports/ in four languages, from jizzaxstat.uz trade tables dated 13 Nov 2026.
-- District exports are derived: published turnover minus published imports.
-- Import composition table left out: metals and machinery rows appear swapped for 2024-2026. Confirm with the statistics office.
-- Export "other" (74.8% in Jan-Sep 2026) is not itemised in the source.
+## Exports page (merged and live)
+- data/exports.json, page exports/ in four languages: totals and destinations, January-September 2026, from jizzaxstat.uz tables dated 13 Nov 2026.
+- Left out by owner decision: goods table (74.8% "other") and district table (derived).
+- Import composition table: metals and machinery rows appear swapped for 2024-2026; confirm before any use.

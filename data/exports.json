@@ -7,10 +7,10 @@
    "吉扎克州出口"
   ],
   "lead": [
-   "Where the region's goods and services went from January to September 2026, and which districts sent them. Values are in US dollars.",
-   "Куда направлялись товары и услуги области в январе–сентябре 2026 года и из каких районов. Значения в долларах США.",
-   "2026-yil yanvar–sentyabrda viloyat tovar va xizmatlari qayerga va qaysi tumanlardan yuborilgani. Qiymatlar AQŞ dollarida.",
-   "2026年1至9月该州货物和服务的出口去向及来源区县。金额单位为美元。"
+   "Where the region's goods and services went from January to September 2026. Values are in US dollars.",
+   "Куда направлялись товары и услуги области в январе–сентябре 2026 года. Значения в долларах США.",
+   "2026-yil yanvar–sentyabrda viloyat tovar va xizmatlari qayerga yuborilgani. Qiymatlar AQŞ dollarida.",
+   "2026年1至9月该州货物和服务的出口去向。金额单位为美元。"
   ],
   "total": [
    "Exports",
@@ -77,48 +77,6 @@
    "На Таджикистан, Казахстан и Россию вместе пришлось 60%. На Таджикистан, Казахстан, Кыргызстан, Туркменистан и Афганистан — 54%.",
    "Tojikiston, Qozoğiston va Rossiyaga birgalikda 60% töğri keldi. Tojikiston, Qozoğiston, Qirğiziston, Turkmaniston va Afğonistonga — 54%.",
    "塔吉克斯坦、哈萨克斯坦和俄罗斯合计占60%。塔吉克斯坦、哈萨克斯坦、吉尔吉斯斯坦、土库曼斯坦和阿富汗合计占54%。"
-  ],
-  "gh": [
-   "What was exported",
-   "Что экспортировали",
-   "Nima eksport qilindi",
-   "出口结构"
-  ],
-  "group": [
-   "Group",
-   "Группа",
-   "Guruh",
-   "类别"
-  ],
-  "gwarn": [
-   "The published table leaves three quarters of exports in \"other\" and does not say what is in it. Do not read the food figure as all farm produce.",
-   "В опубликованной таблице три четверти экспорта отнесены к «прочему» без расшифровки. Не считайте строку продовольствия всей сельхозпродукцией.",
-   "Eʼlon qilingan jadvalda eksportning törtdan uç qismi «boşqalar»ga kiritilgan va tarkibi körsatilmagan. Oziq-ovqat qatorini barça qişloq xöjaligi mahsuloti deb tuşunmang.",
-   "公布的表格将四分之三的出口归入“其他”，且未说明其内容。请勿将食品一项视为全部农产品。"
-  ],
-  "rh": [
-   "Exports by district",
-   "Экспорт по районам",
-   "Tumanlar böyiça eksport",
-   "各区县出口"
-  ],
-  "district": [
-   "District",
-   "Район",
-   "Tuman",
-   "区县"
-  ],
-  "unk": [
-   "District not identified",
-   "Район не определён",
-   "Tuman aniqlanmagan",
-   "区县未识别"
-  ],
-  "rnote": [
-   "We worked out district exports as published trade turnover minus published imports. They add up to the regional total. A quarter is not assigned to any district.",
-   "Экспорт районов мы рассчитали как опубликованный внешнеторговый оборот минус опубликованный импорт. Сумма совпадает с итогом по области. Четверть не отнесена ни к одному району.",
-   "Tumanlar eksportini eʼlon qilingan tovar aylanmasidan importni ayirib hisobladik. Yiğindisi viloyat jamiga teng. Törtdan biri hiç bir tumanga biriktirilmagan.",
-   "各区县出口额由公布的贸易总额减去公布的进口额计算得出，合计与全州总额一致。其中四分之一未归属任何区县。"
   ],
   "nh": [
    "What these figures do not show",
@@ -237,86 +195,5 @@
    ],
    "v": 2336.8
   }
- ],
- "goods": [
-  {
-   "name": [
-    "Ferrous and non-ferrous metals",
-    "Чёрные и цветные металлы",
-    "Qora va rangli metallar",
-    "黑色和有色金属"
-   ],
-   "v": 20.4
-  },
-  {
-   "name": [
-    "Services",
-    "Услуги",
-    "Xizmatlar",
-    "服务"
-   ],
-   "v": 12.9
-  },
-  {
-   "name": [
-    "Food products",
-    "Продовольственные товары",
-    "Oziq-ovqat mahsulotlari",
-    "食品"
-   ],
-   "v": 10.2
-  },
-  {
-   "name": [
-    "Machinery and equipment",
-    "Машины и оборудование",
-    "Maşina va uskunalar",
-    "机械设备"
-   ],
-   "v": 1.9
-  },
-  {
-   "name": [
-    "Energy and oil products",
-    "Энергоносители и нефтепродукты",
-    "Energiya va neft mahsulotlari",
-    "能源和石油产品"
-   ],
-   "v": 0.4
-  },
-  {
-   "name": [
-    "Chemicals",
-    "Химическая продукция",
-    "Kimyo mahsulotlari",
-    "化工产品"
-   ],
-   "v": 0.1
-  },
-  {
-   "name": [
-    "Other, not itemised",
-    "Прочее, без расшифровки",
-    "Boşqalar, tarkibi körsatilmagan",
-    "其他（未细分）"
-   ],
-   "v": 137.0
-  }
- ],
- "districts": {
-  "city": 41125.1,
-  "arnasoy": 7871.2,
-  "bakhmal": 13669.4,
-  "gallaorol": 8464.6,
-  "rash": 4756.5,
-  "dustlik": 6462.1,
-  "zomin": 10376.8,
-  "zarbdor": 7846.7,
-  "zafarobod": 3008.1,
-  "mirza": 1239.3,
-  "pakhta": 20605.7,
-  "forish": 10533.6,
-  "yangiobod": 899.7,
-  "unknown": 45992.4
- }
+ ]
 }

@@ -77,7 +77,7 @@ def extra(l):
     for x in sup["own"] + sup["dir"]:
         pairs += [x["what"]] + ([x["note"]] if "note" in x else [])
     ex = json.loads((R / "data" / "exports.json").read_text(encoding="utf-8"))
-    pairs += list(ex["text"].values()) + [x["name"] for x in ex["countries"] + ex["goods"]]
+    pairs += list(ex["text"].values()) + [x["name"] for x in ex["countries"]]
     pairs += list(OPP["sectors"].values()) + list(OPP["districts"].values())
     for o in OPP["items"]:
         pairs += [x for x in (o["title"], o["capacity"], o["note"], o["report"]) if x]

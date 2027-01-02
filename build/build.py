@@ -451,13 +451,9 @@ pc = lambda v: f"{v / EX['total'] * 100:.1f}"
 crows = [[c["name"][0], f"{c['v'] / 1000:,.1f}", pc(c["v"])] for c in EX["countries"]]
 rest = EX["total"] - sum(c["v"] for c in EX["countries"])
 crows.append([X["other"], f"{rest / 1000:,.1f}", pc(rest)])
-grows = [[g["name"][0], f"{g['v']:,.1f}", f"{g['v'] / 182.9 * 100:.1f}"] for g in EX["goods"]]
-xrows = [[f'<a href="../districts/{k}/">{dname(k)}</a>' if k != "unknown" else X["unk"], f"{v / 1000:,.1f}", pc(v)] for k, v in sorted(EX["districts"].items(), key=lambda kv: (kv[0] == "unknown", -kv[1]))]
 page("exports", X["h"], X["lead"], head(X["h"], X["lead"]) +
 f'''<section class="white"><dl class="kf"><div><dt>{X["total"]}</dt><dd>{X["tv"]}</dd></div><div><dt>{X["growth"]}</dt><dd>+42.4%</dd></div><div><dt>{X["imp"]}</dt><dd>{X["iv"]}</dd></div></dl><p class="meta">{src("trade9m")}</p></section>
 <section><h2>{X["dh"]}</h2><p>{X["top"]}</p>{table([X["country"], X["usd"], X["share"]], crows, plot="cols")}</section>
-<section class="white"><h2>{X["gh"]}</h2><p class="warn">{X["gwarn"]}</p>{table([X["group"], X["usd"], X["share"]], grows)}</section>
-<section><h2>{X["rh"]}</h2><p>{X["rnote"]}</p>{table([X["district"], X["usd"], X["share"]], xrows)}</section>
 <section class="white"><h2>{X["nh"]}</h2><ul><li>{X["n1"]}</li><li>{X["n2"]}</li><li>{X["n3"]}</li></ul></section>''')
 
 page("sectors", "Priority sectors for investment in Jizzakh", "Auto and EV parts, agro-processing, electrical equipment and renewables in Jizzakh: why here, existing producers, what to check.",
