@@ -385,13 +385,13 @@
  ],
  "c8708": [
   "https://corplox.net/trade/uz/hs/87/8708",
-  "Corplox (UN Comtrade)",
+  "Corplox, code 8708",
   "2025",
   "1 January 2027"
  ],
  "c8507": [
   "https://corplox.net/trade/uz/hs/85/8507",
-  "Corplox (UN Comtrade)",
+  "Corplox, code 8507",
   "2025",
   "1 January 2027"
  ],
@@ -460,5 +460,101 @@
   "EY on Law ZRU-1205 (in Russian)",
   "Dec 2026",
   "1 January 2027"
+ ],
+ "c8504": [
+  "https://corplox.net/trade/uz/hs/85/8504",
+  "Corplox, code 8504",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8536": [
+  "https://corplox.net/trade/uz/hs/85/8536",
+  "Corplox, code 8536",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8537": [
+  "https://corplox.net/trade/uz/hs/85/8537",
+  "Corplox, code 8537",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8544": [
+  "https://corplox.net/trade/uz/hs/85/8544",
+  "Corplox, code 8544",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8501": [
+  "https://corplox.net/trade/uz/hs/85/8501",
+  "Corplox, code 8501",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8418": [
+  "https://corplox.net/trade/uz/hs/84/8418",
+  "Corplox, code 8418",
+  "2025",
+  "2 January 2027"
+ ],
+ "c8450": [
+  "https://corplox.net/trade/uz/hs/84/8450",
+  "Corplox, code 8450",
+  "2025",
+  "2 January 2027"
+ ],
+ "pp304": [
+  "https://lex.uz/uz/docs/-7769495",
+  "lex.uz, PP-304 (in Uzbek)",
+  "15 Oct 2025",
+  "2 January 2027"
+ ],
+ "chtz": [
+  "https://chtz.uz/en/about/",
+  "Chirchiq transformer plant website",
+  "undated",
+  "2 January 2027"
+ ],
+ "volt": [
+  "https://frank.uz/en/news/voltamp-nura-electric-transformer-plant-uzbekistan",
+  "Frank.uz",
+  "17 Nov 2026",
+  "search extract only"
+ ],
+ "elnov": [
+  "https://www.uzdaily.uz/en/mirziyoyev-calls-for-faster-growth-in-electrical-industry/",
+  "UzDaily",
+  "9 Nov 2026",
+  "search extract only"
+ ],
+ "el164": [
+  "https://www.trend.az/casia/uzbekistan/4244653.html",
+  "Trend",
+  "9 Nov 2026",
+  "search extract only"
+ ],
+ "evch": [
+  "https://www.spot.uz/en/2026/11/09/atm-localization",
+  "Spot.uz",
+  "9 Nov 2026",
+  "search extract only"
+ ],
+ "eljz": [
+  "https://www.uzdaily.uz/uz/%C3%B6zbekistonda-elektr-uskunalari-i%C5%9Flab-%C3%A7iqari%C5%9F-111-foizga-o%C5%9Fdi/",
+  "UzDaily (in Uzbek)",
+  "Dec 2026",
+  "search extract only"
+ ],
+ "midea": [
+  "https://president.uz/en/lists/view/8321",
+  "President of Uzbekistan",
+  "22 Jul 2025",
+  "search extract only"
+ ],
+ "cureg": [
+  "https://www.lex.uz/en/docs/1263684",
+  "lex.uz, repealed Regulation 1735 (in Russian)",
+  "25 Jul 2022",
+  "2 January 2027"
  ]
 }

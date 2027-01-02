@@ -9,10 +9,10 @@ S, Z, I, P = load("sources.json"), load("zones.json"), load("investors.json"), l
 BASE = "https://sobirbe.github.io/investjizzakh/"
 CONTACT = "info@fezjizzakh.uz"   # change the enquiry endpoint here
 PHONE = "+998 72 221 53 03"
-PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("market","Building materials market"),("car-parts","Car parts market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
+PAGES = [("why","Why Jizzakh"),("economy","Economy"),("opportunities","Opportunities"),("sectors","Sectors"),("market","Building materials market"),("car-parts","Car parts market"),("electrical","Electrical equipment market"),("land","Land and zones"),("map","Investment map"),("investors","Investors"),("costs","Costs and incentives"),("calculators","Calculators"),("invest","Investor guide"),("sources","About and sources")]
 NAV = [("Why Jizzakh", ("why","economy","investors"), [("why/","Overview"),("economy/","Economy since 2015"),("economy/#compare","Compare with neighbours"),("why/#numbers","Region in numbers"),("why/#workforce","Workforce"),("why/#transport","Transport"),("why/#limits","Limits to check"),("investors/","Existing investors")]),
  ("Opportunities", ("opportunities",), [("opportunities/","All projects"),("opportunities/#classes","How we classify")]),
- ("Sectors", ("sectors","market","car-parts"), [("market/","Building materials market"),("car-parts/","Car parts market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
+ ("Sectors", ("sectors","market","car-parts","electrical"), [("market/","Building materials market"),("car-parts/","Car parts market"),("electrical/","Electrical equipment market"),("sectors/#auto","Auto and EV parts"),("sectors/#agro","Agro-processing"),("sectors/#energy","Electrical equipment and renewables"),("sectors/#waste","Waste and recycling"),("sectors/#tourism","Zomin tourism")]),
  ("Map and land", ("land","map"), [("map/","Investment map"),("land/","Zones and available land"),("land/#egizbulak","Planned supplier zone"),("investors/#investor-map","Investor map")]),
  ("Costs and incentives", ("costs","calculators"), [("calculators/","Calculators"),("costs/","Wages and energy"),("costs/#taxes","Tax rates"),("costs/#incentives","Zone incentives"),("costs/#industry","Relief by industry"),("costs/#guarantees","Investor guarantees")]),
  ("Investor guide", ("invest",), [("invest/","Steps and documents"),("invest/#contacts","Contacts"),("invest/#enquiry","Send an enquiry")]),
@@ -97,7 +97,7 @@ def page(slug, title, desc, body, maps=False):
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 {leaf_css}<link rel="stylesheet" href="{up}assets/site.css?v={ver("site.css")}"></head>
-<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market","car-parts") or slug.startswith("opportunities/") else ""}>
+<body{' class="keepsrc"' if slug.split("/")[0] in ("costs","calculators","invest","sources","market","car-parts","electrical") or slug.startswith("opportunities/") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="{home}">Invest in Jizzakh</a><span class="indep">Independent guide, not a government website</span>
 <button type="button" class="menubtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav><a class="ask" href="{link('invest')}#enquiry">Investment enquiry</a></header>
@@ -338,7 +338,7 @@ page("sectors", "Priority sectors for investment in Jizzakh", "Auto and EV parts
 head("Sectors", "Three sectors we suggest looking at first, one emerging field, and two more in brief. This is our analytical view, not an official list.") +
 sector("auto","Auto and EV parts", f"Two vehicle assemblers operate in the region. Filters, seats and shock absorbers have been listed as planned local production. {src('reg')}", f"BYD (over 41,000 cars in 2026 to 20 December, {src('byd')}) and ADM Jizzakh (new hybrid and EV line, {src('adm')}).", "Actual purchase volumes, the assemblers' quality and approval requirements, and availability of trained staff. Jizzakh Polytechnic's engineering faculty trains about 300 specialists a year. " + src("infra"), 'See the <a href="../car-parts/">car parts market</a>. Ask the assemblers which parts they will buy locally, then <a href="../invest/#enquiry">ask about floor space or a plot</a>.') +
 sector("agro","Agro-processing", f"7,000 ha of new orchards and vineyards are planned for 2027, along with poultry and sheep projects. {src('reg')}", f"A $140 million agro-industrial complex has been discussed with Shaanxi Orange Industrial; it is a proposal. {src('orange')}", "Water supply, raw material volumes by season, cold storage, and the limits on foreigners leasing farmland. " + src("faq"), 'Name your crop and annual volume in <a href="../invest/#enquiry">an enquiry</a>.') +
-sector("energy","Electrical equipment and renewables", f"Large power projects create a local energy base and possible demand for equipment and services. {src('reg')}", f"Huadian 500 MW solar ({src('hua')}), Masdar 220 MW solar ({src('infra')}), Cengiz 550 MW gas plant ({src('cenlive')}).", "Grid connection, power purchase terms, gas infrastructure and whether operators buy equipment locally.", 'Check the <a href="../costs/#industry">tax relief for electrical equipment</a>. State your power demand in MW in <a href="../invest/#enquiry">an enquiry</a>.') +
+sector("energy","Electrical equipment and renewables", f"Large power projects create a local energy base and possible demand for equipment and services. {src('reg')}", f"Huadian 500 MW solar ({src('hua')}), Masdar 220 MW solar ({src('infra')}), Cengiz 550 MW gas plant ({src('cenlive')}).", "Grid connection, power purchase terms, gas infrastructure and whether operators buy equipment locally.", 'See the <a href="../electrical/">electrical equipment market</a>. Check the <a href="../costs/#industry">tax relief for electrical equipment</a>. State your power demand in MW in <a href="../invest/#enquiry">an enquiry</a>.') +
 sector("waste","Waste-to-energy and circular economy", f"An emerging field: one municipal waste-to-energy project and one landfill gas grant are planned. Neither is verified as a free economic zone participant, so treat both as regional projects without assuming zone tax relief.", f"CCECC and Cevia Enviro: $130 million, 1,000 tonnes a day and a stated 110 million kWh of electricity, with power purchase and waste supply guaranteed for 30 years ({src('wte')}). K-eco: $6.2 million grant to reclaim a landfill, capture its gas and generate power ({src('keco')}).", f"Feedstock volume and quality, environmental approvals, and the status of both projects. Official plans also seek investors for sorted waste collection and processing in Sharaf Rashidov district. {src('pq35')}", 'Possible openings, in our view: sorting and recycling, industrial waste management and environmental equipment. No project terms are published for these; say which interests you in <a href="../invest/#enquiry">an enquiry</a>.') +
 f'''<section class="white"><h2>Also here, in brief</h2><div class="sec"><h3>Building materials and glass</h3><p>Huaxin Cement and Mingyuan Silk Road already produce here. A nuclear power plant under construction in Forish district is expected to need about $2.2 billion of construction materials, and a 200 ha supplier zone is planned. {src("egi")} <a href="../land/#egizbulak">About the planned zone</a></p><p>Check market overcapacity, energy cost and environmental rules. <a href="../market/">Building materials market</a></p></div>
 <div class="sec"><h3 id="tourism">Zomin tourism</h3><p>Resorts in Zomin, Bakhmal and Forish are to be linked into one route. {src("reg")}</p><p>Check seasonality, roads, water and nature protection rules.</p></div><div class="gal">{gal}</div></section>''')
@@ -432,6 +432,51 @@ f'''<section class="white" id="imports"><h2>What is imported</h2><p>Uzbekistan i
 <li>Purchasing contacts and minimum order sizes at either factory.</li>
 <li>The customs duty on each part, confirmed in the official tariff. Check it by customs code.</li>
 <li>Reliable import figures for car seats. The two values in our source contradict each other.</li></ul>
+<p><a href="../invest/#enquiry">Write an enquiry</a></p></section>''')
+
+page("electrical", "Electrical equipment market: demand, imports and supply in Uzbekistan", "What electrical equipment Uzbekistan imports, which products must be bought locally, and where a new plant in Jizzakh could fit.",
+head("Electrical equipment market", "Control panels, cable and power converters lead imports. Publicly funded projects must buy part of their equipment from local makers.") +
+f'''<section class="white" id="imports"><h2>What is imported</h2>
+{table(["Product","Imports in 2025, USD million"],[
+["Control panels and switchboards","290.1"],
+["Cable and wire","263.0"],
+["Power converters, including inverters and chargers","186.3"],
+["Transformers","176.2"],
+["Refrigerators and freezers","173.6"],
+["Switches, sockets and circuit breakers","117.3"],
+["Washing machines","79.5"]], plot="cols")}
+<p class="meta">Transformers are our sum of seven customs groups. {src('c8537','c8544','c8504','c8418','c8536','c8450')}</p>
+<p>China supplied 86% of transformers and converters, 49% of cable and 37% of control panels. Uzbekistan also exported $51 million of cable and wire, 58% of it to Turkey. {src('c8504','c8544','c8537')}</p></section>
+<section id="local"><h2>Already in Jizzakh region</h2><ul>
+<li>Large companies in the region made 1.3 trillion soum of electrical equipment in January to October 2026, about 5% of the national total. {src('eljz')}</li>
+<li>A household appliance plant in Zomin has started work, with a stated capacity of 4 million units a year. We found no figure for its actual output. {src('reg')}</li>
+<li>A second plant, for 300,000 Midea appliances a year, was close to completion in July 2025. We could not confirm that it has opened. {src('midea')}</li></ul></section>
+<section class="white" id="products"><h2>Where a new plant could fit</h2><p class="meta">The last column is our reading of the figures, not advice from the sources.</p>
+{table(["Product","Demand","Supply already here","Our reading","Source"],[
+["Inverters, EV chargers and other converters","$186 million imported in 2025. This also includes ordinary power supplies","Named as an opportunity for Jizzakh in November 2026. We found no investor or maker","Worth studying first. Ask for import data on inverters and chargers alone.",src('c8504','evch')],
+["Control panels and switchboards","$290 million imported in 2025, up 41% in a year. Low-voltage panels were $222 million","NURA Electric opened a $50 million complex in Tashkent region in September 2026. We found no maker in Jizzakh","The largest and fastest-growing group. Check first which panels local makers cannot supply.",src('c8537','volt')],
+["Cable and wire","$263 million imported in 2025. Public projects must use at least 70% local cable","41 cable projects worth $2.5 billion are planned nationwide. We found no maker in Jizzakh","Demand is protected, but many rivals are coming. Secure copper and buyers first.",src('c8544','pp304','el164')],
+["Transformers","$176 million imported in 2025. The 70% local rule also applies","The Chirchiq plant made 4,400 MVA in 2025. A new plant for 5,000 MVA a year was agreed in November 2026","Hard to enter without a grid company as a buyer.",src('c8504','chtz','volt')],
+["Electric motors and generators","$155 million to $163 million imported in 2025; our source gives both totals. Public projects must use at least 50% local motors and pumps","We could not confirm what local makers produce now","Possible, but map the local makers before going further.",src('c8501','pp304')],
+["Refrigerators and washing machines","$253 million imported in 2025","A Zomin plant with a stated capacity of 4 million appliances a year has started work","Avoid finished appliances. Ask that plant which parts it buys.",src('c8418','c8450','reg')]])}</section>
+<section id="buyers"><h2>Who could buy</h2><ul>
+<li><strong>Public buyers.</strong> They spend about 10 trillion soum a year on electrical products, roughly $830 million. {src('elnov')}</li>
+<li><strong>Energy projects built with private partners.</strong> At least 25% of products must be local, including 70% of cable. {src('elnov')}</li>
+<li><strong>The nuclear plant in Forish.</strong> <a href="../land/#egizbulak">See the planned supplier zone</a></li></ul></section>
+<section class="white" id="rules"><h2>Rules that help local makers</h2><ul>
+<li>Since 1 January 2026, publicly funded projects must use at least 30% local electrical goods overall, 70% for cable and transformers, and 50% for pumps and motors. {src('pp304')}</li>
+<li>A decree of 23 December 2026 on product standards amended this document. We have not seen which points changed, so check the current text.</li>
+<li><a href="../costs/#industry">Tax relief for electrical equipment makers</a></li></ul></section>
+<section id="risks"><h2>Risks to check</h2><ul>
+<li>Competition will grow. The government plans 164 projects worth $11.6 billion in this industry and related sectors over three years. {src('el164')}</li>
+<li>Being local is not enough. Ask each buyer which certificates, tests and past deliveries it requires.</li>
+<li>Import figures come from a copy of UN trade data, not from Uzbek customs. Ask customs for data by exact code before you size a plant.</li></ul></section>
+<section class="white" id="gaps"><h2>What we could not find</h2><ul>
+<li>Who may buy copper from the Almalyk plant today, and on what terms. The old regulation was repealed in 2022. {src("cureg")}</li>
+<li>Yearly purchases of the grid companies by product.</li>
+<li>Reliable import figures for solar panels. Our source gives two very different totals.</li>
+<li>Import duties confirmed in the official tariff.</li>
+<li>Whether several electrical plants opened in the Jizzakh zone between 2015 and 2023 still operate.</li></ul>
 <p><a href="../invest/#enquiry">Write an enquiry</a></p></section>''')
 
 # ---------- costs

@@ -9,7 +9,7 @@ R = Path(__file__).resolve().parent.parent
 CODES = {"en": "en", "ru": "ru", "uz": "uz", "zh": "zh-Hans"}
 NAMES = {"en": "English", "ru": "Русский", "uz": "Özbekça", "zh": "中文"}
 OPP = json.loads((R / "data" / "opportunities.json").read_text(encoding="utf-8"))
-SLUGS = ["", "why", "economy", "map", "opportunities"] + ["opportunities/" + o["id"].lower() for o in OPP["items"]] + ["land", "investors", "sectors", "market", "car-parts", "costs", "calculators", "invest", "sources"]
+SLUGS = ["", "why", "economy", "map", "opportunities"] + ["opportunities/" + o["id"].lower() for o in OPP["items"]] + ["land", "investors", "sectors", "market", "car-parts", "electrical", "costs", "calculators", "invest", "sources"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 RU_M = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 RU_N = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split()
